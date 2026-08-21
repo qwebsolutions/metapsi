@@ -12,11 +12,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.Routing;
 using Metapsi.SignalR;
 using Microsoft.AspNetCore.Http;
-using Metapsi.Shoelace;
 using Metapsi.Web;
-using Metapsi.FluentUi;
-using Metapsi.TomSelect;
-using Metapsi.Ionic;
 
 namespace Metapsi.Html.Scenarios;
 
@@ -240,35 +236,35 @@ public static class Program
             await httpContext.WriteHtmlDocumentResponse(
                 HtmlBuilder.FromDefault(b =>
                 {
-                    b.Resolver.OverridePath = (b, resource) =>
-                    {
-                        var embeddedResource = resource as EmbeddedResource;
-                        if (embeddedResource != null)
-                        {
-                            if (embeddedResource.Assembly == typeof(Shoelace.Cdn).Assembly)
-                            {
-                                var cdnPath = "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn" + embeddedResource.LogicalName.Replace("/shoelace@2.20.1", string.Empty);
-                                b.ResolveTo(cdnPath);
-                            }
-                        }
-                    };
+                    //b.Resolver.OverridePath = (b, resource) =>
+                    //{
+                    //    var embeddedResource = resource as EmbeddedResource;
+                    //    if (embeddedResource != null)
+                    //    {
+                    //        if (embeddedResource.Assembly == typeof(Shoelace.Cdn).Assembly)
+                    //        {
+                    //            var cdnPath = "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn" + embeddedResource.LogicalName.Replace("/shoelace@2.20.1", string.Empty);
+                    //            b.ResolveTo(cdnPath);
+                    //        }
+                    //    }
+                    //};
                     b.BodyAppend(
                         b.Hyperapp(
                             new DataModel(),
                             (b, model) =>
                             {
                                 return b.HtmlDiv(
-                                    b.SlTextarea(
-                                        b =>
-                                        {
-                                            b.BindTo(model, x => x.Message);
-                                        }),
-                                    b.SlButton(
-                                        b.SlIcon(
-                                            b=>
-                                            {
-                                                b.SetName("check2-circle");
-                                            })),
+                                    //b.SlTextarea(
+                                    //    b =>
+                                    //    {
+                                    //        b.BindTo(model, x => x.Message);
+                                    //    }),
+                                    //b.SlButton(
+                                    //    b.SlIcon(
+                                    //        b=>
+                                    //        {
+                                    //            b.SetName("check2-circle");
+                                    //        })),
                                     b.Text(b.Get(model, x => x.Message)));
                             }));
                 }));
@@ -355,21 +351,21 @@ public static class Program
                                         {
                                             b.BindTo(model, x => x.Message);
                                         }),
-                                    b.IonSearchbar(
-                                        b =>
-                                        {
-                                            b.BindTo(model, x => x.Message);
-                                        }),
-                                    b.IonTextarea(
-                                        b=>
-                                        {
-                                            b.BindTo(model, x => x.Message);
-                                        }),
-                                    b.SlTextarea(
-                                        b =>
-                                        {
-                                            b.BindTo(model, x => x.Message);
-                                        }),
+                                    //b.IonSearchbar(
+                                    //    b =>
+                                    //    {
+                                    //        b.BindTo(model, x => x.Message);
+                                    //    }),
+                                    //b.IonTextarea(
+                                    //    b=>
+                                    //    {
+                                    //        b.BindTo(model, x => x.Message);
+                                    //    }),
+                                    //b.SlTextarea(
+                                    //    b =>
+                                    //    {
+                                    //        b.BindTo(model, x => x.Message);
+                                    //    }),
                                     b.Text(b.Get(model, x => x.Message)));
                             }));
                 });
@@ -535,11 +531,12 @@ public static class Program
                         b.Hyperapp(new object(),
                         (b, model) =>
                         {
-                            return b.IonApp(
-                                b.IonHeader(),
-                                b.IonContent(
-                                    b.IonButton(b.Text("Test button")),
-                                    b.SlButton(b.Text("Shoelace as well"))));
+                            return b.Text("TODO");
+                            //return b.IonApp(
+                            //    b.IonHeader(),
+                            //    b.IonContent(
+                            //        b.IonButton(b.Text("Test button")),
+                            //        b.SlButton(b.Text("Shoelace as well"))));
                         }));
                 }),
                 new ToHtmlOptions()
@@ -647,13 +644,13 @@ public static class Program
                         {
                             b.Log("DISCONNECTED!");
 
-                            b.SlToast(
-                                b =>
-                                {
-                                    b.SetClosable(true);
-                                    b.SetVariantWarning();
-                                },
-                                b.CreateTextNode("Offline"));
+                            //b.SlToast(
+                            //    b =>
+                            //    {
+                            //        b.SetClosable(true);
+                            //        b.SetVariantWarning();
+                            //    },
+                            //    b.CreateTextNode("Offline"));
                             //b.ToastControllerPresent(
                             //b =>
                             //{
@@ -681,14 +678,14 @@ public static class Program
                         //        });
                         //});
 
-                        b.SlToast(
-                            b =>
-                            {
-                                b.SetClosable(true);
-                                b.SetVariantSuccess();
-                                b.SetDuration(3000);
-                            },
-                            b.CreateTextNode("Online"));
+                        //b.SlToast(
+                        //    b =>
+                        //    {
+                        //        b.SetClosable(true);
+                        //        b.SetVariantSuccess();
+                        //        b.SetDuration(3000);
+                        //    },
+                        //    b.CreateTextNode("Online"));
                     })));
     }
 
@@ -842,103 +839,103 @@ public static class Program
             return b.Clone(model);
         }));
         return b.HtmlDiv(
-            b.TomSelect(
-                b=>
-                {
-                    b.SetOptions(b.Get(model, x => x.Entries), x => x.Name, x => x.Name);
-                }),
-            b.FluentMessageBar(
-                b=>
-                {
-                    b.SetIntentWarning();
-                    b.SetShapeSquare();
-                    b.SetDismissMessageBar(b.Def((SyntaxBuilder b) =>
-                    {
-                        b.Log("WHAT? Does this just work?");
-                    }));
-                },
-                b.Text("Message bar"),
-                b.FluentButton(
-                    b =>
-                    {
-                        b.SetSlot(FluentMessageBar.Slot.Dismiss);
-                        b.OnClickAction((SyntaxBuilder b, Var<MarketData> model) =>
-                        {
-                            var messageBar = b.QuerySelector("fluent-message-bar").As<FluentTree>();
-                            //b.On(messageBar, b =>
-                            //{
-                            //    b.UpdateSizeAndAppearance();
-                            //});
-                            return b.Clone(model);
-                        });
-                    },
-                    b.SlIcon(
-                        b =>
-                        {
-                            b.SetName("x-lg");
-                        }))),
-                b.FluentAccordion(
-                    b=>
-                    {
-                        b.SetExpandmodeSingle();
-                        b.OnFluentChangeAction(b.MakeAction((SyntaxBuilder b, Var<MarketData> model, Var<Metapsi.Html.Event> e) =>
-                        {
-                            b.Set(model, x => x.BindingTest, "Accordion change works!");
-                            return b.Clone(model);
-                        }));
-                    },
-                    b.FluentAccordionItem(
-                        b.HtmlDiv(
-                            b=>
-                            {
-                                b.SetSlot(FluentAccordionItem.Slot.Heading);
-                            },
-                            b.Text("First heading")),
-                        b.FluentLabel(b.Text("First thing"))),
-                    b.FluentAccordionItem(
-                        b.HtmlDiv(
-                            b=>
-                            {
-                                b.SetSlot(FluentAccordionItem.Slot.Heading);
-                            },
-                            b.Text("Second heading")),
-                        b.FluentLabel(b.Text("Second thing")))),
-                b.FluentTree(
-                    b=>
-                    {
+            //b.TomSelect(
+            //    b=>
+            //    {
+            //        b.SetOptions(b.Get(model, x => x.Entries), x => x.Name, x => x.Name);
+            //    }),
+            //b.FluentMessageBar(
+            //    b=>
+            //    {
+            //        b.SetIntentWarning();
+            //        b.SetShapeSquare();
+            //        b.SetDismissMessageBar(b.Def((SyntaxBuilder b) =>
+            //        {
+            //            b.Log("WHAT? Does this just work?");
+            //        }));
+            //    },
+            //    b.Text("Message bar"),
+            //    b.FluentButton(
+            //        b =>
+            //        {
+            //            b.SetSlot(FluentMessageBar.Slot.Dismiss);
+            //            b.OnClickAction((SyntaxBuilder b, Var<MarketData> model) =>
+            //            {
+            //                var messageBar = b.QuerySelector("fluent-message-bar").As<FluentTree>();
+            //                //b.On(messageBar, b =>
+            //                //{
+            //                //    b.UpdateSizeAndAppearance();
+            //                //});
+            //                return b.Clone(model);
+            //            });
+            //        },
+            //        b.SlIcon(
+            //            b =>
+            //            {
+            //                b.SetName("x-lg");
+            //            }))),
+            //    b.FluentAccordion(
+            //        b=>
+            //        {
+            //            b.SetExpandmodeSingle();
+            //            b.OnFluentChangeAction(b.MakeAction((SyntaxBuilder b, Var<MarketData> model, Var<Metapsi.Html.Event> e) =>
+            //            {
+            //                b.Set(model, x => x.BindingTest, "Accordion change works!");
+            //                return b.Clone(model);
+            //            }));
+            //        },
+            //        b.FluentAccordionItem(
+            //            b.HtmlDiv(
+            //                b=>
+            //                {
+            //                    b.SetSlot(FluentAccordionItem.Slot.Heading);
+            //                },
+            //                b.Text("First heading")),
+            //            b.FluentLabel(b.Text("First thing"))),
+            //        b.FluentAccordionItem(
+            //            b.HtmlDiv(
+            //                b=>
+            //                {
+            //                    b.SetSlot(FluentAccordionItem.Slot.Heading);
+            //                },
+            //                b.Text("Second heading")),
+            //            b.FluentLabel(b.Text("Second thing")))),
+            //    b.FluentTree(
+            //        b=>
+            //        {
 
-                    },
-                    b.FluentTreeItem(
-                        b=>
-                        {
+            //        },
+            //        b.FluentTreeItem(
+            //            b=>
+            //            {
 
-                        },
-                        b.Text("First node"),
-                        b.FluentTreeItem(b => { }, b.Text("What now?"))),
-                    b.FluentTreeItem(
-                        b=>
-                        {
+            //            },
+            //            b.Text("First node"),
+            //            b.FluentTreeItem(b => { }, b.Text("What now?"))),
+            //        b.FluentTreeItem(
+            //            b=>
+            //            {
 
-                        },
-                        b.Text("Second node"))),
+            //            },
+            //            b.Text("Second node"))),
                 
-            b.FluentButton(
-                b=>
-                {
-                    b.OnClickAction((SyntaxBuilder b, Var<MarketData> model) =>
-                    {
-                        return b.Clone(model);
-                    });
-                },
-                b.Text("Fluent button")),
-            b.SlInput(
-                b =>
-                {
-                    b.BindTo(model, x => x.BindingTest);
-                    b.Log("model", model);
-                    //b.OnSlChange(b.CallMarketAction(StaticAction));
-                    b.OnSlChange(b.CallServerAction(StaticAction));
-                }),
+            //b.FluentButton(
+            //    b=>
+            //    {
+            //        b.OnClickAction((SyntaxBuilder b, Var<MarketData> model) =>
+            //        {
+            //            return b.Clone(model);
+            //        });
+            //    },
+            //    b.Text("Fluent button")),
+            //b.SlInput(
+            //    b =>
+            //    {
+            //        b.BindTo(model, x => x.BindingTest);
+            //        b.Log("model", model);
+            //        //b.OnSlChange(b.CallMarketAction(StaticAction));
+            //        b.OnSlChange(b.CallServerAction(StaticAction));
+            //    }),
             b.HtmlDiv(
                 b.Map(
                     b.Get(model, x => x.Entries.OrderByDescending(x => x.Value).ToList()),
@@ -956,12 +953,12 @@ public static class Program
                                         b => b.Const("green"),
                                         b => b.Const("red")));
                             },
-                            b.SlBadge(
-                                b =>
-                                {
-                                    b.AddStyle("width", "100px");
-                                },
-                                b.Text(b.Get(company, x => x.Ticker))),
+                            //b.SlBadge(
+                            //    b =>
+                            //    {
+                            //        b.AddStyle("width", "100px");
+                            //    },
+                            //    b.Text(b.Get(company, x => x.Ticker))),
                             b.HtmlDiv(
                                 b =>
                                 {

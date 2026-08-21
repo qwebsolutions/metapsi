@@ -1,9 +1,7 @@
 ﻿using Metapsi;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
-using Metapsi.Ionic;
 using Metapsi.Syntax;
-using Metapsi.Web;
 using Microsoft.AspNetCore.Http;
 using System.Threading.Tasks;
 
@@ -44,8 +42,8 @@ public static partial class Scenario
                     b.Text("This one is explicitly added"),
                     b.Tag("custom-element-http-handler")));
 
-                b.BodyAppend(
-                    b.IonButton());
+                //b.BodyAppend(
+                //    b.IonButton());
 
                 b.BodyAppend(
                     b.MediaLoader(
@@ -101,13 +99,13 @@ public static partial class Scenario
                                         b.SetType("checkbox");
                                         b.BindTo(model, x => x.Enabled);
                                     }),
-                                b.IonCheckbox(
-                                    b =>
-                                    {
-                                        b.SetLabelPlacementEnd();
-                                        b.BindTo(model, x => x.Enabled);
-                                    },
-                                    b.Text("Ion checkbox binding")),
+                                //b.IonCheckbox(
+                                //    b =>
+                                //    {
+                                //        b.SetLabelPlacementEnd();
+                                //        b.BindTo(model, x => x.Enabled);
+                                //    },
+                                //    b.Text("Ion checkbox binding")),
                                 b.Optional(
                                     b.Get(model, x => x.Enabled),
                                     b => b.HtmlInput(
