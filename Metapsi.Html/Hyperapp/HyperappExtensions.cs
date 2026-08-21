@@ -6,6 +6,42 @@ using System;
 
 namespace Metapsi.Html;
 
+internal class HyperappCounterNode : IHtmlNode
+{
+    public int Counter { get; set; } = 0;
+    bool IHtmlNode.IsEquivalentTo(IHtmlNode other)
+    {
+        if (other == null)
+            return false;
+        // One per HtmlBuilder
+        return other is HyperappCounterNode;
+    }
+
+    string IHtmlNode.ToHtml(ToHtmlOptions options)
+    {
+        // Does not render, is just a tracker
+        return string.Empty;
+    }
+
+    internal static string GetCounterId(HtmlBuilder b)
+    {
+        HyperappCounterNode hCounter = null;
+        var existing = b.Document.Children.SingleOrDefault(x => x is HyperappCounterNode);
+        if (existing == null)
+        {
+            hCounter = new HyperappCounterNode();
+            b.Document.Children.Add(hCounter);
+        }
+        else
+        {
+            hCounter = (HyperappCounterNode)existing;
+        }
+        var hyperappId = $"id-hyperapp-{hCounter.Counter}";
+        hCounter.Counter++;
+        return hyperappId;
+    }
+}
+
 /// <summary>
 /// 
 /// </summary>
@@ -113,7 +149,7 @@ public static partial class HyperappExtensions
         Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
-        string mountNodeId = "id-" + Guid.NewGuid().ToString();
+        string mountNodeId = HyperappCounterNode.GetCounterId(b);
         return Hyperapp(b, mountNodeId, init, view, subscriptions);
     }
 
