@@ -14,6 +14,11 @@ namespace Metapsi.Syntax
 
     public interface IObjBuilder : ISyntaxBuilder
     {
+        public class CallArguments
+        {
+            public Var<List<object>> Fixed { get; set; }
+            public Var<List<object>> Rest { get; set; }
+        }
     }
 
     /// <summary>
@@ -46,6 +51,23 @@ namespace Metapsi.Syntax
         public void Call(string methodName, params IVariable[] parameters)
         {
             this.CallOnObject(this, methodName, parameters);
+        }
+
+        public ObjBuilder<TOut> Call<TOut>(string methodName, IObjBuilder.CallArguments args)
+        {
+            var result = this.Call<TOut>(new Metapsi.Syntax.MethodCallArguments()
+            {
+                OnObject = this,
+                FunctionName = this.Const(methodName),
+                Fixed = args.Fixed,
+                Rest = args.Rest
+            });
+            return new ObjBuilder<TOut>(this.moduleBuilder, this.nodes, result);
+        }
+
+        public void Call(string methodName, IObjBuilder.CallArguments args)
+        {
+            this.Call<object>(methodName, args);
         }
 
         public ObjBuilder<TOut> Get<TOut>(string property)
@@ -113,6 +135,51 @@ namespace Metapsi.Syntax
             var onObject = b.Construct<T>(b, args);
             var objBuilder = new ObjBuilder<T>((b as ISyntaxBuilder).ModuleBuilder, (b as ISyntaxBuilder).GetNodes(), onObject);
             return objBuilder;
+        }
+
+        public static ObjBuilder<T> Construct<T>(this ObjBuilder<ClassDef<T>> b, IObjBuilder.CallArguments args)
+        {
+            var onObject = b.Construct<T>(new Metapsi.Syntax.ConstructArguments()
+            {
+                Class = b,
+                Fixed = args.Fixed,
+                Rest = args.Rest
+            });
+            var objBuilder = new ObjBuilder<T>((b as ISyntaxBuilder).ModuleBuilder, (b as ISyntaxBuilder).GetNodes(), onObject);
+            return objBuilder;
+        }
+
+        public static ObjBuilder<TOut> Invoke<T, TOut>(this ObjBuilder<ClassDef<T>> b, params IVariable[] args)
+        {
+            var result = b.Call<TOut>(new FunctionCallArguments()
+            {
+                FunctionReference = b,
+                Fixed = b.List(args),
+            });
+            var objBuilder = new ObjBuilder<TOut>((b as ISyntaxBuilder).ModuleBuilder, (b as ISyntaxBuilder).GetNodes(), result);
+            return objBuilder;
+        }
+
+        public static void Invoke<T>(this ObjBuilder<ClassDef<T>> b, params IVariable[] args)
+        {
+            b.Invoke<T, object>(args);
+        }
+
+        public static ObjBuilder<TOut> Invoke<T, TOut>(this ObjBuilder<ClassDef<T>> b, IObjBuilder.CallArguments args)
+        {
+            var result = b.Call<TOut>(new FunctionCallArguments()
+            {
+                FunctionReference = b,
+                Fixed = args.Fixed,
+                Rest = args.Rest,
+            });
+            var objBuilder = new ObjBuilder<TOut>((b as ISyntaxBuilder).ModuleBuilder, (b as ISyntaxBuilder).GetNodes(), result);
+            return objBuilder;
+        }
+
+        public static void Invoke<T>(this ObjBuilder<ClassDef<T>> b, IObjBuilder.CallArguments args)
+        {
+            b.Invoke<T, object>(args);
         }
 
         public static void Set<T, TItem>(this ObjBuilder<T> b, System.Linq.Expressions.Expression<Func<T, TItem>> expression, Var<TItem> item)
