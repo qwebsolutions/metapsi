@@ -114,6 +114,11 @@ export const mSet = (on, prop, val) => {
 
 export const TypeOf = (value) => typeof value;
 
-export const CallMethod = (onObject, functionName, fixed, rest) => onObject[functionName](...(fixed || []), ...(rest || []));
-export const CallFunction = (fn, fixed, rest) => fn(...(fixed || []), ...(rest || []));
-export const ConstructClass = (cls, fixed, rest) => new cls(...(fixed || []), ...(rest || []));
+export const CallMethod = (args) =>
+    args.OnObject[args.FunctionName](...(args.Fixed || []), ...(args.Rest || []));
+
+export const CallFunction = (args) =>
+    args.FunctionReference(...(args.Fixed || []), ...(args.Rest || []));
+
+export const ConstructClass = (args) =>
+    new args.Class(...(args.Fixed || []), ...(args.Rest || []));

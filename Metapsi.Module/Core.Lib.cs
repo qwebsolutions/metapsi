@@ -5,28 +5,6 @@ using Metapsi;
 
 namespace Metapsi.Syntax
 {
-    public class MethodCallArguments
-    {           
-        public IVariable OnObject { get; set; }
-        public Var<string> FunctionName { get; set; }
-        public Var<List<object>> Fixed { get; set; }
-        public Var<List<object>> Rest { get; set; }
-    }
-
-    public class FunctionCallArguments
-    {
-        public IVariable FunctionReference { get; set; }
-        public Var<List<object>> Fixed { get; set; }
-        public Var<List<object>> Rest { get; set; }
-    }
-
-    public class ConstructArguments
-    {
-        public IVariable Class { get; set; }
-        public Var<List<object>> Fixed { get; set; }
-        public Var<List<object>> Rest { get; set; }
-    }
-
     public static partial class Core
     {
         private static Var<T> ImportCore<T>(ISyntaxBuilder b, string symbol)
@@ -54,106 +32,6 @@ namespace Metapsi.Syntax
             b.CallDynamic(ImportFn(b, symbol), args);
         }
 
-        public static Var<TResult> Call<TResult>(this ISyntaxBuilder b, MethodCallArguments args)
-        {
-            if (args == null)
-                throw new ArgumentNullException(nameof(args));
-            if (args.OnObject == null)
-                throw new ArgumentException("MethodCallArguments.OnObject is required", nameof(args));
-            if (args.FunctionName == null)
-                throw new ArgumentException("MethodCallArguments.FunctionName is required", nameof(args));
-
-            var callMethod = ImportCore<Delegate>(b, "CallMethod");
-            List<IVariable> allParams = new List<IVariable>() { args.OnObject, args.FunctionName };
-            if(args.Fixed != null)
-            {
-                allParams.Add(args.Fixed);
-            }
-            else
-            {
-                allParams.Add(b.NewCollection<object>());
-            }
-            if (args.Rest != null)
-            {
-                allParams.Add(args.Rest);
-            }
-            else
-            {
-                allParams.Add(b.NewCollection<object>());
-            }
-
-            return b.CallDynamic<TResult>(callMethod, allParams.ToArray());
-        }
-
-        public static void Call(this ISyntaxBuilder b, MethodCallArguments args)
-        {
-            // would return undefined, just ignore the result
-            Call<object>(b, args);
-        }
-
-        public static Var<TResult> Call<TResult>(this ISyntaxBuilder b, FunctionCallArguments args)
-        {
-            if (args == null)
-                throw new ArgumentNullException(nameof(args));
-            if (args.FunctionReference == null)
-                throw new ArgumentException("FunctionCallArguments.FunctionReference is required", nameof(args));
-
-            var callFunction = ImportCore<Delegate>(b, "CallFunction");
-            List<IVariable> allParams = new List<IVariable>() { args.FunctionReference };
-            if (args.Fixed != null)
-            {
-                allParams.Add(args.Fixed);
-            }
-            else
-            {
-                allParams.Add(b.NewCollection<object>());
-            }
-            if (args.Rest != null)
-            {
-                allParams.Add(args.Rest);
-            }
-            else
-            {
-                allParams.Add(b.NewCollection<object>());
-            }
-            return b.CallDynamic<TResult>(callFunction, allParams.ToArray());
-        }
-
-        public static void Call(this ISyntaxBuilder b, FunctionCallArguments args)
-        {
-            // would return undefined, just ignore the result
-            Call<object>(b, args);
-        }
-
-        public static Var<TResult> Construct<TResult>(this ISyntaxBuilder b, ConstructArguments args)
-        {
-            if (args == null)
-                throw new ArgumentNullException(nameof(args));
-            if (args.Class == null)
-                throw new ArgumentException("ConstructArguments.Class is required", nameof(args));
-
-            var constructClass = ImportCore<Delegate>(b, "ConstructClass");
-            List<IVariable> allParams = new List<IVariable>() { args.Class };
-            if (args.Fixed != null)
-            {
-                allParams.Add(args.Fixed);
-            }
-            else
-            {
-                allParams.Add(b.NewCollection<object>());
-            }
-            if (args.Rest != null)
-            {
-                allParams.Add(args.Rest);
-            }
-            else
-            {
-                allParams.Add(b.NewCollection<object>());
-            }
-
-            return b.CallDynamic<TResult>(constructClass, allParams.ToArray());
-        }
-
         [Obsolete]
         private static void CallExternal(this SyntaxBuilder b, string moduleName, string symbol, params IVariable[] args)
         {
@@ -177,6 +55,7 @@ namespace Metapsi.Syntax
             return b.GetProperty<T>(from, b.Const(propertyName));
         }
 
+        [Obsolete("Use MethodCallArguments")]
         public static Var<TResult> CallOnObject<TResult>(this ISyntaxBuilder b, IVariable @object, string function, params IVariable[] parameters)
         {
             var callOnObject = ImportCore<Delegate>(b, "CallOnObject");
@@ -190,6 +69,7 @@ namespace Metapsi.Syntax
             return b.CallDynamic<TResult>(callOnObject, allParams.ToArray());
         }
 
+        [Obsolete("Use MethodCallArguments")]
         public static void CallOnObject(this ISyntaxBuilder b, IVariable @object, string function, params IVariable[] parameters)
         {
             // would return undefined, just ignore the result
@@ -243,17 +123,17 @@ namespace Metapsi.Syntax
             return outList;
         }
 
-        public static Var<List<object>> List(this ISyntaxBuilder b, IEnumerable<IVariable> items)
-        {
-            var outList = b.NewCollection<object>();
+        //public static Var<List<object>> List(this ISyntaxBuilder b, IEnumerable<IVariable> items)
+        //{
+        //    var outList = b.NewCollection<object>();
 
-            foreach (var item in items)
-            {
-                b.Push(outList, item == null ? null : item.As<object>());
-            }
+        //    foreach (var item in items)
+        //    {
+        //        b.Push(outList, item == null ? null : item.As<object>());
+        //    }
 
-            return outList;
-        }
+        //    return outList;
+        //}
 
         public static void Push<T>(this ISyntaxBuilder b, Var<List<T>> onCollection, Var<T> item)
         {
