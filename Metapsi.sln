@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.9.12112.369 stable
+VisualStudioVersion = 18.9.12112.369
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Metapsi.Runtime", "Metapsi.Runtime\Metapsi.Runtime.csproj", "{9852E84C-5B85-489E-B57F-7BD2FAAC913D}"
 EndProject
@@ -32,8 +32,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Metapsi.Html.Scenarios", "Metapsi.Html.Scenarios\Metapsi.Html.Scenarios.csproj", "{8AA630CA-BD8C-47D3-9B89-507094A61448}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Metapsi.Swiper", "Metapsi.Swiper\Metapsi.Swiper.csproj", "{5F70C34C-4CC9-193D-BCF9-51810B5E3E04}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Metapsi.Luxon", "Metapsi.Luxon\Metapsi.Luxon.csproj", "{E51D3000-4A85-50B7-EC6E-0BF03AD90B58}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Metapsi.FluentUi", "Metapsi.FluentUi\Metapsi.FluentUi.csproj", "{F4E430EA-4AAD-61AF-7A44-CE13081F1938}"
 EndProject
@@ -105,10 +103,6 @@ Global
 		{5F70C34C-4CC9-193D-BCF9-51810B5E3E04}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5F70C34C-4CC9-193D-BCF9-51810B5E3E04}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5F70C34C-4CC9-193D-BCF9-51810B5E3E04}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E51D3000-4A85-50B7-EC6E-0BF03AD90B58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E51D3000-4A85-50B7-EC6E-0BF03AD90B58}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E51D3000-4A85-50B7-EC6E-0BF03AD90B58}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E51D3000-4A85-50B7-EC6E-0BF03AD90B58}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F4E430EA-4AAD-61AF-7A44-CE13081F1938}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F4E430EA-4AAD-61AF-7A44-CE13081F1938}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F4E430EA-4AAD-61AF-7A44-CE13081F1938}.Release|Any CPU.ActiveCfg = Release|Any CPU

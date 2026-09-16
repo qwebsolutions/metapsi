@@ -5,6 +5,7 @@ using System.Linq;
 using Metapsi.Hyperapp;
 using Metapsi.Syntax;
 using System.Reflection;
+using Metapsi.Html;
 
 
 namespace Metapsi;
@@ -22,6 +23,224 @@ public static partial class ServerAction
     {
         public ServerAction.Delegate Delegate { get; set; }
         public List<string> JsonParameters { get; set; }
+    }
+
+
+    public static Var<HyperType.Effect> CallServerEffect<TIn, TServices, TOut>(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Var<TIn> requestPayload,
+        Func<TIn, TServices, Task<TOut>> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<TOut>> onResult,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+        b.Push(parameters, requestPayload.As<object>());
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
+    }
+
+    public static Var<HyperType.Effect> CallServerEffect<TIn, TOut>(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Var<TIn> requestPayload,
+        Func<TIn, Task<TOut>> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<TOut>> onResult,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+        b.Push(parameters, requestPayload.As<object>());
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
+    }
+
+    public static Var<HyperType.Effect> CallServerEffect<TIn, TServices>(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Var<TIn> requestPayload,
+        Func<TIn, TServices, Task> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>> onResult = null,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onResult == null)
+        {
+            onResult = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch) => { };
+        }
+
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+        b.Push(parameters, requestPayload.As<object>());
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
+    }
+
+    public static Var<HyperType.Effect> CallServerEffect<TIn>(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Var<TIn> requestPayload,
+        Func<TIn, Task> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>> onResult = null,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onResult == null)
+        {
+            onResult = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch) => { };
+        }
+
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+        b.Push(parameters, requestPayload.As<object>());
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
+    }
+
+    public static Var<HyperType.Effect> CallServerEffect<TServices, TOut>(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Func<TServices, Task<TOut>> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<TOut>> onResult,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
+    }
+
+    public static Var<HyperType.Effect> CallServerEffect<TServices>(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Func<TServices, Task> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>> onResult = null,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onResult == null)
+        {
+            onResult = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch) => { };
+        }
+
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
+    }
+
+    public static Var<HyperType.Effect> CallServerEffect(
+        this SyntaxBuilder b,
+        Var<string> serverActionUrl,
+        Func<Task> serverTask,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>> onResult = null,
+        Action<SyntaxBuilder, Var<HyperType.Dispatcher>, Var<Metapsi.Html.Error>> onError = null)
+    {
+        if (onResult == null)
+        {
+            onResult = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch) => { };
+        }
+
+        if (onError == null)
+        {
+            onError = (SyntaxBuilder b, Var<HyperType.Dispatcher> dispatch, Var<Metapsi.Html.Error> error) =>
+            {
+                b.Alert(b.Get(error, x => x.message));
+            };
+        }
+
+        var parameters = b.NewCollection<object>();
+
+        return b.PostJsonEffect(
+            serverActionUrl,
+            ServerAction.ToServerCall(
+                b,
+                ServerAction.ToServerAction(b, serverTask),
+                parameters),
+            onResult,
+            onError);
     }
 
     /// <summary>
@@ -369,7 +588,7 @@ public static partial class ServerAction
     }
 
     public static async Task<dynamic> Run(
-        this ServerAction.Call serverCall, 
+        this ServerAction.Call serverCall,
         IEnumerable<Type> whitelistClasses,
         params object[] services)
     {
@@ -434,9 +653,21 @@ public static partial class ServerAction
         if (result is Task)
         {
             await (Task)result;
-            result = ((dynamic)result).Result;
+            if (
+                methodInfo.ReturnType.IsGenericType &&
+                methodInfo.ReturnType.GetGenericTypeDefinition() == typeof(Task<>))
+            {
+                // There's an actual return value to extract
+                return ((dynamic)result).Result;
+            }
+            else
+            {
+                // The task returned nothing
+                return string.Empty;
+            }
         }
 
+        // The method returned something but was not async
         return result;
     }
 }

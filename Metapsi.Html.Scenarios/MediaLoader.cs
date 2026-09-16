@@ -166,19 +166,20 @@ public class MediaLoader : CustomElement<MediaLoader.Model, MediaLoader.Props>
                             (b, dispatch) =>
                             {
                                 var fetchPromise = b.Fetch(b.Get(model, x => x.Src));
-                                b.PromiseThen(fetchPromise, (SyntaxBuilder b, Var<Metapsi.Html.Response> r) =>
-                                {
-                                    b.If(
-                                        b.Get(r, x => x.ok),
-                                        (SyntaxBuilder b) =>
-                                        {
-                                            b.Set(model, x => x.Loading, false);
-                                            b.Dispatch(
-                                                dispatch,
-                                                b.MakeStateWithEffects(
-                                                    b.Clone(model)));
-                                        });
-                                });
+                                b.On(fetchPromise,
+                                    b => b.then((SyntaxBuilder b, Var<Metapsi.Html.Response> r) =>
+                                    {
+                                        b.If(
+                                            b.Get(r, x => x.ok),
+                                            (SyntaxBuilder b) =>
+                                            {
+                                                b.Set(model, x => x.Loading, false);
+                                                b.Dispatch(
+                                                    dispatch,
+                                                    b.MakeStateWithEffects(
+                                                        b.Clone(model)));
+                                            });
+                                    }));
                             });
                     })));
             });

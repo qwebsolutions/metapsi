@@ -601,16 +601,16 @@ public static class Program
                 });
             return htmlDocument.Result();
         });
-        app.MapPost("/serverAction", static (HttpContext httpContext, ServerAction.Call call, ITestService testService) =>
+        app.MapPost("/serverAction", async (HttpContext httpContext, ServerAction.Call call, ITestService testService) =>
         {
-            //call.UpdateParameterByType<MarketData>(model =>
-            //{
-            //    model.BindingTest = httpContext.Request.Headers.UserAgent;
-            //});
-
-            //return Results.Problem("Problem detail!");
-
-            return call.Run([typeof(Program)], testService);
+            try
+            {
+                return Results.Ok(await call.Run([typeof(Program)], testService));
+            }
+            catch(Exception ex)
+            {
+                return Results.Problem(ex.Message);
+            }
         });
 
         app.MapGet("/import", async (HttpContext httpContext) =>
@@ -959,17 +959,32 @@ public static class Program
                             //        b.AddStyle("width", "100px");
                             //    },
                             //    b.Text(b.Get(company, x => x.Ticker))),
-                            b.HtmlDiv(
+                            b.HtmlButton(
                                 b =>
                                 {
                                     b.AddStyle("width", "150px");
-                                    b.OnClickAction(b.CallServerAction(
-                                        b.Get(company, x => x.Ticker),
-                                        async (model, ticker) =>
+                                    b.OnClickAction(
+                                        b.MakeAction((SyntaxBuilder b, Var<MarketData> model) =>
                                         {
-                                            Console.WriteLine(ticker);
-                                            return model;
+                                            return b.MakeStateWithEffects(
+                                                model,
+                                                b.CallServerEffect(
+                                                    b.Const("/serverAction"),
+                                                    b.Get(company, x => x.Ticker),
+                                                    async (ticker) =>
+                                                    {
+                                                        throw new Exception("BAU!");
+                                                        Console.WriteLine(ticker);
+                                                    }));
                                         }));
+                                        //b.CallServerAction(
+                                        //b.Get(company, x => x.Ticker),
+                                        //async (model, ticker) =>
+                                        //{
+                                        //    throw new Exception("FAILED!");
+                                        //    Console.WriteLine(ticker);
+                                        //    return model;
+                                        //}));
                                 },
                                 b.Text(b.Get(company, x => x.Name))),
                             b.HtmlDiv(
