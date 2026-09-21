@@ -82,7 +82,7 @@ public static class FetchEffects
             },
             b =>
             {
-                return response.As<Promise>();
+                return b.On(b.GetClass<Promise>(), b => b.resolve());
             });
     }
 
