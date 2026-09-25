@@ -30,7 +30,7 @@ public static class FetchEffects
     /// </summary>
     /// <param name="b"></param>
     /// <param name="response"></param>
-    public static Var<Promise> ThrowIfErrorResponse(this SyntaxBuilder b, Var<Metapsi.Html.Response> response)
+    public static Var<Promise> ThrowIfErrorResponse(SyntaxBuilder b, Var<Metapsi.Html.Response> response)
     {
         return b.If(
             b.Get(response, x => !x.ok),
@@ -86,10 +86,10 @@ public static class FetchEffects
             });
     }
 
-    private static Var<Promise<TOut>> TryGetJson<TOut>(SyntaxBuilder b, Var<Response> response)
+    public static Var<Promise<TOut>> TryGetJson<TOut>(SyntaxBuilder b, Var<Response> response)
     {
         return b.On(
-            b.ThrowIfErrorResponse(response),
+            ThrowIfErrorResponse(b, response),
             b => b.then<TOut>(
                 (SyntaxBuilder b) =>
                 {
