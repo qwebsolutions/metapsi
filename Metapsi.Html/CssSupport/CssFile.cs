@@ -4,7 +4,12 @@ namespace Metapsi.Html;
 
 public class CssFile : IResource, IResourceDefaultPath
 {
-    public string Name { get; set; }
+    public CssFile(string name)
+    {
+        this.Name = name;
+    }
+
+    public string Name { get; }
     public HashSet<System.Action<CssBuilder>> Fragments { get; set; } = new();
 
     public string ResourceId => this.Name;
