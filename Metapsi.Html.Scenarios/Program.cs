@@ -133,6 +133,32 @@ public class TestCustomElement : CustomElement<DataModel>
 
 public static class Program
 {
+    public static void Style1(CssBuilder cssBuilder)
+    {
+        cssBuilder.AddRule(
+            ".test-class",
+            b =>
+            {
+                b.AddStyle("background-color", "red");
+            });
+    }
+
+    public static void Style2(CssBuilder cssBuilder)
+    {
+        cssBuilder.AddRule(
+            ".test-class",
+            b =>
+            {
+                b.AddStyle("color", "blue");
+            });
+    }
+
+    public static CssFile CssFile => new CssFile()
+    {
+        Name = "test.css",
+        Fragments = [Style1]
+    };
+
     public class Nested
     {
         public class NestedAgain
@@ -203,6 +229,12 @@ public static class Program
                         });
                     }));
             });
+
+        builder.Services.AddCssFiles(b =>
+        {
+            b.Add(CssFile);
+        });
+        
         //builder.Services.AddJsModules(
         //    b =>
         //    {
@@ -219,6 +251,24 @@ public static class Program
         {
             var ce = Scenario.CustomElementWithExplicitHttpHandler();
             await Scenario.WriteHomepage(httpContext, ce);
+        });
+
+        app.MapGet("/css-file-provider", async (HttpContext httpContext) =>
+        {
+            return MetapsiHttpResult.Result(HtmlBuilder.FromDefault(
+                b =>
+                {
+                    b.HeadAppend(b.CssFileReference(CssFile));
+                    b.RequireCss(Style1);
+                    b.RequireCss(Style2);
+                    b.BodyAppend(
+                        b.HtmlDiv(
+                            b =>
+                            {
+                                b.AddClass("test-class");
+                            },
+                            b.Text("Test div")));
+                }));
         });
 
         app.MapGet("/common",async (HttpContext httpContext) =>

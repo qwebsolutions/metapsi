@@ -60,6 +60,7 @@ namespace Metapsi
         {
             webApplication.UseEmbeddedFiles();
             webApplication.UseJsModules();
+            webApplication.UseCssFiles();
             return webApplication;
         }
 
@@ -99,38 +100,6 @@ namespace Metapsi
             });
         }
 
-        public static RouteHandlerBuilder UseJsModules(this WebApplication app)
-        {
-            var moduleProvider = app.Services.GetService<JsModuleProvider>();
-            if (moduleProvider != null)
-            {
-                return app.MapGet("/metapsi-js-module/{*modulePath}",
-                    async (HttpContext httpContext, string modulePath, JsModuleProvider modules) =>
-                    {
-                        modules.modules.TryGetValue(modulePath, out var moduleRetriever);
-                        if (moduleRetriever != null)
-                        {
-                            try
-                            {
-                                var module = moduleRetriever();
-                                new CfHttpContext(httpContext).Response.SetCacheControlHeader("public,max-age=31536000");
-                                await httpContext.WriteJsModule(module);
-                                return;
-                            }
-                            catch (Exception ex)
-                            {
-                                httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
-                            }
-                        }
-                        else
-                        {
-                            httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
-                        }
-                    });
-            }
-            else
-                return null;
-        }
 
         public static async Task WriteHtmlDocumentResponse(
             this HttpContext httpContext, 
@@ -147,6 +116,12 @@ namespace Metapsi
         {
             httpContext.Response.ContentType = "text/javascript";
             await httpContext.Response.WriteAsync(module.ToJs(options));
+        }
+
+        public static async Task WriteCssFile(this HttpContext httpContext, CssFile cssFile, ToCssOptions options = null)
+        {
+            httpContext.Response.ContentType = "text/css; charset=UTF-8";
+            await httpContext.Response.WriteAsync(cssFile.ToCss(options));
         }
     }
 }
