@@ -17,8 +17,12 @@ public static partial class CssFileProviderExtensions
         services.TryAddSingleton(CssFileProvider.Singleton);
         CssFileProviderOptions options = new CssFileProviderOptions();
         register(options);
-        foreach (var cssFile in options.CssFiles)
+        foreach (var cssFile in options.CssFiles.Distinct())
         {
+            if (CssFileProvider.Singleton.CssFiles.Any(x => x.Name == cssFile.Name))
+            {
+                throw new System.Exception($"CssFile {cssFile.Name} already registered");
+            }
             CssFileProvider.Singleton.CssFiles.Add(cssFile);
         }
     }
