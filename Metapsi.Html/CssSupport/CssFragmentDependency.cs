@@ -1,16 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 namespace Metapsi.Html;
 
 public class CssFragmentDependency : IDependency, IDependencyDefaultImport
 {
-    public string DependencyId => QualifiedName(builder.Method);
+    public string DependencyId { get; }// => QualifiedName(builder);
     Action<CssBuilder> builder;
 
-    public CssFragmentDependency(Action<CssBuilder> build)
+    public CssFragmentDependency(Action<CssBuilder> build, string contentHash)
     {
+        this.DependencyId = contentHash;
         this.builder = build;
     }
 
@@ -20,24 +22,5 @@ public class CssFragmentDependency : IDependency, IDependencyDefaultImport
         if (cssTracker.InlineStylesheetBuilders.Contains(this.builder))
             return;
         cssTracker.InlineStylesheetBuilders.Add(this.builder);
-    }
-
-    internal static string QualifiedName(System.Reflection.MethodInfo methodInfo)
-    {
-        // Allow nested types, useful for ParentClass.Defs type of pattern
-        List<string> parentTypes = new List<string>();
-        Type parentType = methodInfo.DeclaringType;
-        parentTypes.Add(parentType.Name);
-        while (true)
-        {
-            parentType = parentType.DeclaringType;
-            if (parentType == null)
-                break;
-            parentTypes.Add(parentType.Name);
-        }
-        var parentSegment = string.Join("_", parentTypes.ToArray().Reverse());
-
-        // Add parameters count because C# supports method overloading
-        return $"{parentSegment}_{methodInfo.Name}_{methodInfo.GetParameters().Count() - 1}";// All start with SyntaxBuilder, skip that
     }
 }

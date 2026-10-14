@@ -153,9 +153,8 @@ public static class Program
             });
     }
 
-    public static CssFile CssFile => new CssFile()
+    public static CssFile CssFile => new CssFile("test.css")
     {
-        Name = "test.css",
         Fragments = [Style1]
     };
 
@@ -261,11 +260,29 @@ public static class Program
                     b.HeadAppend(b.CssFileReference(CssFile));
                     b.RequireCss(Style1);
                     b.RequireCss(Style2);
+
+                    var myClassName = b.RequireCss(b =>
+                    {
+                        const string myClass = "my-class";
+                        b.AddRule("." + myClass, b => { });
+                        return myClass;
+                    });
+
+                    b.RequireCss(b =>
+                    {
+                        //b.AddRule(".my-class", b => { b.AddStyle("other", "nonsense"); });
+
+                        const string myClass = "my-class";
+                        b.AddRule("." + myClass, b => { });
+
+                        return "def";
+                    });
                     b.BodyAppend(
                         b.HtmlDiv(
                             b =>
                             {
                                 b.AddClass("test-class");
+                                b.AddClass(myClassName);
                             },
                             b.Text("Test div")));
                 }));
