@@ -258,17 +258,17 @@ public static class Program
                 b =>
                 {
                     b.HeadAppend(b.CssFileReference(CssFile));
-                    b.RequireCss(Style1);
-                    b.RequireCss(Style2);
+                    b.Require(Style1);
+                    b.Require(Style2);
 
-                    var myClassName = b.RequireCss(b =>
+                    var myClassName = b.Require(b =>
                     {
                         const string myClass = "my-class";
                         b.AddRule("." + myClass, b => { });
                         return myClass;
                     });
 
-                    b.RequireCss(b =>
+                    b.Require(b =>
                     {
                         //b.AddRule(".my-class", b => { b.AddStyle("other", "nonsense"); });
 

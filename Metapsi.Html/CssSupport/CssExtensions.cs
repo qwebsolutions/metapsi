@@ -29,7 +29,7 @@ public static class CssExtensions
     /// </summary>
     /// <param name="b"></param>
     /// <param name="build"></param>
-    public static void RequireCss(this ICanRequireDependency b, Action<CssBuilder> build)
+    public static void Require(this ICanRequireDependency b, Action<CssBuilder> build)
     {
         CssBuilder cssBuilder = new CssBuilder();
         build(cssBuilder);
@@ -44,7 +44,7 @@ public static class CssExtensions
     /// <param name="b"></param>
     /// <param name="build"></param>
     /// <returns>Class names to use, in case there are more</returns>
-    public static TClassNames RequireCss<TClassNames>(this ICanRequireDependency b, Func<CssBuilder, TClassNames> build)
+    public static TClassNames Require<TClassNames>(this ICanRequireDependency b, Func<CssBuilder, TClassNames> build)
     {
         CssBuilder cssBuilder = new CssBuilder();
         var className = build(cssBuilder);
@@ -61,8 +61,8 @@ public static class CssExtensions
     /// <param name="b"></param>
     /// <param name="build"></param>
     /// <returns>Class name to use, in case it is a single one</returns>
-    public static string RequireCss(this ICanRequireDependency b, Func<CssBuilder, string> build)
+    public static string Require(this ICanRequireDependency b, Func<CssBuilder, string> build)
     {
-        return RequireCss<string>(b, build);
+        return Require<string>(b, build);
     }
 }
