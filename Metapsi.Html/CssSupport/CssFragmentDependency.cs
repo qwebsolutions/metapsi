@@ -8,19 +8,29 @@ namespace Metapsi.Html;
 public class CssFragmentDependency : IDependency, IDependencyDefaultImport
 {
     public string DependencyId { get; }// => QualifiedName(builder);
-    Action<CssBuilder> builder;
+    public Action<CssBuilder> Builder { get; }
+
+    public CssFragmentDependency(Action<CssBuilder> build)
+    {
+        this.Builder = build;
+        CssBuilder cssBuilder = new CssBuilder();
+        build(cssBuilder);
+        var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
+        var hash = EmbeddedFiles.Hash(outRule);
+        this.DependencyId = hash;
+    }
 
     public CssFragmentDependency(Action<CssBuilder> build, string contentHash)
     {
         this.DependencyId = contentHash;
-        this.builder = build;
+        this.Builder = build;
     }
 
     public void Import(HtmlBuilder b)
     {
         CssTrackerNode cssTracker = CssTrackerNode.Get(b);
-        if (cssTracker.InlineStylesheetBuilders.Contains(this.builder))
+        if (cssTracker.InPageFragments.Any(x => x.DependencyId == this.DependencyId))
             return;
-        cssTracker.InlineStylesheetBuilders.Add(this.builder);
+        cssTracker.InPageFragments.Add(this);
     }
 }

@@ -11,7 +11,7 @@ public static class CssExtensions
         {
             foreach (var fragment in cssFile.Fragments)
             {
-                tracker.ExternalStylesheetBuilders.Add(fragment);
+                tracker.ExternalFragments.Add(new CssFragmentDependency(fragment));
             }
         }
 
