@@ -281,7 +281,7 @@ public class ServerSideLayoutBuilder : ILayoutBuilder<ServerSideLayoutBuilder>
 
     public IHtmlPropsBuilder<TElement> GetPropsBuilder<TElement>()
     {
-        return new AttributesBuilder<TElement>();
+        return new AttributesBuilder<TElement>(htmlBuilder.Resolver);
     }
 
     public Var<TResult> If<TResult>(Var<bool> check, Func<ServerSideLayoutBuilder, Var<TResult>> ifTrue, Func<ServerSideLayoutBuilder, Var<TResult>> ifFalse)

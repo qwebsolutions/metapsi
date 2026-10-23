@@ -33,13 +33,13 @@ public static class StyleCompatibility
 {
 
 
-    public static string GenerateCss(
-        System.Action<IStyleBuilder> setHoverStyle)
-    {
-        var builder = new AttributesBuilder<HtmlDiv>();
-        setHoverStyle(builder);
-        return builder._attributes["style"];
-    }
+    //public static string GenerateCss(
+    //    System.Action<IStyleBuilder> setHoverStyle)
+    //{
+    //    var builder = new AttributesBuilder<HtmlDiv>();
+    //    setHoverStyle(builder);
+    //    return builder._attributes["style"];
+    //}
 
     //public static IHtmlNode HtmlStyleSheet(
     //    this HtmlBuilder b,

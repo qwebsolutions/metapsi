@@ -26,6 +26,11 @@ namespace Metapsi.Syntax
             return this.moduleBuilder.Resolver.ResolvePath(resource);
         }
 
+        public void Require(IDependency dependency)
+        {
+            this.moduleBuilder.Resolver.Import(dependency);
+        }
+
         public void AddClass(string className)
         {
             this.AddClass(this.Const(className));

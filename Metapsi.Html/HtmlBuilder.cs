@@ -225,7 +225,7 @@ public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency
 
     public IHtmlPropsBuilder<TElement> GetPropsBuilder<TElement>()
     {
-        return new AttributesBuilder<TElement>();
+        return new AttributesBuilder<TElement>(this.Resolver);
     }
 }
 
@@ -314,7 +314,7 @@ public static class HtmlBuilderExtensions
 
     public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, List<IHtmlNode> children)
     {
-        AttributesBuilder<TTag> builder = new();
+        AttributesBuilder<TTag> builder = new(b.Resolver);
         if (buildAttributes != null)
         {
             buildAttributes(builder);
