@@ -30,6 +30,18 @@ public class CssFragment : IDependency, IDependencyDefaultImport
         this.Builder = (CssBuilder b) => builder(b);
     }
 
+    public CssFragment(Action<CssBuilder> builder)
+    {
+        if (builder == null)
+            throw new ArgumentNullException(nameof(builder));
+        this.Builder = builder;
+
+        CssBuilder cssBuilder = new CssBuilder();
+        builder(cssBuilder);
+        var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
+        this.DependencyId = EmbeddedFiles.Hash(outRule);
+    }
+
     public void Import(HtmlBuilder b)
     {
         CssTrackerNode cssTracker = CssTrackerNode.Get(b);
