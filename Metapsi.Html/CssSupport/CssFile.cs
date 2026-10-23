@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Metapsi.Html;
 
@@ -11,7 +12,7 @@ public class CssFile : IResource, IResourceDefaultPath
     }
 
     public string Name { get; }
-    public HashSet<CssFragment> Fragments { get; set; } = new();
+    public List<CssFragment> Fragments { get; set; } = new();
 
     public string ResourceId => this.Name;
 
@@ -24,15 +25,12 @@ public class CssFile : IResource, IResourceDefaultPath
 
     public CssFile Add(CssFragment cssFragment)
     {
-        this.Fragments.Add(cssFragment);
+        if (!Fragments.Any(x => x.DependencyId == cssFragment.DependencyId))
+        {
+            this.Fragments.Add(cssFragment);
+        }
         return this;
     }
-
-    //public CssFile AddRules<TClassNames>(Func<CssBuilder, TClassNames> rulesBuilder)
-    //{
-    //    this.Fragments.Add(b => rulesBuilder(b));
-    //    return this;
-    //}
 
     public string ToCss(ToCssOptions toCssOptions = null)
     {
