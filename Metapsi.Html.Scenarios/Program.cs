@@ -133,14 +133,16 @@ public class TestCustomElement : CustomElement<DataModel>
 
 public static class Program
 {
-    public static void Style1(CssBuilder cssBuilder)
+    public static string Style1(CssBuilder cssBuilder)
     {
+        string className = "test-class";
         cssBuilder.AddRule(
-            ".test-class",
+            "." + className,
             b =>
             {
                 b.AddStyle("background-color", "red");
             });
+        return className;
     }
 
     public static void Style2(CssBuilder cssBuilder)
@@ -155,7 +157,7 @@ public static class Program
 
     public static CssFile CssFile => new CssFile("test.css")
     {
-        Fragments = [Style1]
+        Fragments = [new (Style1)]
     };
 
     public class Nested
@@ -257,32 +259,32 @@ public static class Program
             return MetapsiHttpResult.Result(HtmlBuilder.FromDefault(
                 b =>
                 {
-                    b.HeadAppend(b.CssFileReference(CssFile));
-                    b.Require(Style1);
-                    b.Require(Style2);
+                    //b.HeadAppend(b.CssFileReference(CssFile));
+                    //b.Require(Style1);
+                    //b.Require(Style2);
 
-                    var myClassName = b.Require(b =>
-                    {
-                        const string myClass = "my-class";
-                        b.AddRule("." + myClass, b => { });
-                        return myClass;
-                    });
+                    //var myClassName = b.Require(b =>
+                    //{
+                    //    const string myClass = "my-class";
+                    //    b.AddRule("." + myClass, b => { });
+                    //    return myClass;
+                    //});
 
-                    b.Require(b =>
-                    {
-                        //b.AddRule(".my-class", b => { b.AddStyle("other", "nonsense"); });
+                    //b.Require(b =>
+                    //{
+                    //    //b.AddRule(".my-class", b => { b.AddStyle("other", "nonsense"); });
 
-                        const string myClass = "my-class";
-                        b.AddRule("." + myClass, b => { });
+                    //    const string myClass = "my-class";
+                    //    b.AddRule("." + myClass, b => { });
 
-                        return "def";
-                    });
+                    //    return "def";
+                    //});
                     b.BodyAppend(
                         b.HtmlDiv(
                             b =>
                             {
-                                b.AddClass("test-class");
-                                b.AddClass(myClassName);
+                                b.AddClass(Style1);
+                                //b.AddClass(myClassName);
                             },
                             b.Text("Test div")));
                 }));

@@ -6,8 +6,8 @@ namespace Metapsi.Html;
 
 public class CssTrackerNode : IHtmlNode
 {
-    public List<CssFragmentDependency> ExternalFragments { get; set; } = new();
-    public List<CssFragmentDependency> InPageFragments { get; set; } = new();
+    public List<string> ExternalFragmentIds { get; set; } = new();
+    public HashSet<CssFragment> RequiredFragments { get; set; } = new();
 
     public bool IsEquivalentTo(IHtmlNode other)
     {
@@ -18,15 +18,13 @@ public class CssTrackerNode : IHtmlNode
 
     public string ToHtml(ToHtmlOptions options)
     {
-        //var externalBuilders = new HashSet<Action<CssBuilder>>(ExternalStylesheetBuilders.SelectMany(x => x.Fragments));
-
         var inlineStylesheet = HtmlBuilder.Node(b =>
         {
             return b.HtmlStyleSheet(b =>
             {
-                foreach (var inPageFragment in InPageFragments)
+                foreach (var inPageFragment in RequiredFragments)
                 {
-                    if (!ExternalFragments.Any(x => x.DependencyId == inPageFragment.DependencyId))
+                    if (!ExternalFragmentIds.Contains(inPageFragment.DependencyId))
                     {
                         if (inPageFragment.Builder != null)
                         {

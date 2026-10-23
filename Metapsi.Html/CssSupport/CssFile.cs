@@ -11,7 +11,7 @@ public class CssFile : IResource, IResourceDefaultPath
     }
 
     public string Name { get; }
-    public HashSet<System.Action<CssBuilder>> Fragments { get; set; } = new();
+    public HashSet<CssFragment> Fragments { get; set; } = new();
 
     public string ResourceId => this.Name;
 
@@ -22,24 +22,24 @@ public class CssFile : IResource, IResourceDefaultPath
         return $"/metapsi-css-file/{this.Name}?h={hash}";
     }
 
-    public CssFile AddRules(Action<CssBuilder> rulesBuilder)
+    public CssFile Add(CssFragment cssFragment)
     {
-        this.Fragments.Add(rulesBuilder);
+        this.Fragments.Add(cssFragment);
         return this;
     }
 
-    public CssFile AddRules<TClassNames>(Func<CssBuilder, TClassNames> rulesBuilder)
-    {
-        this.Fragments.Add(b => rulesBuilder(b));
-        return this;
-    }
+    //public CssFile AddRules<TClassNames>(Func<CssBuilder, TClassNames> rulesBuilder)
+    //{
+    //    this.Fragments.Add(b => rulesBuilder(b));
+    //    return this;
+    //}
 
     public string ToCss(ToCssOptions toCssOptions = null)
     {
         CssBuilder cssBuilder = new CssBuilder();
-        foreach (var fragmentBuilder in Fragments)
+        foreach (var cssFragment in Fragments)
         {
-            fragmentBuilder(cssBuilder);
+            cssFragment.Builder(cssBuilder);
         }
 
         return cssBuilder.Rule.ToCss(toCssOptions);
