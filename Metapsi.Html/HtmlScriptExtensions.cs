@@ -66,6 +66,6 @@ public static class HtmlScriptExtensions
         {
             throw new ArgumentException($"Invalid script content");
         }
-        return b.HtmlScript(buildAttributes, new RawTextNode(unsafeContent));
+        return b.HtmlScript(buildAttributes, RawTextNode.Unsafe(unsafeContent));
     }
 }

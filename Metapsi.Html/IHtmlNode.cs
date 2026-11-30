@@ -343,11 +343,17 @@ public static class SelfClosing
     };
 }
 
-internal class RawTextNode : IHtmlNode
+/// <summary>
+/// Node with no content escaping. Use with caution.
+/// </summary>
+/// <remarks>
+/// It should be rarely used, but valid cases exist, like pre-validated markdown or direct-conversion tools.
+/// </remarks>
+public class RawTextNode : IHtmlNode
 {
     private readonly string text;
 
-    public RawTextNode(string text)
+    private RawTextNode(string text)
     {
         this.text = text;
     }
@@ -364,5 +370,15 @@ internal class RawTextNode : IHtmlNode
     public string ToHtml(ToHtmlOptions options)
     {
         return this.text;
+    }
+
+    /// <summary>
+    /// The constructor for <see cref="RawTextNode"/> named as a reminder that the content is not escaped.
+    /// </summary>
+    /// <param name="content"></param>
+    /// <returns></returns>
+    public static RawTextNode Unsafe(string content)
+    {
+        return new RawTextNode(content);
     }
 }
