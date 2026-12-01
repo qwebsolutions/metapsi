@@ -28,8 +28,8 @@ public class HtmlDocument : HtmlTag
 {
     public HtmlDocument() : base("html")
     {
-        this.Children.Add(this.Head);
-        this.Children.Add(this.Body);
+        this.AddChild(this.Head);
+        this.AddChild(this.Body);
     }
 
     public HtmlTag Head { get; } = new HtmlTag("head");

@@ -52,8 +52,11 @@ public class HtmlText : IHtmlNode, IVNode
 public class HtmlTag : IHtmlNode, IVNode
 {
     public string Tag { get; } = string.Empty;
-    Dictionary<string, string> Attributes { get; set; } = new();
-    public List<IHtmlNode> Children { get; set; } = new();
+    public IReadOnlyDictionary<string, string> Attributes => attributes;
+    public IReadOnlyList<IHtmlNode> Children => children;
+
+    private readonly Dictionary<string, string> attributes = new();
+    private readonly List<IHtmlNode> children = new();
 
     public HtmlTag(string tag)
     {
@@ -64,19 +67,28 @@ public class HtmlTag : IHtmlNode, IVNode
         this.Tag = tag;
     }
 
-    public HtmlTag(string tag, Dictionary<string, string> attributes)
+    public HtmlTag(string tag, IReadOnlyDictionary<string, string> attributes, IEnumerable<IHtmlNode> children) : this(tag)
     {
-        if (ContainsForbiddenNameChar(tag))
-        {
-            throw new ArgumentException($"Invalid tag name '{tag}'", nameof(tag));
-        }
-        this.Tag = tag;
         foreach (var entry in attributes)
         {
-            if (ContainsForbiddenNameChar(entry.Key))
-                throw new System.Exception($"Invalid attribute name '{entry.Key}'");
-            this.Attributes[entry.Key] = entry.Value;
+            this.AddAttribute(entry.Key, entry.Value);
         }
+        foreach (var child in children)
+        {
+            this.AddChild(child);
+        }
+    }
+
+    public void AddAttribute(string name, string value)
+    {
+        if (ContainsForbiddenNameChar(name))
+            throw new System.Exception($"Invalid attribute name '{name}'");
+        this.attributes[name] = value;
+    }
+
+    public void AddChild(IHtmlNode htmlNode)
+    {
+        this.children.Add(htmlNode);
     }
 
     public override string ToString()

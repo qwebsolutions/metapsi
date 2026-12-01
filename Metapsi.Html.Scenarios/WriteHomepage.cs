@@ -27,7 +27,10 @@ public static partial class Scenario
                 var ce= b.RequireCustomElement<TestCustomElement>();
                 b.HeadAppend(b.HtmlTitle("Metapsi Playground"));
                 b.HeadAppend(b.HtmlStyle(b.Text("body { font-family : arial; display: flex; flex-direction: column; gap:20px; }")));
-
+                b.AddAttributes(b.Document.Body, b =>
+                {
+                    b.AddStyle("background-color", "white");
+                });
                 b.BodyAppend(b.Tag(ce.Tag));
 
                 b.BodyAppend(

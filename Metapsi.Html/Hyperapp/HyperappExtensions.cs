@@ -30,7 +30,7 @@ internal class HyperappCounterNode : IHtmlNode
         if (existing == null)
         {
             hCounter = new HyperappCounterNode();
-            b.Document.Children.Add(hCounter);
+            b.Document.AddChild(hCounter);
         }
         else
         {

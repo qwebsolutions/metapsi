@@ -285,7 +285,7 @@ public static class HtmlBuilderExtensions
         {
             if (!b.Document.Head.Children.Any(x => x.IsEquivalentTo(node)))
             {
-                b.Document.Head.Children.Add(node);
+                b.Document.Head.AddChild(node);
             }
         }
     }
@@ -297,23 +297,23 @@ public static class HtmlBuilderExtensions
     /// <param name="nodes"></param>
     public static void BodyAppend(this HtmlBuilder b, params IHtmlNode[] nodes)
     {
-        b.Document.Body.Children.AddRange(nodes);
-    }
-
-    /// <summary>
-    /// Creates a tag
-    /// </summary>
-    /// <param name="b"></param>
-    /// <param name="tagName"></param>
-    /// <param name="attributes"></param>
-    /// <param name="children"></param>
-    /// <returns></returns>
-    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, Dictionary<string, string> attributes, List<IHtmlNode> children)
-    {
-        return new HtmlTag(tagName, attributes)
+        foreach (var node in nodes)
         {
-            Children = children
-        };
+            b.Document.Body.AddChild(node);
+        }
+    }
+
+    public static void AddAttributes(this HtmlBuilder b, HtmlTag existingTag, Action<AttributesBuilder> add)
+    {
+        var attributesBuilder = new AttributesBuilder(b.DependencyResolver, b.ResourceResolver);
+        if (add != null)
+        {
+            add(attributesBuilder);
+        }
+        foreach (var attribute in attributesBuilder.Attributes)
+        {
+            existingTag.AddAttribute(attribute.Key, attribute.Value);
+        }
     }
 
     /// <summary>
@@ -324,7 +324,20 @@ public static class HtmlBuilderExtensions
     /// <param name="attributes"></param>
     /// <param name="children"></param>
     /// <returns></returns>
-    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, Dictionary<string, string> attributes, params IHtmlNode[] children)
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, IReadOnlyDictionary<string, string> attributes, List<IHtmlNode> children)
+    {
+        return new HtmlTag(tagName, attributes, children);
+    }
+
+    /// <summary>
+    /// Creates a tag
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="tagName"></param>
+    /// <param name="attributes"></param>
+    /// <param name="children"></param>
+    /// <returns></returns>
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, IReadOnlyDictionary<string, string> attributes, params IHtmlNode[] children)
     {
         return b.Tag(tagName, attributes, children.ToList());
     }
@@ -360,7 +373,7 @@ public static class HtmlBuilderExtensions
         {
             buildAttributes(builder);
         }
-        return b.Tag(tagName, builder._attributes, children);
+        return b.Tag(tagName, builder.Attributes, children);
     }
 
     public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)

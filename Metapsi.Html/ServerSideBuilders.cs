@@ -33,9 +33,10 @@ public class AttributesBuilder : IHtmlPropsBuilder
         this.resourceResolver = resolver;
     }
 
-    public Dictionary<string, string> Styles { get; set; } = new Dictionary<string, string>();
-    public HtmlAttributes _attributes { get; set; } = new();
+    public IReadOnlyDictionary<string, string> Attributes => attributes;
 
+    readonly Dictionary<string, string> styles = new Dictionary<string, string>();
+    readonly HtmlAttributes attributes = new();
 
     public void Require(IDependency dependency)
     {
@@ -50,9 +51,9 @@ public class AttributesBuilder : IHtmlPropsBuilder
     public void AddClass(string className)
     {
         string previousClass = "";
-        if (this._attributes.ContainsKey("class"))
+        if (this.attributes.ContainsKey("class"))
         {
-            previousClass = this._attributes["class"];
+            previousClass = this.attributes["class"];
         }
 
         this.SetAttribute("class", previousClass + " " + className);
@@ -64,8 +65,8 @@ public class AttributesBuilder : IHtmlPropsBuilder
         {
             throw new ArgumentException($"Invalid CSS property name '{property}'", nameof(property));
         }
-        this.Styles[property] = value;
-        this._attributes["style"] = string.Join(";", this.Styles.Select(x => $"{x.Key}:{x.Value}"));
+        this.styles[property] = value;
+        this.attributes["style"] = string.Join(";", this.styles.Select(x => $"{x.Key}:{x.Value}"));
     }
 
     public void AddStyle(string property, Var<string> value)
@@ -91,7 +92,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
         {
             throw new ArgumentException($"Invalid attribute name '{attributeName}'", nameof(attributeName));
         }
-        this._attributes[attributeName] = attributeValue;
+        this.attributes[attributeName] = attributeValue;
     }
 
     /// <summary>
@@ -106,7 +107,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
         {
             throw new ArgumentException($"Invalid attribute name '{attributeName}'", nameof(attributeName));
         }
-        this._attributes[attributeName] = "";
+        this.attributes[attributeName] = "";
     }
 
     //public void MergeAttributes(IHtmlProps htmlAttributes)
@@ -120,7 +121,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
 
     Syntax.Var<IHtmlProps> IHtmlPropsBuilder.GetProps()
     {
-        return new ServerVar<IHtmlProps>(this._attributes);
+        return new ServerVar<IHtmlProps>(this.attributes);
     }
 }
 
