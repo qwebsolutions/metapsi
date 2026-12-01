@@ -6,9 +6,7 @@
 		<LangVersion>11.0</LangVersion>
 		<TargetFrameworks>net8.0;net10.0;net47</TargetFrameworks>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
-		<Description>Simplified HTML tag methods for client-side generated web pages</Description>
-		<IncludeSource>true</IncludeSource>
-		<EmbedAllSources>true</EmbedAllSources>
+		<Description>Build self-contained, standards-based, self-resolving web applications</Description>
 	</PropertyGroup>
 
 	<ItemGroup>
