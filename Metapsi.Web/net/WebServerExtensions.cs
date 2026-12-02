@@ -46,9 +46,9 @@ namespace Metapsi.Web
                 var resourceResolver = httpContext.GetResourceResolver();
                 resourceOptions = new WebResourceProvider.ResourceOptions(
                     resourceResolver,
-                    new Serializer(),
-                    DefaultToHtmlOptions.ToJavaScriptOptions,
-                    DefaultToHtmlOptions.ToCssOptions);
+                    Default.JsonSerializer,
+                    Default.ToJavaScriptOptions,
+                    Default.ToCssOptions);
             }
 
             return resourceOptions;
@@ -90,10 +90,6 @@ namespace Metapsi.Web
             }).WithName(ResourceResolver.ResourceEndpointName);
         }
 
-        internal static readonly ToHtmlOptions DefaultToHtmlOptions = new ToHtmlOptions(
-            new Serializer(),
-            new ToJavaScriptOptions(),
-            new ToCssOptions());
 
         public static async Task WriteHtmlDocumentResponse(
             this HttpContext httpContext, 
@@ -102,7 +98,7 @@ namespace Metapsi.Web
         {
             if (options == null)
             {
-                options = DefaultToHtmlOptions;
+                options = Default.ToHtmlOptions;
             }
             string html = document.ToHtml(options);
             httpContext.Response.ContentType = System.Net.Mime.MediaTypeNames.Text.Html;
@@ -112,8 +108,8 @@ namespace Metapsi.Web
 
         public static Task WriteJsModuleResponse(this HttpContext httpContext, Metapsi.Syntax.Module module, ToJavaScriptOptions options = null, Metapsi.IJsonSerializer jsonSerializer = null)
         {
-            if (jsonSerializer == null) jsonSerializer = DefaultToHtmlOptions.JsonSerializer;
-            if (options == null) options = DefaultToHtmlOptions.ToJavaScriptOptions;
+            if (jsonSerializer == null) jsonSerializer = Default.JsonSerializer;
+            if (options == null) options = Default.ToJavaScriptOptions;
             return Metapsi.Web.HttpExtensions.WriteJsModuleResponse(new CfHttpResponse(httpContext.Response), module, jsonSerializer, options);
         }
 

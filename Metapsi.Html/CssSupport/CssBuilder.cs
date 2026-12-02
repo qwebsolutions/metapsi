@@ -5,17 +5,6 @@ using System.Linq;
 
 namespace Metapsi.Html;
 
-/// <summary>
-/// 
-/// </summary>
-public class ToCssOptions
-{
-    /// <summary>
-    /// 
-    /// </summary>
-    public int IndentSpaces { get; set; } = 2;
-}
-
 internal class CssRule
 {
     /// <summary>

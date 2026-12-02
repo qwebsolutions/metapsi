@@ -13,6 +13,16 @@
 		<ProjectReference Include="..\Metapsi.Module\Metapsi.Module.csproj" />
 	</ItemGroup>
 
+	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+		<Compile Remove="netframework\**\*.cs" />
+		<None Include="netframework\**\*.cs" />
+	</ItemGroup>
+
+	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net47'))">
+		<Compile Remove="net\**\*.cs" />
+		<None Include="net\**\*.cs" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<EmbeddedResource Include="embedded\Browser.js" LogicalName="Browser.js" />
 		<EmbeddedResource Include="embedded\LocalStorage.js" LogicalName="LocalStorage.js" />

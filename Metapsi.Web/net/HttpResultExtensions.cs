@@ -51,7 +51,7 @@ public static class MetapsiResult
 
     public static IResult Html(System.Action<HtmlBuilder> build)
     {
-        return Html(build, WebServerExtensions.DefaultToHtmlOptions);
+        return Html(build, Default.ToHtmlOptions);
     }
 
     public static IResult Js(System.Action<ModuleBuilder> build, ToJavaScriptOptions toJavaScriptOptions)
@@ -60,12 +60,12 @@ public static class MetapsiResult
         {
             throw new ArgumentNullException(nameof(toJavaScriptOptions));
         }
-        return new MetapsiJsBuilderResult(build, WebServerExtensions.DefaultToHtmlOptions.JsonSerializer, toJavaScriptOptions);
+        return new MetapsiJsBuilderResult(build, Default.JsonSerializer, toJavaScriptOptions);
     }
 
     public static IResult Js(System.Action<ModuleBuilder> build)
     {
-        return Js(build, WebServerExtensions.DefaultToHtmlOptions.ToJavaScriptOptions);
+        return Js(build, Default.ToJavaScriptOptions);
     }
 
     public static IResult Css(System.Action<CssBuilder> build, ToCssOptions toCssOptions)
@@ -79,7 +79,7 @@ public static class MetapsiResult
 
     public static IResult Css(System.Action<CssBuilder> build)
     {
-        return Css(build, WebServerExtensions.DefaultToHtmlOptions.ToCssOptions);
+        return Css(build, Default.ToCssOptions);
     }
 }
 
