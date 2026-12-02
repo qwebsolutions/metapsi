@@ -501,7 +501,7 @@ public static partial class ServerAction
         this ServerAction.Call serverCall,
         IEnumerable<Type> whitelistClasses,
         IJsonSerializer serializer,
-        params object[] services)
+        object[] services)
     {
         if (!whitelistClasses.Any(x => x.GetSemiQualifiedTypeName() == serverCall.Delegate.ClassName))
             throw new Exception($"Class {serverCall.Delegate.ClassName} is not whitelisted");

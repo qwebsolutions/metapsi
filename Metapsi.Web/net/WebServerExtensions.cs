@@ -1,5 +1,4 @@
 ﻿using Metapsi.Html;
-using Metapsi.Syntax;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -34,7 +33,7 @@ namespace Metapsi.Web
         public static RouteHandlerBuilder UseMetapsi(this IEndpointRouteBuilder endpoint)
         {
             WebResourceProvider.AutoRegisterModules(WebResourceProvider.Default);
-            
+
             return endpoint.UseResourceFiles();
         }
 
@@ -92,7 +91,7 @@ namespace Metapsi.Web
 
 
         public static async Task WriteHtmlDocumentResponse(
-            this HttpContext httpContext, 
+            this HttpContext httpContext,
             HtmlDocument document,
             ToHtmlOptions options = null)
         {
@@ -118,6 +117,14 @@ namespace Metapsi.Web
             var resourceResolver = httpContext.GetResourceResolver();
             httpContext.Response.ContentType = "text/css; charset=UTF-8";
             await httpContext.Response.WriteAsync(cssFile.ToCss(resourceResolver, options));
+        }
+    }
+
+    public static class ServerActionExtensions
+    {
+        public static async Task<object> Run(this ServerAction.Call serverAction, System.Collections.Generic.IEnumerable<System.Type> whitelistClasses, object[] services)
+        {
+            return await serverAction.Run(whitelistClasses, Default.JsonSerializer, services);
         }
     }
 }

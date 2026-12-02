@@ -698,7 +698,7 @@ public static class Program
         {
             try
             {
-                return Results.Ok(await call.Run([typeof(Program)], new Metapsi.Serializer(), testService));
+                return Results.Ok(await call.Run([typeof(Program)], [testService]));
             }
             catch(Exception ex)
             {
