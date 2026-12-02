@@ -27,4 +27,12 @@
 		<None Include="net\**\*.cs" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="net\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Metapsi.JsonSerializer\Metapsi.JsonSerializer.csproj" />
+	</ItemGroup>
+
 </Project>

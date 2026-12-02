@@ -11,8 +11,6 @@
 	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
 		<Compile Remove="netframework\**\*.cs" />
 		<None Include="netframework\**\*.cs" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="8.0.1" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
 		<EmbeddedResource Include="net\embedded\signalr.js" LogicalName="signalr.js" />
 		<EmbeddedResource Include="net\embedded\metapsi-signalr.js" LogicalName="metapsi-signalr.js" />
 	</ItemGroup>

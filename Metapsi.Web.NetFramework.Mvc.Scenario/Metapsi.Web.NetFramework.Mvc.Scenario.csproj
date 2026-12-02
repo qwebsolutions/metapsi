@@ -186,6 +186,10 @@
       <Project>{f933709b-b882-491c-999f-bb58327cc9be}</Project>
       <Name>Metapsi.Html</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Metapsi.JsonSerializer\Metapsi.JsonSerializer.csproj">
+      <Project>{a2b2774a-b7b6-4149-5a21-e27f44a0af60}</Project>
+      <Name>Metapsi.JsonSerializer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Metapsi.Module\Metapsi.Module.csproj">
       <Project>{a8c0a22e-4cb7-49aa-a921-2fd4fe775a2d}</Project>
       <Name>Metapsi.Module</Name>
