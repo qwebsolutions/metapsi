@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 public interface IGlobalServices
 {
-    INotesRepository Notes { get; }
+    IMessagesRepository Messages { get; }
 }
 
 public interface IRequestServices : IGlobalServices
@@ -22,12 +22,12 @@ public interface IRequestServices : IGlobalServices
 /// </summary>
 public class GlobalServices : IGlobalServices
 {
-    public GlobalServices(INotesRepository notes)
+    public GlobalServices(IMessagesRepository messages)
     {
-        Notes = notes;
+        Messages = messages;
     }
 
-    public INotesRepository Notes { get; }
+    public IMessagesRepository Messages { get; }
 }
 
 public class UserService : IUserService
@@ -67,7 +67,7 @@ public class RoutesService : IRoutesService
         return GetUrl(ClientSidePage);
     }
 
-    public async Task<string> GetPostNoteApiUrl()
+    public async Task<string> GetPostMessageApiUrl()
     {
         return GetUrl(PostMessageApi);
     }
@@ -95,7 +95,7 @@ public class RequestServices : IRequestServices
         this.Routes = new RoutesService(httpContext);
     }
 
-    public INotesRepository Notes => globalServices.Notes;
+    public IMessagesRepository Messages => globalServices.Messages;
     public IUserService User { get; }
     public IRoutesService Routes { get; }
 }
@@ -104,7 +104,7 @@ public class Program
 {
     public static async Task Main()
     {
-        var globalServices = new GlobalServices(new NotesRepository());
+        var globalServices = new GlobalServices(new MessagesRepository());
 
         var builder = WebApplication.CreateBuilder().AddMetapsi();
 
@@ -123,7 +123,7 @@ public class Program
 
         webApp.MapGet("/server-side", async (IRequestServices services) =>
         {
-            var model = await ServerSideOnlyPage.LoadModel(services.Routes, services.User, services.Notes);
+            var model = await ServerSideOnlyPage.LoadModel(services.User, services.Messages, services.Routes);
 
             return MetapsiResult.Html(Metapsi.Samples.ServerSideOnlyPage.ServerSideOnly, model);
 
@@ -131,19 +131,19 @@ public class Program
 
         webApp.MapGet("/client-side", async (IRequestServices services) =>
         {
-            var model = await ClientSideAlsoPage.LoadModel(services.User, services.Notes, services.Routes);
+            var model = await ClientSideAlsoPage.LoadModel(services.User, services.Messages, services.Routes);
 
             return MetapsiResult.Html(Metapsi.Samples.ClientSideAlsoPage.ClientSideAlso, model);
 
         }).WithName(RoutesService.ClientSidePage);
 
-        webApp.MapPost("/perfectly-normal-api", async (ClientSideOnlyArea.PostNoteRequest note, IRequestServices services, HttpContext httpContext) =>
+        webApp.MapPost("/perfectly-normal-api", async (ClientSideOnlyArea.PostMessageRequest message, IRequestServices services, HttpContext httpContext) =>
         {
-            await ClientSideOnlyArea.PostNote(
-                note,
+            await ClientSideOnlyArea.PostMessage(
+                message,
                 new CfHttpResponse(httpContext.Response),
                 services.User,
-                services.Notes,
+                services.Messages,
                 Metapsi.Default.JsonSerializer);
 
         }).WithName(RoutesService.PostMessageApi);

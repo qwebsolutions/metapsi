@@ -28,12 +28,12 @@ public static class ServerSideOnlyPage
         public string PostedAt { get; set; } = "";
     }
 
-    public static async Task<Model> LoadModel(IRoutesService routes, IUserService userService, INotesRepository notesRepository)
+    public static async Task<Model> LoadModel(IUserService userService, IMessagesRepository messagesRepository, IRoutesService routesService)
     {
-        var model = new Model(await routes.GetClientPageUrl());
+        var model = new Model(await routesService.GetClientPageUrl());
         var user = await userService.GetUser();
-        var notes = await notesRepository.LoadNotes(user.UserId);
-        model.Messages = notes.Select(x => new Message()
+        var messages = await messagesRepository.LoadMessages(user.UserId);
+        model.Messages = messages.Select(x => new Message()
         {
             UserName = user.UserName,
             Text = x.Content,
@@ -61,13 +61,13 @@ public static class ServerSideOnlyPage
             b.HtmlUl(
                 b =>
                 {
-                    b.AddClass(Stylesheet.Notes);
+                    b.AddClass(Stylesheet.Messages);
                 },
                 model.Messages.Select(x => b.HtmlLi(
                     b.HtmlSpan(
                         b =>
                         {
-                            b.AddClass(Stylesheet.NoteTime);
+                            b.AddClass(Stylesheet.MessageTime);
                         },
                         b.Text($"{x.UserName} · {x.PostedAt}")),
                     b.HtmlSpan(b.Text(x.Text)))).ToList()),

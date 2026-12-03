@@ -15,28 +15,28 @@ public static class ClientSideOnlyArea
     public class Model
     {
         public string PostUrl { get; set; }
-        public string Message { get; set; } = "";
-        public List<Note> Notes { get; set; } = new List<Note>();
+        public string DraftMessage { get; set; } = "";
+        public List<Message> Messages { get; set; } = new List<Message>();
     }
 
-    public class Note
+    public class Message
     {
         public string UserName { get; set; }
         public string Text { get; set; } = "";
-        public string TakenAt { get; set; } = "";
+        public string PostedAt { get; set; } = "";
     }
 
-    public class PostNoteRequest
+    public class PostMessageRequest
     {
-        public string Note { get; set; } = string.Empty;
+        public string Text { get; set; } = string.Empty;
     }
 
     // You can write cross-framework implementations if they are based on abstract services
-    public static async Task PostNote(
-        PostNoteRequest postNoteRequest,
+    public static async Task PostMessage(
+        PostMessageRequest postMessageRequest,
         CfHttpResponse httpResponse,
         IUserService userService,
-        INotesRepository notesService,
+        IMessagesRepository messagesRepository,
         Metapsi.IJsonSerializer jsonSerializer)
     {
         var user = await userService.GetUser();
@@ -46,18 +46,18 @@ public static class ClientSideOnlyArea
             return;
         }
 
-        await notesService.SaveNote(new INotesRepository.Note()
+        await messagesRepository.SaveMessage(new IMessagesRepository.Message()
         {
-            Content = postNoteRequest.Note,
+            Content = postMessageRequest.Text,
             Id = Guid.NewGuid().ToString(),
             Timestamp = DateTime.UtcNow,
             UserId = user.UserId
         });
-        var userNotes = await notesService.LoadNotes(user.UserId);
+        var userMessages = await messagesRepository.LoadMessages(user.UserId);
         await httpResponse.WriteJsonResponse(
-            new ClientSideOnlyArea.PostNoteResponse()
+            new ClientSideOnlyArea.PostMessageResponse()
             {
-                Notes = ToDisplayNotes(userNotes, userId =>
+                Messages = ToDisplayMessages(userMessages, userId =>
                 {
                     if (userId != user.UserId)
                     {
@@ -69,9 +69,9 @@ public static class ClientSideOnlyArea
             jsonSerializer);
     }
 
-    public class PostNoteResponse
+    public class PostMessageResponse
     {
-        public List<Note> Notes { get; set; } = new List<Note>();
+        public List<Message> Messages { get; set; } = new List<Message>();
     }
 
     public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
@@ -80,50 +80,50 @@ public static class ClientSideOnlyArea
             b =>
             {
                 b.AddClass(Stylesheet.Panel);
-                b.AddClass(Stylesheet.NoteTaker);
+                b.AddClass(Stylesheet.MessageBoard);
             },
             b.HtmlUl(
                 b =>
                 {
-                    b.AddClass(Stylesheet.Notes);
+                    b.AddClass(Stylesheet.Messages);
                 },
                 b.Map(
-                    b.Get(model, x => x.Notes),
-                    (b, note) => b.HtmlLi(
+                    b.Get(model, x => x.Messages),
+                    (b, message) => b.HtmlLi(
                         b.HtmlSpan(
                             b =>
                             {
-                                b.AddClass(Stylesheet.NoteTime);
+                                b.AddClass(Stylesheet.MessageTime);
                             },
-                            b.Text(b.FormatTimestamp(b.Get(note, x => x.TakenAt)))),
-                        b.HtmlSpan(b.Text(b.Get(note, x => x.Text)))))),
+                            b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))),
+                        b.HtmlSpan(b.Text(b.Get(message, x => x.Text)))))),
             b.HtmlTextarea(
                 b =>
                 {
                     b.AddClass(Stylesheet.Input);
                     b.SetAttribute("rows", "2");
-                    b.BindTo(model, x => x.Message);
+                    b.BindTo(model, x => x.DraftMessage);
                 }),
             b.HtmlButton(
                 b =>
                 {
                     b.AddClass(Stylesheet.Button);
-                    b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.Message))));
+                    b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.DraftMessage))));
                     b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
                     {
                         return b.MakeStateWithEffects(
                             b.Clone(model),
                             b.PostJsonEffect(
                                 b.Get(model, x => x.PostUrl),
-                                b.NewObj<PostNoteRequest>(
+                                b.NewObj<PostMessageRequest>(
                                     b=>
                                     {
-                                        b.Set(x => x.Note, b.Get(model, x => x.Message));
+                                        b.Set(x => x.Text, b.Get(model, x => x.DraftMessage));
                                     }),
-                                b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostNoteResponse> response) =>
+                                b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostMessageResponse> response) =>
                                 {
-                                    b.Set(model, x => x.Notes, b.Get(response, x => x.Notes));
-                                    b.Set(model, x => x.Message, b.Const(string.Empty));
+                                    b.Set(model, x => x.Messages, b.Get(response, x => x.Messages));
+                                    b.Set(model, x => x.DraftMessage, b.Const(string.Empty));
                                     return b.Clone(model);
                                 }),
                                 b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Html.Error> error) =>
@@ -137,11 +137,11 @@ public static class ClientSideOnlyArea
                 b.Text("Post message")));
     }
 
-    public static List<Note> ToDisplayNotes(IEnumerable<INotesRepository.Note> notes, Func<string, string> getUserName)
+    public static List<Message> ToDisplayMessages(IEnumerable<IMessagesRepository.Message> messages, Func<string, string> getUserName)
     {
-        return notes.Select(x => new ClientSideOnlyArea.Note()
+        return messages.Select(x => new ClientSideOnlyArea.Message()
         {
-            TakenAt = x.Timestamp.ToString("O"),
+            PostedAt = x.Timestamp.ToString("O"),
             Text = x.Content,
             UserName = getUserName(x.UserId)
         }).ToList();

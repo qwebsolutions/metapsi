@@ -18,7 +18,7 @@ public static class ClientSideAlsoPage
 
     public static async Task<Model> LoadModel(
         IUserService userService,
-        INotesRepository notesRepository,
+        IMessagesRepository messagesRepository,
         IRoutesService routesService)
     {
         var user = await userService.GetUser();
@@ -27,12 +27,12 @@ public static class ClientSideAlsoPage
             throw new System.Exception("No user");
         }
 
-        var notes = await notesRepository.LoadNotes(user.UserId);
+        var messages = await messagesRepository.LoadMessages(user.UserId);
 
         var model = new Model();
         model.ServerSideRoute = await routesService.GetServerPageUrl();
-        model.ClientModel.PostUrl = await routesService.GetPostNoteApiUrl();
-        model.ClientModel.Notes = ClientSideOnlyArea.ToDisplayNotes(notes, userId =>
+        model.ClientModel.PostUrl = await routesService.GetPostMessageApiUrl();
+        model.ClientModel.Messages = ClientSideOnlyArea.ToDisplayMessages(messages, userId =>
         {
             if (userId != user.UserId)
             {

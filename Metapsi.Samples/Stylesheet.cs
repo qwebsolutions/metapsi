@@ -75,9 +75,9 @@ public class Stylesheet
         return className;
     }
 
-    public static string NoteTaker(CssBuilder b)
+    public static string MessageBoard(CssBuilder b)
     {
-        var className = "metapsi-sample-note-taker";
+        var className = "metapsi-sample-message-board";
 
         b.AddRule($".{className}", b =>
         {
@@ -88,9 +88,9 @@ public class Stylesheet
         return className;
     }
 
-    public static string Notes(CssBuilder b)
+    public static string Messages(CssBuilder b)
     {
-        var className = "metapsi-sample-notes";
+        var className = "metapsi-sample-messages";
 
         b.AddRule($".{className}", b =>
         {
@@ -115,9 +115,9 @@ public class Stylesheet
         return className;
     }
 
-    public static string NoteTime(CssBuilder b)
+    public static string MessageTime(CssBuilder b)
     {
-        var className = "metapsi-sample-note-time";
+        var className = "metapsi-sample-message-time";
 
         b.AddRule($".{className}", b =>
         {
