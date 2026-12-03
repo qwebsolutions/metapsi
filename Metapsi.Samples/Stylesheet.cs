@@ -1,4 +1,7 @@
 ﻿using Metapsi.Html;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Metapsi.Samples;
 

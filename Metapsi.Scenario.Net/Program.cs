@@ -2,12 +2,10 @@
 using Metapsi.Web;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 public interface IGlobalServices
@@ -21,39 +19,6 @@ public interface IRequestServices : IGlobalServices
     IRoutesService Routes { get; }
 }
 
-public interface INotesRepository
-{
-    public class Note
-    {
-        public string Id { get; set; }
-        public string UserId { get; set; }
-        public DateTime Timestamp { get; set; }
-        public string Content { get; set; }
-    }
-
-    Task SaveNote(Note note);
-    Task<IEnumerable<Note>> LoadNotes(string userId);
-}
-
-public interface IUserService
-{
-    public class User
-    {
-        public string UserId { get; set; }
-        public string UserName { get; set; }
-        public string BrowserLanguage { get; set; }
-    }
-
-    Task<User> GetUser();
-}
-
-public interface IRoutesService
-{
-    Task<string> GetServerPageUrl();
-    Task<string> GetClientPageUrl();
-    Task<string> GetPostNoteApiUrl();
-}
-
 /// <summary>
 /// The singletons here
 /// </summary>
@@ -65,25 +30,6 @@ public class GlobalServices : IGlobalServices
     }
 
     public INotesRepository Notes { get; }
-}
-
-public class NotesRepository : INotesRepository
-{
-    private readonly ConcurrentDictionary<string, List<INotesRepository.Note>> notes = new();
-
-    public async Task<IEnumerable<INotesRepository.Note>> LoadNotes(string userId)
-    {
-        if (notes.TryGetValue(userId, out var userNotes))
-        {
-            return userNotes;
-        }
-        return new List<INotesRepository.Note>();
-    }
-
-    public async Task SaveNote(INotesRepository.Note note)
-    {
-
-    }
 }
 
 public class UserService : IUserService
@@ -120,6 +66,10 @@ public class UserService : IUserService
 
 public class RoutesService : IRoutesService
 {
+    public const string ServerSidePage = "server-side";
+    public const string ClientSidePage = "client-side";
+    public const string PostMessageApi = "post-message-api";
+
     private readonly HttpContext httpContext;
 
     public RoutesService(HttpContext httpContext)
@@ -129,17 +79,17 @@ public class RoutesService : IRoutesService
 
     public async Task<string> GetClientPageUrl()
     {
-        return GetUrl(Program.ClientSidePage);
+        return GetUrl(ClientSidePage);
     }
 
     public async Task<string> GetPostNoteApiUrl()
     {
-        return GetUrl(Program.PostMessageApi);
+        return GetUrl(PostMessageApi);
     }
 
     public async Task<string> GetServerPageUrl()
     {
-        return GetUrl(Program.ServerSidePage);
+        return GetUrl(ServerSidePage);
     }
 
     private string GetUrl(string name)
@@ -167,10 +117,6 @@ public class RequestServices : IRequestServices
 
 public class Program
 {
-    public const string ServerSidePage = "server-side";
-    public const string ClientSidePage = "client-side";
-    public const string PostMessageApi = "post-message-api";
-
     public static async Task Main()
     {
         var globalServices = new GlobalServices(new NotesRepository());
@@ -196,7 +142,7 @@ public class Program
 
             return MetapsiResult.Html(Metapsi.Samples.ServerSideOnlyPage.ServerSideOnly, model);
 
-        }).WithName(ServerSidePage);
+        }).WithName(RoutesService.ServerSidePage);
 
         webApp.MapGet("/client-side", async (IRequestServices services) =>
         {
@@ -205,12 +151,42 @@ public class Program
 
             return MetapsiResult.Html(Metapsi.Samples.ClientSideAlsoPage.ClientSideAlso, model);
 
-        }).WithName(ClientSidePage);
+        }).WithName(RoutesService.ClientSidePage);
 
-        webApp.MapPost("/perfectly-normal-api", async (ClientSideOnlyArea.PostNoteRequest note) =>
+        webApp.MapPost("/perfectly-normal-api", async (ClientSideOnlyArea.PostNoteRequest note, IRequestServices services, HttpContext httpContext) =>
         {
-            return Results.Ok();
-        }).WithName(PostMessageApi);
+            await ClientSideOnlyArea.PostNote(
+                note,
+                new CfHttpResponse(httpContext.Response),
+                services.User,
+                services.Notes,
+                Metapsi.Default.JsonSerializer);
+
+            //var user = await services.User.GetUser();
+            //if (user == null)
+            //{
+            //    return Results.Forbid();
+            //}
+
+            //await services.Notes.SaveNote(new INotesRepository.Note()
+            //{
+            //    Content = note.Note,
+            //    Id = Guid.NewGuid().ToString(),
+            //    Timestamp = DateTime.UtcNow,
+            //    UserId = user.UserId
+            //});
+            //var userNotes = await services.Notes.LoadNotes(user.UserId);
+            //return Results.Ok(new ClientSideOnlyArea.PostNoteResponse()
+            //{
+            //    Notes = userNotes.Select(x => new ClientSideOnlyArea.Note()
+            //    {
+            //        TakenAt = x.Timestamp.ToString(""),
+            //        Text = x.Content,
+            //        UserName = user.UserName
+            //    }).ToList()
+            //});
+
+        }).WithName(RoutesService.PostMessageApi);
 
         await webApp.RunAsync();
     }

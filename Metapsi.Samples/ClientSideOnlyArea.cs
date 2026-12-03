@@ -1,7 +1,11 @@
 ﻿using Metapsi.Html;
 using Metapsi.Hyperapp;
 using Metapsi.Syntax;
+using Metapsi.Web;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Metapsi.Samples;
 
@@ -16,6 +20,7 @@ public static class ClientSideOnlyArea
 
     public class Note
     {
+        public string UserName { get; set; }
         public string Text { get; set; } = "";
         public string TakenAt { get; set; } = "";
     }
@@ -23,6 +28,42 @@ public static class ClientSideOnlyArea
     public class PostNoteRequest
     {
         public string Note { get; set; } = string.Empty;
+    }
+
+    // You can write cross-framework implementations if they are based on abstract services
+    public static async Task PostNote(
+        PostNoteRequest postNoteRequest,
+        CfHttpResponse httpResponse,
+        IUserService userService,
+        INotesRepository notesService,
+        Metapsi.IJsonSerializer jsonSerializer)
+    {
+        var user = await userService.GetUser();
+        if (user == null)
+        {
+            await httpResponse.SetStatusCode(403);
+            return;
+        }
+
+        await notesService.SaveNote(new INotesRepository.Note()
+        {
+            Content = postNoteRequest.Note,
+            Id = Guid.NewGuid().ToString(),
+            Timestamp = DateTime.UtcNow,
+            UserId = user.UserId
+        });
+        var userNotes = await notesService.LoadNotes(user.UserId);
+        await httpResponse.WriteJsonResponse(
+            new ClientSideOnlyArea.PostNoteResponse()
+            {
+                Notes = userNotes.Select(x => new ClientSideOnlyArea.Note()
+                {
+                    TakenAt = x.Timestamp.ToString(""),
+                    Text = x.Content,
+                    UserName = user.UserName
+                }).ToList()
+            },
+            jsonSerializer);
     }
 
     public class PostNoteResponse
