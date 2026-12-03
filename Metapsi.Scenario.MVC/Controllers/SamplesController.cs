@@ -34,15 +34,5 @@ namespace Metapsi.Scenario.MVC.Controllers
                 GlobalServices.Messages,
                 GlobalServices.JsonSerializer);
         }
-
-        public async Task Resource(string package, string version, string fileName)
-        {
-            await GlobalServices.ResourceWriter.WriteAsync(
-                package,
-                version,
-                fileName,
-                new CfHttpResponse(System.Web.HttpContext.Current.Response),
-                new MvcResourceResolver(Url).GetResourceOptions());
-        }
     }
 }

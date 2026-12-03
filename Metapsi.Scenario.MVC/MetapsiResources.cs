@@ -1,11 +1,30 @@
 ﻿using Metapsi.Html;
+using Metapsi.Web;
 using System;
+using System.Threading.Tasks;
 using System.Web.Mvc;
 
 namespace Metapsi.Scenario.MVC
 {
+    public class MetapsiResourceController : Controller
+    {
+        public async Task Resource(string package, string version, string fileName)
+        {
+            await MvcResourceResolver.ResourceWriter.WriteAsync(
+                package,
+                version,
+                fileName,
+                new CfHttpResponse(System.Web.HttpContext.Current.Response),
+                new MvcResourceResolver(Url).GetResourceOptions());
+        }
+    }
+
     public class MvcResourceResolver : Metapsi.IResourceResolver
     {
+        private static readonly Metapsi.IJsonSerializer JsonSerializer = new NewtonsoftJsonSerializer();
+        private static readonly VersionsRepository VersionsRepository = new VersionsRepository();
+        internal static readonly IResourceWriter ResourceWriter = new InMemoryResourceWriter(WebResourceProvider.Default);
+
         private readonly UrlHelper url;
 
         public MvcResourceResolver(UrlHelper url)
@@ -20,7 +39,7 @@ namespace Metapsi.Scenario.MVC
 
         public string ResolvePath(Metapsi.IResource resource)
         {
-            if (!GlobalServices.VersionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
+            if (!VersionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
             {
                 var webResourceBuilder = WebResourceProvider.Default.GetWebResourceBuilder(resource.Package, resource.FileName);
                 if (webResourceBuilder == null)
@@ -32,18 +51,18 @@ namespace Metapsi.Scenario.MVC
                 version = webResource.Version;
                 if (!webResourceBuilder.ReloadEnabled)
                 {
-                    GlobalServices.VersionsRepository.FreezeVersion(resource, version);
+                    VersionsRepository.FreezeVersion(resource, version);
                 }
             }
 
-            return url.Action("Resource", "Samples", new { package = resource.Package, version = version, fileName = resource.FileName });
+            return url.Action("Resource", "MetapsiResource", new { package = resource.Package, version = version, fileName = resource.FileName });
         }
 
         public WebResourceProvider.ResourceOptions GetResourceOptions()
         {
             return new WebResourceProvider.ResourceOptions(
                 this,
-                GlobalServices.JsonSerializer,
+                JsonSerializer,
                 Metapsi.Default.ToJavaScriptOptions,
                 Metapsi.Default.ToCssOptions);
         }
