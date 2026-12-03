@@ -200,7 +200,7 @@ public static partial class Intl
     /// <returns></returns>
     public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<string> locales, Var<DateTimeFormatOptions> options)
     {
-        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
     }
 
     /// <summary>
@@ -212,7 +212,7 @@ public static partial class Intl
     /// <returns></returns>
     public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<Locale> locales, Var<DateTimeFormatOptions> options)
     {
-        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
     }
 
     /// <summary>
@@ -224,6 +224,6 @@ public static partial class Intl
     /// <returns></returns>
     public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<List<Locale>> locales, Var<DateTimeFormatOptions> options)
     {
-        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
     }
 }
