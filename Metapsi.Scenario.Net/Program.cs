@@ -41,23 +41,10 @@ public class UserService : IUserService
 
     public async Task<IUserService.User> GetUser()
     {
-        // Extract browser language here
-        var browserLanguage = string.Empty;
-        double bestQuality = -1;
-        foreach (var language in httpContext.Request.GetTypedHeaders().AcceptLanguage)
-        {
-            var quality = language.Quality ?? 1;
-            if (language.Value.Value != "*" && quality > bestQuality)
-            {
-                bestQuality = quality;
-                browserLanguage = language.Value.Value;
-            }
-        }
         return new IUserService.User()
         {
             UserId = "user",
-            UserName = "User",
-            BrowserLanguage = browserLanguage
+            UserName = "User"
         };
     }
 }
