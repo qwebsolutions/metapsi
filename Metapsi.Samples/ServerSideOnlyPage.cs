@@ -1,4 +1,7 @@
 ﻿using Metapsi.Html;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Metapsi.Samples;
@@ -15,11 +18,28 @@ public static class ServerSideOnlyPage
         public string Title { get; set; } = "Server-side only page";
         public string Explainer { get; set; } = "This shows a server-side-only rendered page. No JS is used, because it's not needed";
         public string ClientSideRoute { get; }
+        public List<Message> Messages { get; set; } = new List<Message>();
     }
 
-    public static async Task<Model> LoadModel(string goToClientSideUrl)
+    public class Message
     {
-        return new Model(goToClientSideUrl);
+        public string UserName { get; set; } = "";
+        public string Text { get; set; } = "";
+        public string PostedAt { get; set; } = "";
+    }
+
+    public static async Task<Model> LoadModel(IRoutesService routes, IUserService userService, INotesRepository notesRepository)
+    {
+        var model = new Model(await routes.GetClientPageUrl());
+        var user = await userService.GetUser();
+        var notes = await notesRepository.LoadNotes(user.UserId);
+        model.Messages = notes.Select(x => new Message()
+        {
+            UserName = user.UserName,
+            Text = x.Content,
+            PostedAt = x.Timestamp.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " UTC"
+        }).ToList();
+        return model;
     }
 
     public static void ServerSideOnly(HtmlBuilder b, Model model)
@@ -38,6 +58,19 @@ public static class ServerSideOnlyPage
                         b.AddClass(Stylesheet.Explainer);
                     },
                     b.Text(model.Explainer))),
+            b.HtmlUl(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Notes);
+                },
+                model.Messages.Select(x => b.HtmlLi(
+                    b.HtmlSpan(
+                        b =>
+                        {
+                            b.AddClass(Stylesheet.NoteTime);
+                        },
+                        b.Text($"{x.UserName} · {x.PostedAt}")),
+                    b.HtmlSpan(b.Text(x.Text)))).ToList()),
             b.HtmlA(
                 b =>
                 {

@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using static IUserService;
 
 namespace Metapsi.Samples;
 
@@ -56,12 +57,14 @@ public static class ClientSideOnlyArea
         await httpResponse.WriteJsonResponse(
             new ClientSideOnlyArea.PostNoteResponse()
             {
-                Notes = userNotes.Select(x => new ClientSideOnlyArea.Note()
+                Notes = ToDisplayNotes(userNotes, userId =>
                 {
-                    TakenAt = x.Timestamp.ToString("O"),
-                    Text = x.Content,
-                    UserName = user.UserName
-                }).ToList()
+                    if (userId != user.UserId)
+                    {
+                        throw new Exception("Invalid user id");
+                    }
+                    return user.UserName;
+                })
             },
             jsonSerializer);
     }
@@ -131,7 +134,17 @@ public static class ClientSideOnlyArea
                                 })));
                     }));
                 },
-                b.Text("Take note")));
+                b.Text("Post message")));
+    }
+
+    public static List<Note> ToDisplayNotes(IEnumerable<INotesRepository.Note> notes, Func<string, string> getUserName)
+    {
+        return notes.Select(x => new ClientSideOnlyArea.Note()
+        {
+            TakenAt = x.Timestamp.ToString("O"),
+            Text = x.Content,
+            UserName = getUserName(x.UserId)
+        }).ToList();
     }
 
     public static Var<string> FormatTimestamp(this SyntaxBuilder b, Var<string> isoTimestamp)

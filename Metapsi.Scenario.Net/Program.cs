@@ -123,7 +123,7 @@ public class Program
 
         webApp.MapGet("/server-side", async (IRequestServices services) =>
         {
-            var model = await ServerSideOnlyPage.LoadModel(await services.Routes.GetClientPageUrl());
+            var model = await ServerSideOnlyPage.LoadModel(services.Routes, services.User, services.Notes);
 
             return MetapsiResult.Html(Metapsi.Samples.ServerSideOnlyPage.ServerSideOnly, model);
 
@@ -131,8 +131,7 @@ public class Program
 
         webApp.MapGet("/client-side", async (IRequestServices services) =>
         {
-            var user = await services.User.GetUser();
-            var model = await ClientSideAlsoPage.LoadModel(await services.Routes.GetPostNoteApiUrl(), await services.Routes.GetServerPageUrl());
+            var model = await ClientSideAlsoPage.LoadModel(services.User, services.Notes, services.Routes);
 
             return MetapsiResult.Html(Metapsi.Samples.ClientSideAlsoPage.ClientSideAlso, model);
 
