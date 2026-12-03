@@ -115,6 +115,21 @@ public class Stylesheet
         return className;
     }
 
+    public static string EmptyState(CssBuilder b)
+    {
+        var className = "metapsi-sample-empty-state";
+
+        b.AddRule($".{className}", b =>
+        {
+            b.AddStyle("padding", "1rem");
+            b.AddStyle("border", "1px dashed #d0d7de");
+            b.AddStyle("border-radius", "8px");
+            b.AddStyle("text-align", "center");
+            b.AddStyle("color", "#6a737d");
+        });
+        return className;
+    }
+
     public static string MessageTime(CssBuilder b)
     {
         var className = "metapsi-sample-message-time";

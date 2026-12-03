@@ -58,19 +58,26 @@ public static class ServerSideOnlyPage
                         b.AddClass(Stylesheet.Explainer);
                     },
                     b.Text(model.Explainer))),
-            b.HtmlUl(
-                b =>
-                {
-                    b.AddClass(Stylesheet.Messages);
-                },
-                model.Messages.Select(x => b.HtmlLi(
-                    b.HtmlSpan(
-                        b =>
-                        {
-                            b.AddClass(Stylesheet.MessageTime);
-                        },
-                        b.Text($"{x.UserName} · {x.PostedAt}")),
-                    b.HtmlSpan(b.Text(x.Text)))).ToList()),
+            model.Messages.Any()
+                ? b.HtmlUl(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.Messages);
+                    },
+                    model.Messages.Select(x => b.HtmlLi(
+                        b.HtmlSpan(
+                            b =>
+                            {
+                                b.AddClass(Stylesheet.MessageTime);
+                            },
+                            b.Text($"{x.UserName} · {x.PostedAt}")),
+                        b.HtmlSpan(b.Text(x.Text)))).ToList())
+                : b.HtmlDiv(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.EmptyState);
+                    },
+                    b.Text("You have no messages")),
             b.HtmlA(
                 b =>
                 {

@@ -82,21 +82,31 @@ public static class ClientSideOnlyArea
                 b.AddClass(Stylesheet.Panel);
                 b.AddClass(Stylesheet.MessageBoard);
             },
-            b.HtmlUl(
-                b =>
-                {
-                    b.AddClass(Stylesheet.Messages);
-                },
-                b.Map(
-                    b.Get(model, x => x.Messages),
-                    (b, message) => b.HtmlLi(
-                        b.HtmlSpan(
-                            b =>
-                            {
-                                b.AddClass(Stylesheet.MessageTime);
-                            },
-                            b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))),
-                        b.HtmlSpan(b.Text(b.Get(message, x => x.Text)))))),
+            b.Optional(
+                b.Get(model, x => x.Messages.Any()),
+                b => b.HtmlUl(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.Messages);
+                    },
+                    b.Map(
+                        b.Get(model, x => x.Messages),
+                        (b, message) => b.HtmlLi(
+                            b.HtmlSpan(
+                                b =>
+                                {
+                                    b.AddClass(Stylesheet.MessageTime);
+                                },
+                                b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))),
+                            b.HtmlSpan(b.Text(b.Get(message, x => x.Text))))))),
+            b.Optional(
+                b.Not(b.Get(model, x => x.Messages.Any())),
+                b => b.HtmlDiv(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.EmptyState);
+                    },
+                    b.Text("No messages yet. Write the first one below."))),
             b.HtmlTextarea(
                 b =>
                 {
