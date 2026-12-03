@@ -22,8 +22,8 @@ public static class ClientSideAlsoPage
         var model = new Model();
         model.ServerSideRoute = goToServerSideUrl;
         model.ClientModel.PostUrl = postApiUrl;
-        model.ClientModel.Notes.Add(new ClientSideOnlyArea.Note() { Text = "Notes are rendered client-side, from a list the server sent with the page", TakenAt = DateTime.UtcNow.AddMinutes(-3).ToString("s") + "Z" });
-        model.ClientModel.Notes.Add(new ClientSideOnlyArea.Note() { Text = "Write a note below and press Take note", TakenAt = DateTime.UtcNow.AddMinutes(-2).ToString("s") + "Z" });
+        model.ClientModel.Notes.Add(new ClientSideOnlyArea.Note() { Text = "Notes are rendered client-side, from a list the server sent with the page", TakenAt = DateTime.UtcNow.AddMinutes(-3).ToString("O") });
+        model.ClientModel.Notes.Add(new ClientSideOnlyArea.Note() { Text = "Write a note below and press Take note", TakenAt = DateTime.UtcNow.AddMinutes(-2).ToString("O") });
         return model;
     }
 

@@ -58,7 +58,7 @@ public static class ClientSideOnlyArea
             {
                 Notes = userNotes.Select(x => new ClientSideOnlyArea.Note()
                 {
-                    TakenAt = x.Timestamp.ToString(""),
+                    TakenAt = x.Timestamp.ToString("O"),
                     Text = x.Content,
                     UserName = user.UserName
                 }).ToList()
@@ -86,14 +86,26 @@ public static class ClientSideOnlyArea
                 },
                 b.Map(
                     b.Get(model, x => x.Notes),
-                    (b, note) => b.HtmlLi(
-                        b.HtmlSpan(
-                            b =>
+                    (b, note) =>
+                    {
+                        var takenAt = b.Construct(b.GetClass<object>("Date"), b.Get(note, x => x.TakenAt));
+                        var dateTimeFormat = b.NewIntlDateTimeFormat(
+                            b.NewCollection<Intl.Locale>(),
+                            b.NewObj<Intl.DateTimeFormatOptions>(b =>
                             {
-                                b.AddClass(Stylesheet.NoteTime);
-                            },
-                            b.Text(b.FormatLocaleDateTime(b.ParseDate(b.Get(note, x => x.TakenAt)), b.Const("en-GB")))),
-                        b.HtmlSpan(b.Text(b.Get(note, x => x.Text)))))),
+                                b.Set(x => x.dateStyle, "medium");
+                                b.Set(x => x.timeStyle, "short");
+                            }));
+
+                        return b.HtmlLi(
+                            b.HtmlSpan(
+                                b =>
+                                {
+                                    b.AddClass(Stylesheet.NoteTime);
+                                },
+                                b.Text(b.On(dateTimeFormat, x => x.Call<string>("format", takenAt)))),
+                            b.HtmlSpan(b.Text(b.Get(note, x => x.Text))));
+                    })),
             b.HtmlTextarea(
                 b =>
                 {
