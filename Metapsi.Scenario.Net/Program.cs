@@ -44,7 +44,7 @@ public interface IUserService
         public string BrowserLanguage { get; set; }
     }
 
-    User GetUser();
+    Task<User> GetUser();
 }
 
 public interface IRoutesService
@@ -95,10 +95,20 @@ public class UserService : IUserService
         this.httpContext = httpContext;
     }
 
-    public IUserService.User GetUser()
+    public async Task<IUserService.User> GetUser()
     {
         // Extract browser language here
         var browserLanguage = string.Empty;
+        double bestQuality = -1;
+        foreach (var language in httpContext.Request.GetTypedHeaders().AcceptLanguage)
+        {
+            var quality = language.Quality ?? 1;
+            if (language.Value.Value != "*" && quality > bestQuality)
+            {
+                bestQuality = quality;
+                browserLanguage = language.Value.Value;
+            }
+        }
         return new IUserService.User()
         {
             UserId = "user",
@@ -190,6 +200,7 @@ public class Program
 
         webApp.MapGet("/client-side", async (IRequestServices services) =>
         {
+            var user = await services.User.GetUser();
             var model = await ClientSideAlsoPage.LoadModel(await services.Routes.GetPostNoteApiUrl(), await services.Routes.GetServerPageUrl());
 
             return MetapsiResult.Html(Metapsi.Samples.ClientSideAlsoPage.ClientSideAlso, model);
