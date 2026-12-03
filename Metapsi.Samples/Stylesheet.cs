@@ -18,7 +18,7 @@ public class Stylesheet
             b.AddStyle("font-size", "16px");
             b.AddStyle("line-height", "1.6");
             b.AddStyle("color", "#1f2328");
-            b.AddStyle("background-color", "#f4f8f5");
+            b.AddStyle("background-color", "#f5f6f8");
         });
     }
 
@@ -30,7 +30,7 @@ public class Stylesheet
         {
             b.AddStyle("padding", "1.25rem 1.5rem");
             b.AddStyle("background-color", "#ffffff");
-            b.AddStyle("border", "1px solid #dbe7df");
+            b.AddStyle("border", "1px solid #dde1e7");
             b.AddStyle("border-radius", "10px");
             b.AddStyle("box-shadow", "0 1px 2px rgba(16, 24, 40, 0.06)");
         });
@@ -58,7 +58,7 @@ public class Stylesheet
             b.AddStyle("align-self", "flex-start");
             b.AddStyle("padding", "0.625rem 1.125rem");
             b.AddStyle("border-radius", "8px");
-            b.AddStyle("background-color", "#1f7a4d");
+            b.AddStyle("background-color", "#475569");
             b.AddStyle("color", "#ffffff");
             b.AddStyle("font-weight", "600");
             b.AddStyle("text-decoration", "none");
@@ -66,7 +66,7 @@ public class Stylesheet
 
         b.AddRule($"a.{className}:hover", b =>
         {
-            b.AddStyle("background-color", "#17603c");
+            b.AddStyle("background-color", "#334155");
             b.AddStyle("cursor", "pointer");
         });
         return className;
@@ -101,7 +101,7 @@ public class Stylesheet
 
         b.AddRule($".{className}:focus", b =>
         {
-            b.AddStyle("outline", "2px solid #1f7a4d");
+            b.AddStyle("outline", "2px solid #475569");
             b.AddStyle("outline-offset", "0");
             b.AddStyle("border-color", "transparent");
         });
@@ -118,7 +118,7 @@ public class Stylesheet
             b.AddStyle("font", "inherit");
             b.AddStyle("font-weight", "600");
             b.AddStyle("color", "#ffffff");
-            b.AddStyle("background-color", "#1f7a4d");
+            b.AddStyle("background-color", "#475569");
             b.AddStyle("border", "none");
             b.AddStyle("border-radius", "8px");
             b.AddStyle("cursor", "pointer");
@@ -126,7 +126,7 @@ public class Stylesheet
 
         b.AddRule($".{className}:hover:not(:disabled)", b =>
         {
-            b.AddStyle("background-color", "#17603c");
+            b.AddStyle("background-color", "#334155");
         });
 
         b.AddRule($".{className}:disabled", b =>
