@@ -4,8 +4,6 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Linq;
 using System.Threading.Tasks;
 
 public interface IGlobalServices
@@ -161,30 +159,6 @@ public class Program
                 services.User,
                 services.Notes,
                 Metapsi.Default.JsonSerializer);
-
-            //var user = await services.User.GetUser();
-            //if (user == null)
-            //{
-            //    return Results.Forbid();
-            //}
-
-            //await services.Notes.SaveNote(new INotesRepository.Note()
-            //{
-            //    Content = note.Note,
-            //    Id = Guid.NewGuid().ToString(),
-            //    Timestamp = DateTime.UtcNow,
-            //    UserId = user.UserId
-            //});
-            //var userNotes = await services.Notes.LoadNotes(user.UserId);
-            //return Results.Ok(new ClientSideOnlyArea.PostNoteResponse()
-            //{
-            //    Notes = userNotes.Select(x => new ClientSideOnlyArea.Note()
-            //    {
-            //        TakenAt = x.Timestamp.ToString(""),
-            //        Text = x.Content,
-            //        UserName = user.UserName
-            //    }).ToList()
-            //});
 
         }).WithName(RoutesService.PostMessageApi);
 

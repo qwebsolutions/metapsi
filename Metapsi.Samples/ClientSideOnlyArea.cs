@@ -86,26 +86,14 @@ public static class ClientSideOnlyArea
                 },
                 b.Map(
                     b.Get(model, x => x.Notes),
-                    (b, note) =>
-                    {
-                        var takenAt = b.Construct(b.GetClass<object>("Date"), b.Get(note, x => x.TakenAt));
-                        var dateTimeFormat = b.NewIntlDateTimeFormat(
-                            b.NewCollection<Intl.Locale>(),
-                            b.NewObj<Intl.DateTimeFormatOptions>(b =>
+                    (b, note) => b.HtmlLi(
+                        b.HtmlSpan(
+                            b =>
                             {
-                                b.Set(x => x.dateStyle, "medium");
-                                b.Set(x => x.timeStyle, "short");
-                            }));
-
-                        return b.HtmlLi(
-                            b.HtmlSpan(
-                                b =>
-                                {
-                                    b.AddClass(Stylesheet.NoteTime);
-                                },
-                                b.Text(b.On(dateTimeFormat, x => x.Call<string>("format", takenAt)))),
-                            b.HtmlSpan(b.Text(b.Get(note, x => x.Text))));
-                    })),
+                                b.AddClass(Stylesheet.NoteTime);
+                            },
+                            b.Text(b.FormatTimestamp(b.Get(note, x => x.TakenAt)))),
+                        b.HtmlSpan(b.Text(b.Get(note, x => x.Text)))))),
             b.HtmlTextarea(
                 b =>
                 {
@@ -144,5 +132,19 @@ public static class ClientSideOnlyArea
                     }));
                 },
                 b.Text("Take note")));
+    }
+
+    public static Var<string> FormatTimestamp(this SyntaxBuilder b, Var<string> isoTimestamp)
+    {
+        var date = b.Construct(b.GetClass<object>("Date"), isoTimestamp);
+        var dateTimeFormat = b.NewIntlDateTimeFormat(
+            b.Get(b.Window(), x => x.navigator.languages),
+            b.NewObj<Intl.DateTimeFormatOptions>(b =>
+            {
+                b.Set(x => x.dateStyle, "medium");
+                b.Set(x => x.timeStyle, "short");
+            }));
+
+        return b.On(dateTimeFormat, x => x.Call<string>("format", date));
     }
 }

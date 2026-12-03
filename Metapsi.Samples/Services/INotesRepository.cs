@@ -21,7 +21,7 @@ public interface INotesRepository
 
 public class NotesRepository : INotesRepository
 {
-    private readonly ConcurrentDictionary<string, List<INotesRepository.Note>> notes = new();
+    private readonly ConcurrentDictionary<string, ConcurrentQueue<INotesRepository.Note>> notes = new();
 
     public async Task<IEnumerable<INotesRepository.Note>> LoadNotes(string userId)
     {
@@ -34,6 +34,6 @@ public class NotesRepository : INotesRepository
 
     public async Task SaveNote(INotesRepository.Note note)
     {
-
+        notes.GetOrAdd(note.UserId, userId => new ConcurrentQueue<INotesRepository.Note>()).Enqueue(note);
     }
 }

@@ -195,6 +195,29 @@ public static partial class Intl
     /// The Intl.DateTimeFormat() constructor creates Intl.DateTimeFormat objects.
     /// </summary>
     /// <param name="b"></param>
+    /// <param name="locales">An array of strings with BCP 47 language tags, for example navigator.languages</param>
+    /// <returns></returns>
+    public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<List<string>> locales)
+    {
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+    }
+
+    /// <summary>
+    /// The Intl.DateTimeFormat() constructor creates Intl.DateTimeFormat objects.
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="locales">An array of strings with BCP 47 language tags, for example navigator.languages</param>
+    /// <param name="options"></param>
+    /// <returns></returns>
+    public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<List<string>> locales, Var<DateTimeFormatOptions> options)
+    {
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
+    }
+
+    /// <summary>
+    /// The Intl.DateTimeFormat() constructor creates Intl.DateTimeFormat objects.
+    /// </summary>
+    /// <param name="b"></param>
     /// <param name="locales">A string with a BCP 47 language tag or an Intl.Locale instance, or an array of such locale identifiers. </param>
     /// <param name="options"></param>
     /// <returns></returns>

@@ -109,6 +109,8 @@ public class Stylesheet
             b.AddStyle("padding", "0.5rem 0.75rem");
             b.AddStyle("background-color", "#f5f6f8");
             b.AddStyle("border-radius", "8px");
+            b.AddStyle("white-space", "pre-wrap");
+            b.AddStyle("overflow-wrap", "anywhere");
         });
         return className;
     }
