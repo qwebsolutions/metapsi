@@ -1,5 +1,6 @@
 ﻿using Metapsi.Html;
 using Metapsi.Samples;
+using Metapsi.Web;
 using System.Security.Principal;
 using System.Threading.Tasks;
 using System.Web.Mvc;
@@ -10,7 +11,8 @@ namespace Metapsi.Scenario.MVC
     {
         public static readonly Metapsi.IJsonSerializer JsonSerializer = new NewtonsoftJsonSerializer();
         public static readonly IMessagesRepository Messages = new MessagesRepository();
-        public static readonly Metapsi.IResourceResolver ResourceResolver = WebResourceProvider.Default.GetFixedPathsResourceResolver(JsonSerializer);
+        public static readonly VersionsRepository VersionsRepository = new VersionsRepository();
+        public static readonly IResourceWriter ResourceWriter = new InMemoryResourceWriter(WebResourceProvider.Default);
         public static readonly ToHtmlOptions ToHtmlOptions = new ToHtmlOptions(JsonSerializer, Metapsi.Default.ToJavaScriptOptions, Metapsi.Default.ToCssOptions);
     }
 
