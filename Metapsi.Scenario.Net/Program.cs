@@ -32,7 +32,7 @@ public class Program
 
         webApp.MapGet("/client-side", async (HttpContext httpContext) =>
         {
-            var model = await ClientSideAlsoPage.LoadModel(httpContext.GetUrl(PostMessageApi));
+            var model = await ClientSideAlsoPage.LoadModel(httpContext.GetUrl(PostMessageApi), httpContext.GetUrl(ServerSidePage));
 
             return MetapsiResult.Html(Metapsi.Samples.ClientSideAlsoPage.ClientSideAlso, model);
 
