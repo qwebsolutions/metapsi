@@ -16,6 +16,7 @@ namespace Metapsi.Scenario.MVC
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+            Metapsi.Html.AutoRegister.All(Metapsi.Html.WebResourceProvider.Default);
         }
     }
 }
