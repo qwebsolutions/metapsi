@@ -30,11 +30,12 @@ public static class ServerSideOnlyPage
             b.HtmlDiv(
                 b =>
                 {
+                    b.AddClass(Stylesheet.Panel);
                 },
                 b.HtmlSpan(
                     b =>
                     {
-
+                        b.AddClass(Stylesheet.Explainer);
                     },
                     b.Text(model.Explainer))),
             b.HtmlA(

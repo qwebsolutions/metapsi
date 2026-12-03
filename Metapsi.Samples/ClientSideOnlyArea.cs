@@ -17,16 +17,19 @@ public static class ClientSideOnlyArea
         return b.HtmlDiv(
             b =>
             {
-
+                b.AddClass(Stylesheet.Panel);
+                b.AddClass(Stylesheet.FormRow);
             },
             b.HtmlInput(
                 b =>
                 {
+                    b.AddClass(Stylesheet.Input);
                     b.BindTo(model, x => x.Message);
                 }),
             b.HtmlButton(
                 b =>
                 {
+                    b.AddClass(Stylesheet.Button);
                     b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.Message))));
                     b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
                     {
