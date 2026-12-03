@@ -11,7 +11,7 @@ public static class ClientSideAlsoPage
     public class Model
     {
         public string Title { get; set; } = "Client-side also page";
-        public string Explainer { get; set; } = "All pages are server-side rendered. Some of them have also client-side rendered areas, like this one";
+        public string Explainer { get; set; } = "All pages are served as HTML. Some of them, like this one, also have areas that update live in the browser, without reloading the page.";
         public string ServerSideRoute { get; set; }
         public ClientSideOnlyArea.Model ClientModel { get; set; } = new ClientSideOnlyArea.Model(); // <- It's a good practice to initialze all properties, it reduces undefined references client-side
     }
@@ -51,7 +51,7 @@ public static class ClientSideAlsoPage
             b.HtmlDiv(
                 b =>
                 {
-                    b.AddClass(Stylesheet.Panel);
+                    b.AddClass(Stylesheet.PageNote);
                 },
                 b.HtmlSpan(
                     b =>

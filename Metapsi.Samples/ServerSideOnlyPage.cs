@@ -16,7 +16,7 @@ public static class ServerSideOnlyPage
         }
 
         public string Title { get; set; } = "Server-side only page";
-        public string Explainer { get; set; } = "This shows a server-side-only rendered page. No JS is used, because it's not needed";
+        public string Explainer { get; set; } = "This page is served as plain HTML. It doesn't need any JavaScript, so none is included.";
         public string ClientSideRoute { get; }
         public List<Message> Messages { get; set; } = new List<Message>();
     }
@@ -50,7 +50,7 @@ public static class ServerSideOnlyPage
             b.HtmlDiv(
                 b =>
                 {
-                    b.AddClass(Stylesheet.Panel);
+                    b.AddClass(Stylesheet.PageNote);
                 },
                 b.HtmlSpan(
                     b =>

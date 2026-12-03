@@ -46,8 +46,20 @@ public class Stylesheet
 
         b.AddRule($".{className}", b =>
         {
-            b.AddStyle("font-size", "1.0625rem");
-            b.AddStyle("color", "#424a53");
+            b.AddStyle("font-size", "0.875rem");
+            b.AddStyle("color", "#6a737d");
+        });
+        return className;
+    }
+
+    public static string PageNote(CssBuilder b)
+    {
+        var className = "metapsi-sample-page-note";
+
+        b.AddRule($".{className}", b =>
+        {
+            b.AddStyle("padding", "0.25rem 0 0.25rem 0.875rem");
+            b.AddStyle("border-left", "3px solid #dde1e7");
         });
         return className;
     }
