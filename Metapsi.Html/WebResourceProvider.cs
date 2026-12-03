@@ -99,7 +99,7 @@ public class WebResourceProvider
             this.ResourceResolver = resourceResolver;
             this.JsonSerializer = jsonSerializer;
             this.ToJavaScriptOptions = toJavaScriptOptions;
-            this.ToCssOptions = ToCssOptions;
+            this.ToCssOptions = toCssOptions;
         }
 
         public IResourceResolver ResourceResolver { get; }

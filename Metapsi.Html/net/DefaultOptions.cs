@@ -1,6 +1,4 @@
-﻿using Metapsi.Html;
-
-namespace Metapsi;
+﻿namespace Metapsi;
 
 public static class Default
 {
@@ -16,7 +14,7 @@ public static class Default
 
 public static class HtmlNodeExtensions
 {
-    public static string ToHtml(this IHtmlNode htmlNode)
+    public static string ToHtml(this Metapsi.Html.IHtmlNode htmlNode)
     {
         return htmlNode.ToHtml(Default.ToHtmlOptions);
     }
