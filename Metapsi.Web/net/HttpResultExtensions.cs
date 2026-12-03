@@ -9,37 +9,6 @@ namespace Metapsi.Web;
 
 public static class MetapsiResult
 {
-    //public static IResult Result(this HtmlDocument htmlDocument, ToHtmlOptions toHtmlOptions)
-    //{
-    //    return Results.Text(htmlDocument.ToHtml(toHtmlOptions), "text/html");
-    //}
-
-    //public static IResult Result(this HtmlDocument htmlDocument)
-    //{
-    //    return htmlDocument.Result(WebServerExtensions.DefaultToHtmlOptions);
-    //}
-
-    //public static IResult Result(this Metapsi.Syntax.Module module, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions toJavaScriptOptions)
-    //{
-    //    return Results.Text(module.ToJs(jsonSerializer, toJavaScriptOptions), "text/javascript");
-    //}
-
-    //public static IResult Result(this Metapsi.Syntax.Module module, Metapsi.IJsonSerializer jsonSerializer = null)
-    //{
-    //    if (jsonSerializer == null) jsonSerializer = WebServerExtensions.DefaultToHtmlOptions.JsonSerializer;
-    //    return module.Result(jsonSerializer, WebServerExtensions.DefaultToHtmlOptions.ToJavaScriptOptions);
-    //}
-
-    //public static IResult Result(this CssRule cssRule, ToCssOptions options)
-    //{
-    //    return Results.Text(cssRule.ToCss(options), "text/css");
-    //}
-
-    //public static IResult Result(this CssRule cssRule)
-    //{
-    //    return cssRule.Result(WebServerExtensions.DefaultToHtmlOptions.ToCssOptions);
-    //}
-
     public static IResult Html(System.Action<HtmlBuilder> b, ToHtmlOptions toHtmlOptions)
     {
         if (toHtmlOptions == null)
@@ -52,6 +21,11 @@ public static class MetapsiResult
     public static IResult Html(System.Action<HtmlBuilder> build)
     {
         return Html(build, Default.ToHtmlOptions);
+    }
+
+    public static IResult Html<TModel>(System.Action<HtmlBuilder, TModel> build, TModel model)
+    {
+        return Html(b => build(b, model));
     }
 
     public static IResult Js(System.Action<ModuleBuilder> build, ToJavaScriptOptions toJavaScriptOptions)

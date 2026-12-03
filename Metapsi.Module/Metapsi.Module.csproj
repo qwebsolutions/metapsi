@@ -32,7 +32,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Metapsi.JsonSerializer\Metapsi.JsonSerializer.csproj" />
+	  <ProjectReference Include="..\Metapsi.Types\Metapsi.Types.csproj" />
 	</ItemGroup>
 
 </Project>
