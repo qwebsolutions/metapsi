@@ -72,14 +72,52 @@ public class Stylesheet
         return className;
     }
 
-    public static string FormRow(CssBuilder b)
+    public static string NoteTaker(CssBuilder b)
     {
-        var className = "metapsi-sample-form-row";
+        var className = "metapsi-sample-note-taker";
 
         b.AddRule($".{className}", b =>
         {
             b.AddStyle("display", "flex");
+            b.AddStyle("flex-direction", "column");
+            b.AddStyle("gap", "0.75rem");
+        });
+        return className;
+    }
+
+    public static string Notes(CssBuilder b)
+    {
+        var className = "metapsi-sample-notes";
+
+        b.AddRule($".{className}", b =>
+        {
+            b.AddStyle("list-style", "none");
+            b.AddStyle("margin", "0");
+            b.AddStyle("padding", "0");
+            b.AddStyle("display", "flex");
+            b.AddStyle("flex-direction", "column");
             b.AddStyle("gap", "0.5rem");
+        });
+
+        b.AddRule($".{className} li", b =>
+        {
+            b.AddStyle("display", "flex");
+            b.AddStyle("flex-direction", "column");
+            b.AddStyle("padding", "0.5rem 0.75rem");
+            b.AddStyle("background-color", "#f5f6f8");
+            b.AddStyle("border-radius", "8px");
+        });
+        return className;
+    }
+
+    public static string NoteTime(CssBuilder b)
+    {
+        var className = "metapsi-sample-note-time";
+
+        b.AddRule($".{className}", b =>
+        {
+            b.AddStyle("font-size", "0.8125rem");
+            b.AddStyle("color", "#6a737d");
         });
         return className;
     }
@@ -97,6 +135,7 @@ public class Stylesheet
             b.AddStyle("color", "inherit");
             b.AddStyle("border", "1px solid #d0d7de");
             b.AddStyle("border-radius", "8px");
+            b.AddStyle("resize", "vertical");
         });
 
         b.AddRule($".{className}:focus", b =>
@@ -114,6 +153,7 @@ public class Stylesheet
 
         b.AddRule($".{className}", b =>
         {
+            b.AddStyle("align-self", "flex-start");
             b.AddStyle("padding", "0.625rem 1.125rem");
             b.AddStyle("font", "inherit");
             b.AddStyle("font-weight", "600");

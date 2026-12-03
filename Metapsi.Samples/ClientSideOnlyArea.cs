@@ -1,6 +1,7 @@
 ﻿using Metapsi.Html;
 using Metapsi.Hyperapp;
 using Metapsi.Syntax;
+using System.Collections.Generic;
 
 namespace Metapsi.Samples;
 
@@ -10,6 +11,23 @@ public static class ClientSideOnlyArea
     {
         public string PostUrl { get; set; }
         public string Message { get; set; } = "";
+        public List<Note> Notes { get; set; } = new List<Note>();
+    }
+
+    public class Note
+    {
+        public string Text { get; set; } = "";
+        public string TakenAt { get; set; } = "";
+    }
+
+    public class PostNoteRequest
+    {
+        public string Note { get; set; } = string.Empty;
+    }
+
+    public class PostNoteResponse
+    {
+        public List<Note> Notes { get; set; } = new List<Note>();
     }
 
     public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
@@ -18,12 +36,28 @@ public static class ClientSideOnlyArea
             b =>
             {
                 b.AddClass(Stylesheet.Panel);
-                b.AddClass(Stylesheet.FormRow);
+                b.AddClass(Stylesheet.NoteTaker);
             },
-            b.HtmlInput(
+            b.HtmlUl(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Notes);
+                },
+                b.Map(
+                    b.Get(model, x => x.Notes),
+                    (b, note) => b.HtmlLi(
+                        b.HtmlSpan(
+                            b =>
+                            {
+                                b.AddClass(Stylesheet.NoteTime);
+                            },
+                            b.Text(b.FormatLocaleDateTime(b.ParseDate(b.Get(note, x => x.TakenAt)), b.Const("en-GB")))),
+                        b.HtmlSpan(b.Text(b.Get(note, x => x.Text)))))),
+            b.HtmlTextarea(
                 b =>
                 {
                     b.AddClass(Stylesheet.Input);
+                    b.SetAttribute("rows", "2");
                     b.BindTo(model, x => x.Message);
                 }),
             b.HtmlButton(
@@ -37,9 +71,14 @@ public static class ClientSideOnlyArea
                             b.Clone(model),
                             b.PostJsonEffect(
                                 b.Get(model, x => x.PostUrl),
-                                b.Get(model, x => x.Message),
-                                b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
+                                b.NewObj<PostNoteRequest>(
+                                    b=>
+                                    {
+                                        b.Set(x => x.Note, b.Get(model, x => x.Message));
+                                    }),
+                                b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostNoteResponse> response) =>
                                 {
+                                    b.Set(model, x => x.Notes, b.Get(response, x => x.Notes));
                                     b.Set(model, x => x.Message, b.Const(string.Empty));
                                     return b.Clone(model);
                                 }),
@@ -51,6 +90,6 @@ public static class ClientSideOnlyArea
                                 })));
                     }));
                 },
-                b.Text("Post")));
+                b.Text("Take note")));
     }
 }
