@@ -59,6 +59,7 @@ public static class ClientSideAlsoPage
                         b.AddClass(Stylesheet.Explainer);
                     },
                     b.Text(model.Explainer))),
+            (ClientSideOnlyArea.ClientSideViewSS(b, new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             b.ClientSide(
                 model.ClientModel,
                 ClientSideOnlyArea.ClientSideView),

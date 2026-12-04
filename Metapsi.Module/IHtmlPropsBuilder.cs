@@ -12,11 +12,6 @@ namespace Metapsi
         public void AddStyle(string property, string value);
     }
 
-    public interface IHtmlProps
-    {
-
-    }
-
     public interface IHtmlPropsBuilder : IStyleBuilder, ICanRequireDependency
     {
         /// <summary>
@@ -36,8 +31,6 @@ namespace Metapsi
         void AddClass(string className);
 
         void AddStyle(string property, Var<string> value);
-
-        Var<IHtmlProps> GetProps();
     }
 
     public interface IHtmlPropsBuilder<T> : IHtmlPropsBuilder

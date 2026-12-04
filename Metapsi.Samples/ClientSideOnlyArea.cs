@@ -77,7 +77,7 @@ public static class ClientSideOnlyArea
     public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
     {
         return b.HtmlDiv(
-            b =>
+            (IHtmlPropsBuilder<HtmlDiv> b) =>
             {
                 b.AddClass(Stylesheet.Panel);
                 b.AddClass(Stylesheet.MessageBoard);
@@ -143,6 +143,53 @@ public static class ClientSideOnlyArea
                                         b => b.Alert(b.Get(error, x => x.message)));
                                 })));
                     }));
+                },
+                b.Text("Post message")));
+    }
+
+
+    public static Var<IVNode> ClientSideViewSS(this ILayoutBuilder b, Var<Model> model)
+    {
+        return b.HtmlDiv(
+            b =>
+            {
+                b.AddClass(Stylesheet.Panel);
+                b.AddClass(Stylesheet.MessageBoard);
+            },
+            b.If(
+                b.Get(model, x => x.Messages.Any()),
+                b => b.HtmlUl(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.Messages);
+                    },
+                    b.Map(
+                        b.Get(model, x => x.Messages),
+                        (b, message) => b.HtmlLi(
+                            b.HtmlDiv(
+                                b =>
+                                {
+                                    b.AddClass(Stylesheet.MessageTime);
+                                },
+                                b.Text("")),
+                            b.HtmlDiv(b.Text(b.Get(message, x => x.Text)))))),
+            b => b.HtmlDiv(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.EmptyState);
+                    },
+                    b.Text("No messages yet. Write the first one below."))),
+            b.HtmlTextarea(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Input);
+                    b.SetAttribute("rows", "2");
+                }),
+            b.HtmlButton(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Button);
+                    b.SetAttribute("disabled");
                 },
                 b.Text("Post message")));
     }

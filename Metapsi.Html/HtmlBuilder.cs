@@ -12,7 +12,7 @@ using System.Xml.Linq;
 namespace Metapsi.Html;
 
 
-public class HtmlAttributes : Dictionary<string, string>, IHtmlProps
+public class HtmlAttributes : Dictionary<string, string>
 {
 
 }
@@ -173,7 +173,7 @@ public interface IDependencyDefaultImport : IDependency
 /// <summary>
 /// Builder for an HTML document
 /// </summary>
-public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency
+public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayoutBuilder
 {
     /// <summary>
     /// The HTML document
@@ -254,12 +254,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency
         return build(builder);
     }
 
-    public IHtmlNode Tag(string tagName, IHtmlProps attrs, params IHtmlNode[] children)
-    {
-        Dictionary<string, string> serverSideAttributes = attrs as Dictionary<string, string>;
+    //public IHtmlNode Tag(string tagName, IHtmlProps attrs, params IHtmlNode[] children)
+    //{
+    //    Dictionary<string, string> serverSideAttributes = attrs as Dictionary<string, string>;
 
-        return HtmlBuilderExtensions.Tag(this, tagName, serverSideAttributes, children);
-    }
+    //    return HtmlBuilderExtensions.Tag(this, tagName, serverSideAttributes, children);
+    //}
 
     public IHtmlNode Text(string text)
     {
@@ -269,6 +269,85 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency
     public IHtmlPropsBuilder<TElement> GetPropsBuilder<TElement>()
     {
         return new AttributesBuilder<TElement>(this.DependencyResolver, this.ResourceResolver);
+    }
+
+    private T GetValue<T>(Var<T> fromVariable)
+    {
+        ServerVar<T> serverVariable = fromVariable as ServerVar<T>;
+        if(serverVariable == null)
+        {
+            throw new Exception($"{nameof(HtmlBuilder)} can only work with {typeof(ServerVar<>).Name}");
+        }
+
+        return serverVariable.ServerSideValue;
+    }
+
+    public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    {
+        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.DependencyResolver, this.ResourceResolver);
+        if (setProps != null)
+        {
+            setProps(attributesBuilder);
+        }
+
+        return new ServerVar<IVNode>(new HtmlTag(GetValue(tagName), attributesBuilder.Attributes, GetValue(children).Cast<IHtmlNode>()));
+    }
+
+    public Var<IVNode> Text(Var<string> text)
+    {
+        return new ServerVar<IVNode>(new HtmlText(GetValue(text)));
+    }
+
+    public Var<T> Const<T>(T value)
+    {
+        return new ServerVar<T>(value);
+    }
+
+    public Var<TResult> Get<TInput, TResult>(Var<TInput> input, Expression<Func<TInput, TResult>> expression)
+    {
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input)));
+    }
+
+    public Var<List<T>> ToList<T>(IEnumerable<Var<T>> items)
+    {
+        var list = items.Cast<ServerVar<T>>().Select(x => x.ServerSideValue).ToList();
+        return new ServerVar<List<T>>(list);
+    }
+
+    public Var<string> AsString<T>(Var<T> value)
+    {
+        return new ServerVar<string>(GetValue(value).ToString());
+    }
+
+    public Var<IVNode> Optional(Var<bool> ifValue, Func<ILayoutBuilder, Var<IVNode>> buildControl)
+    {
+        var isTrue = GetValue(ifValue);
+        return isTrue ? buildControl(this) : this.Text(this.Const(string.Empty));
+    }
+
+    public Var<List<TOut>> Map<TIn, TOut>(Var<List<TIn>> list, Func<ILayoutBuilder, Var<TIn>, Var<TOut>> transform)
+    {
+        var inputItems = GetValue(list);
+        var transformedVars = inputItems.Select(input => transform(this, new ServerVar<TIn>(input))).ToList();
+        var outputItems = transformedVars.Select(x => GetValue(x)).ToList();
+        return new ServerVar<List<TOut>>(outputItems);
+    }
+
+    public Var<List<T>> List<T>(params Var<T>[] values)
+    {
+        return new ServerVar<List<T>>(values.Select(x => GetValue(x)).ToList());
+    }
+
+    public Var<TResult> If<TResult>(Var<bool> check, Func<ILayoutBuilder, Var<TResult>> ifTrue, Func<ILayoutBuilder, Var<TResult>> ifFalse)
+    {
+        var isTrue = GetValue(check);
+        return isTrue ? ifTrue(this) : ifFalse(this);
+    }
+
+    public Var<TResult> Switch<TResult, TInput>(Var<TInput> v, Func<ILayoutBuilder, Var<TResult>> @default, params (TInput, Func<ILayoutBuilder, Var<TResult>>)[] cases)
+    {
+        var value = GetValue(v);
+        throw new NotImplementedException();
     }
 }
 

@@ -149,11 +149,6 @@ namespace Metapsi.Syntax
         {
             return this.nodes;
         }
-
-        public Var<IHtmlProps> GetProps()
-        {
-            return Props.As<IHtmlProps>();
-        }
     }
 
     public static class PropsBuilderExtensions

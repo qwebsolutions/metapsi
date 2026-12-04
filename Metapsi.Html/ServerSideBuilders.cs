@@ -110,19 +110,6 @@ public class AttributesBuilder : IHtmlPropsBuilder
         this.attributes[attributeName] = "";
     }
 
-    //public void MergeAttributes(IHtmlProps htmlAttributes)
-    //{
-    //    var newAttributes = htmlAttributes as HtmlAttributes;
-    //    foreach (var newAttribute in newAttributes)
-    //    {
-    //        this._attributes[newAttribute.Key] = newAttribute.Value;
-    //    }
-    //}
-
-    Syntax.Var<IHtmlProps> IHtmlPropsBuilder.GetProps()
-    {
-        return new ServerVar<IHtmlProps>(this.attributes);
-    }
 }
 
 public class AttributesBuilder<TTag> : AttributesBuilder, IHtmlPropsBuilder<TTag>
