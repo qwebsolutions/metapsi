@@ -77,7 +77,7 @@ public static class ClientSideOnlyArea
     public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
     {
         return b.HtmlDiv(
-            (IHtmlPropsBuilder<HtmlDiv> b) =>
+            b =>
             {
                 b.AddClass(Stylesheet.Panel);
                 b.AddClass(Stylesheet.MessageBoard);
@@ -147,52 +147,134 @@ public static class ClientSideOnlyArea
                 b.Text("Post message")));
     }
 
+    //public static Var<bool> Not(this ILayoutBuilder b, Var<bool> value)
+    //{
+    //    return b.Get(value, x => !x);
+    //}
 
-    public static Var<IVNode> ClientSideViewSS(this ILayoutBuilder b, Var<Model> model)
-    {
-        return b.HtmlDiv(
-            b =>
-            {
-                b.AddClass(Stylesheet.Panel);
-                b.AddClass(Stylesheet.MessageBoard);
-            },
-            b.If(
-                b.Get(model, x => x.Messages.Any()),
-                b => b.HtmlUl(
-                    b =>
-                    {
-                        b.AddClass(Stylesheet.Messages);
-                    },
-                    b.Map(
-                        b.Get(model, x => x.Messages),
-                        (b, message) => b.HtmlLi(
-                            b.HtmlDiv(
-                                b =>
-                                {
-                                    b.AddClass(Stylesheet.MessageTime);
-                                },
-                                b.Text("")),
-                            b.HtmlDiv(b.Text(b.Get(message, x => x.Text)))))),
-            b => b.HtmlDiv(
-                    b =>
-                    {
-                        b.AddClass(Stylesheet.EmptyState);
-                    },
-                    b.Text("No messages yet. Write the first one below."))),
-            b.HtmlTextarea(
-                b =>
-                {
-                    b.AddClass(Stylesheet.Input);
-                    b.SetAttribute("rows", "2");
-                }),
-            b.HtmlButton(
-                b =>
-                {
-                    b.AddClass(Stylesheet.Button);
-                    b.SetAttribute("disabled");
-                },
-                b.Text("Post message")));
-    }
+    //public static Var<IVNode> SharedView<TLayoutBuilder>(
+    //    this TLayoutBuilder b,
+    //    Var<Model> model,
+    //    Func<TLayoutBuilder, Var<Message>, Var<string>> postedAtTextNode)
+    //    where TLayoutBuilder: ILayoutBuilder
+    //{
+    //    return b.HtmlDiv(
+    //        (IHtmlPropsBuilder<HtmlDiv> b) =>
+    //        {
+    //            b.AddClass(Stylesheet.Panel);
+    //            b.AddClass(Stylesheet.MessageBoard);
+    //        },
+    //        b.Optional(
+    //            b.Get(model, x => x.Messages.Any()),
+    //            b => b.HtmlUl(
+    //                b =>
+    //                {
+    //                    b.AddClass(Stylesheet.Messages);
+    //                },
+    //                b.Map(
+    //                    b.Get(model, x => x.Messages),
+    //                    (b, message) => b.HtmlLi(
+    //                        b.HtmlSpan(
+    //                            b =>
+    //                            {
+    //                                b.AddClass(Stylesheet.MessageTime);
+    //                            },
+    //                            b.Text(postedAtTextNode(b, message))),
+    //                        b.HtmlSpan(b.Text(b.Get(message, x => x.Text))))))),
+    //        b.Optional(
+    //            b.Not(b.Get(model, x => x.Messages.Any())),
+    //            b => b.HtmlDiv(
+    //                b =>
+    //                {
+    //                    b.AddClass(Stylesheet.EmptyState);
+    //                },
+    //                b.Text("No messages yet. Write the first one below."))),
+    //        b.HtmlTextarea(
+    //            b =>
+    //            {
+    //                b.AddClass(Stylesheet.Input);
+    //                b.SetAttribute("rows", "2");
+    //                b.BindTo(model, x => x.DraftMessage);
+    //            }),
+    //        b.HtmlButton(
+    //            b =>
+    //            {
+    //                b.AddClass(Stylesheet.Button);
+    //                b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.DraftMessage))));
+    //                b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
+    //                {
+    //                    return b.MakeStateWithEffects(
+    //                        b.Clone(model),
+    //                        b.PostJsonEffect(
+    //                            b.Get(model, x => x.PostUrl),
+    //                            b.NewObj<PostMessageRequest>(
+    //                                b =>
+    //                                {
+    //                                    b.Set(x => x.Text, b.Get(model, x => x.DraftMessage));
+    //                                }),
+    //                            b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostMessageResponse> response) =>
+    //                            {
+    //                                b.Set(model, x => x.Messages, b.Get(response, x => x.Messages));
+    //                                b.Set(model, x => x.DraftMessage, b.Const(string.Empty));
+    //                                return b.Clone(model);
+    //                            }),
+    //                            b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Html.Error> error) =>
+    //                            {
+    //                                return b.MakeStateWithEffects(
+    //                                    model,
+    //                                    b => b.Alert(b.Get(error, x => x.message)));
+    //                            })));
+    //                }));
+    //            },
+    //            b.Text("Post message")));
+    //}
+
+
+    //public static Var<IVNode> ClientSideViewSS(this ILayoutBuilder b, Var<Model> model)
+    //{
+    //    return b.HtmlDiv(
+    //        b =>
+    //        {
+    //            b.AddClass(Stylesheet.Panel);
+    //            b.AddClass(Stylesheet.MessageBoard);
+    //        },
+    //        b.If(
+    //            b.Get(model, x => x.Messages.Any()),
+    //            b => b.HtmlUl(
+    //                b =>
+    //                {
+    //                    b.AddClass(Stylesheet.Messages);
+    //                },
+    //                b.Map(
+    //                    b.Get(model, x => x.Messages),
+    //                    (b, message) => b.HtmlLi(
+    //                        b.HtmlDiv(
+    //                            b =>
+    //                            {
+    //                                b.AddClass(Stylesheet.MessageTime);
+    //                            },
+    //                            b.Text("")),
+    //                        b.HtmlDiv(b.Text(b.Get(message, x => x.Text)))))),
+    //        b => b.HtmlDiv(
+    //                b =>
+    //                {
+    //                    b.AddClass(Stylesheet.EmptyState);
+    //                },
+    //                b.Text("No messages yet. Write the first one below."))),
+    //        b.HtmlTextarea(
+    //            b =>
+    //            {
+    //                b.AddClass(Stylesheet.Input);
+    //                b.SetAttribute("rows", "2");
+    //            }),
+    //        b.HtmlButton(
+    //            b =>
+    //            {
+    //                b.AddClass(Stylesheet.Button);
+    //                b.SetAttribute("disabled");
+    //            },
+    //            b.Text("Post message")));
+    //}
 
     public static List<Message> ToDisplayMessages(IEnumerable<IMessagesRepository.Message> messages, Func<string, string> getUserName)
     {

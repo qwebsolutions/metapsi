@@ -173,7 +173,7 @@ public interface IDependencyDefaultImport : IDependency
 /// <summary>
 /// Builder for an HTML document
 /// </summary>
-public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayoutBuilder
+public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayoutBuilder<HtmlBuilder>
 {
     /// <summary>
     /// The HTML document
@@ -282,7 +282,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
         return serverVariable.ServerSideValue;
     }
 
-    public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    Var<IVNode> ILayoutBuilder<HtmlBuilder>.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    {
+        return this.Tag<TTag>(tagName, (AttributesBuilder<TTag> b) => setProps(b), children);
+    }
+
+    public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<AttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.DependencyResolver, this.ResourceResolver);
         if (setProps != null)
@@ -298,34 +303,13 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
         return new ServerVar<IVNode>(new HtmlText(GetValue(text)));
     }
 
-    public Var<T> Const<T>(T value)
-    {
-        return new ServerVar<T>(value);
-    }
-
-    public Var<TResult> Get<TInput, TResult>(Var<TInput> input, Expression<Func<TInput, TResult>> expression)
-    {
-        return new ServerVar<TResult>(expression.Compile()(GetValue(input)));
-    }
-
-    public Var<List<T>> ToList<T>(IEnumerable<Var<T>> items)
-    {
-        var list = items.Cast<ServerVar<T>>().Select(x => x.ServerSideValue).ToList();
-        return new ServerVar<List<T>>(list);
-    }
-
-    public Var<string> AsString<T>(Var<T> value)
-    {
-        return new ServerVar<string>(GetValue(value).ToString());
-    }
-
-    public Var<IVNode> Optional(Var<bool> ifValue, Func<ILayoutBuilder, Var<IVNode>> buildControl)
+    public Var<IVNode> Optional(Var<bool> ifValue, Func<HtmlBuilder, Var<IVNode>> buildControl)
     {
         var isTrue = GetValue(ifValue);
         return isTrue ? buildControl(this) : this.Text(this.Const(string.Empty));
     }
 
-    public Var<List<TOut>> Map<TIn, TOut>(Var<List<TIn>> list, Func<ILayoutBuilder, Var<TIn>, Var<TOut>> transform)
+    public Var<List<TOut>> Map<TIn, TOut>(Var<List<TIn>> list, Func<HtmlBuilder, Var<TIn>, Var<TOut>> transform)
     {
         var inputItems = GetValue(list);
         var transformedVars = inputItems.Select(input => transform(this, new ServerVar<TIn>(input))).ToList();
@@ -333,22 +317,120 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
         return new ServerVar<List<TOut>>(outputItems);
     }
 
-    public Var<List<T>> List<T>(params Var<T>[] values)
+    public Var<T> Const<T>(T value)
     {
-        return new ServerVar<List<T>>(values.Select(x => GetValue(x)).ToList());
+        return new ServerVar<T>(value);
     }
 
-    public Var<TResult> If<TResult>(Var<bool> check, Func<ILayoutBuilder, Var<TResult>> ifTrue, Func<ILayoutBuilder, Var<TResult>> ifFalse)
+    public Var<List<T>> List<T>(IEnumerable<Var<T>> items)
+    {
+        var list = items.Cast<ServerVar<T>>().Select(x => x.ServerSideValue).ToList();
+        return new ServerVar<List<T>>(list);
+    }
+
+    public Var<TResult> If<TResult>(Var<bool> check, Func<HtmlBuilder, Var<TResult>> ifTrue, Func<HtmlBuilder, Var<TResult>> ifFalse)
     {
         var isTrue = GetValue(check);
         return isTrue ? ifTrue(this) : ifFalse(this);
     }
 
-    public Var<TResult> Switch<TResult, TInput>(Var<TInput> v, Func<ILayoutBuilder, Var<TResult>> @default, params (TInput, Func<ILayoutBuilder, Var<TResult>>)[] cases)
+    public Var<TResult> Get<TInput, TResult>(Var<TInput> input, Expression<Func<TInput, TResult>> expression)
     {
-        var value = GetValue(v);
-        throw new NotImplementedException();
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input)));
     }
+
+    public Var<TResult> Get<TInput1, TInput2, TResult>(Var<TInput1> input1, Var<TInput2> input2, Expression<Func<TInput1, TInput2, TResult>> expression)
+    {
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input1), GetValue(input2)));
+    }
+
+    Var<TResult> ILambdaExpressionBuilder<HtmlBuilder>.Get<TInput1, TInput2, TInput3, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Expression<Func<TInput1, TInput2, TInput3, TResult>> expression)
+    {
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input1), GetValue(input2), GetValue(input3)));
+    }
+
+    Var<TResult> ILambdaExpressionBuilder<HtmlBuilder>.Get<TInput1, TInput2, TInput3, TInput4, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Var<TInput4> input4, Expression<Func<TInput1, TInput2, TInput3, TInput4, TResult>> expression)
+    {
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input1), GetValue(input2), GetValue(input3), GetValue(input4)));
+    }
+
+    Var<TResult> ILambdaExpressionBuilder<HtmlBuilder>.Get<TInput1, TInput2, TInput3, TInput4, TInput5, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Var<TInput4> input4, Var<TInput5> input5, Expression<Func<TInput1, TInput2, TInput3, TInput4, TInput5, TResult>> expression)
+    {
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input1), GetValue(input2), GetValue(input3), GetValue(input4), GetValue(input5)));
+    }
+
+    Var<TResult> ILambdaExpressionBuilder<HtmlBuilder>.Get<TInput1, TInput2, TInput3, TInput4, TInput5, TInput6, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Var<TInput4> input4, Var<TInput5> input5, Var<TInput6> input6, Expression<Func<TInput1, TInput2, TInput3, TInput4, TInput5, TInput6, TResult>> expression)
+    {
+        return new ServerVar<TResult>(expression.Compile()(GetValue(input1), GetValue(input2), GetValue(input3), GetValue(input4), GetValue(input5), GetValue(input6)));
+    }
+
+    //public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    //{
+    //    AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.DependencyResolver, this.ResourceResolver);
+    //    if (setProps != null)
+    //    {
+    //        setProps(attributesBuilder);
+    //    }
+
+    //    return new ServerVar<IVNode>(new HtmlTag(GetValue(tagName), attributesBuilder.Attributes, GetValue(children).Cast<IHtmlNode>()));
+    //}
+
+    //public Var<IVNode> Text(Var<string> text)
+    //{
+    //    return new ServerVar<IVNode>(new HtmlText(GetValue(text)));
+    //}
+
+    //public Var<T> Const<T>(T value)
+    //{
+    //    return new ServerVar<T>(value);
+    //}
+
+    //public Var<TResult> Get<TInput, TResult>(Var<TInput> input, Expression<Func<TInput, TResult>> expression)
+    //{
+    //    return new ServerVar<TResult>(expression.Compile()(GetValue(input)));
+    //}
+
+    //public Var<List<T>> ToList<T>(IEnumerable<Var<T>> items)
+    //{
+    //    var list = items.Cast<ServerVar<T>>().Select(x => x.ServerSideValue).ToList();
+    //    return new ServerVar<List<T>>(list);
+    //}
+
+    //public Var<string> AsString<T>(Var<T> value)
+    //{
+    //    return new ServerVar<string>(GetValue(value).ToString());
+    //}
+
+    //public Var<IVNode> Optional(Var<bool> ifValue, Func<ILayoutBuilder, Var<IVNode>> buildControl)
+    //{
+    //    var isTrue = GetValue(ifValue);
+    //    return isTrue ? buildControl(this) : this.Text(this.Const(string.Empty));
+    //}
+
+    //public Var<List<TOut>> Map<TIn, TOut>(Var<List<TIn>> list, Func<ILayoutBuilder, Var<TIn>, Var<TOut>> transform)
+    //{
+    //    var inputItems = GetValue(list);
+    //    var transformedVars = inputItems.Select(input => transform(this, new ServerVar<TIn>(input))).ToList();
+    //    var outputItems = transformedVars.Select(x => GetValue(x)).ToList();
+    //    return new ServerVar<List<TOut>>(outputItems);
+    //}
+
+    //public Var<List<T>> List<T>(params Var<T>[] values)
+    //{
+    //    return new ServerVar<List<T>>(values.Select(x => GetValue(x)).ToList());
+    //}
+
+    //public Var<TResult> If<TResult>(Var<bool> check, Func<ILayoutBuilder, Var<TResult>> ifTrue, Func<ILayoutBuilder, Var<TResult>> ifFalse)
+    //{
+    //    var isTrue = GetValue(check);
+    //    return isTrue ? ifTrue(this) : ifFalse(this);
+    //}
+
+    //public Var<TResult> Switch<TResult, TInput>(Var<TInput> v, Func<ILayoutBuilder, Var<TResult>> @default, params (TInput, Func<ILayoutBuilder, Var<TResult>>)[] cases)
+    //{
+    //    var value = GetValue(v);
+    //    throw new NotImplementedException();
+    //}
 }
 
 public static class HtmlBuilderExtensions

@@ -3,16 +3,6 @@ using System;
 
 namespace Metapsi.Syntax
 {
-    public interface IForeachBuilder<TSyntaxBuilder>
-    {
-        void Foreach<TItem>(
-            Var<List<TItem>> collection,
-            Action<TSyntaxBuilder, Var<TItem>, Var<int>> onItem);
-
-        void Foreach<TItem>(
-            Var<List<TItem>> collection,
-            Action<TSyntaxBuilder, Var<TItem>> onItem);
-    }
 
     public static partial class Core
     {

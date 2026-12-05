@@ -3,25 +3,6 @@ using System;
 
 namespace Metapsi.Syntax
 {
-    public interface IIfStatementBuilder<TSyntaxBuilder>
-        where TSyntaxBuilder : ISyntaxBuilder
-    {
-        void If(Var<bool> check, Action<TSyntaxBuilder> ifTrue, Action<TSyntaxBuilder> ifFalse);
-        void If(Var<bool> check, Action<TSyntaxBuilder> ifTrue);
-    }
-
-    public interface IIfExpressionBuilder<TSyntaxBuilder>
-    {
-        Var<TResult> If<TResult>(
-            Var<bool> check,
-            Func<TSyntaxBuilder, Var<TResult>> ifTrue,
-            Func<TSyntaxBuilder, Var<TResult>> ifFalse);
-
-        Var<TResult> Switch<TResult, TInput>(
-            Var<TInput> v,
-            Func<TSyntaxBuilder, Var<TResult>> @default,
-            params (TInput, Func<TSyntaxBuilder, Var<TResult>>)[] cases);
-    }
 
     public static partial class Core
     {

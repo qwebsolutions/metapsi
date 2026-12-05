@@ -26,6 +26,16 @@ namespace Metapsi.Syntax
         private List<SyntaxNode> nodes { get; set; } = new List<SyntaxNode>();
 
         ModuleBuilder ISyntaxBuilder.ModuleBuilder => this.moduleBuilder;
+        
+        void ISyntaxBuilder.AddSyntaxNode(SyntaxNode syntaxNode)
+        {
+            this.nodes.Add(syntaxNode);
+        }
+
+        List<SyntaxNode> ISyntaxBuilder.GetNodes()
+        {
+            return this.nodes;
+        }
 
         //List<SyntaxNode> ISyntaxBuilder.Nodes => this.nodes;
 
@@ -73,16 +83,6 @@ namespace Metapsi.Syntax
         public void Foreach<TItem>(Var<List<TItem>> collection, Action<SyntaxBuilder, Var<TItem>> onItem)
         {
             Core.Foreach(this, collection, onItem);
-        }
-
-        void ISyntaxBuilder.AddSyntaxNode(SyntaxNode syntaxNode)
-        {
-            this.nodes.Add(syntaxNode);
-        }
-
-        List<SyntaxNode> ISyntaxBuilder.GetNodes()
-        {
-            return this.nodes;
         }
     }
 

@@ -114,21 +114,10 @@ public static partial class HyperappExtensions
 
             return b.Hyperapp(appConfig); ;
         });
-
-        moduleBuilder.Module.Nodes.Add(
-            new SyntaxNode()
-            {
-                Call = new CallNode()
-                {
-                    Fn = new SyntaxNode()
-                    {
-                        Identifier = new IdentifierNode()
-                        {
-                            Name = "main"
-                        }
-                    }
-                }
-            });
+        moduleBuilder.Call(b =>
+        {
+            b.Call(main);
+        });
 
         b.HeadAppend(b.HtmlScript(
             b =>
