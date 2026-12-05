@@ -58,7 +58,12 @@ public class SharedLayoutBuilder : ILayoutBuilder<SharedLayoutBuilder>
 
     public Var<TResult> If<TResult>(Var<bool> check, Func<SharedLayoutBuilder, Var<TResult>> ifTrue, Func<SharedLayoutBuilder, Var<TResult>> ifFalse)
     {
-        return serverSide != null ? serverSide.If(check, b => ifTrue(this), b => ifFalse(this)) : clientSide.If(check, b => ifTrue(this), b => ifFalse(this));
+        return serverSide != null 
+            ? serverSide.If(
+                check,
+                b => ifTrue(new SharedLayoutBuilder(b)),
+                b => ifFalse(new SharedLayoutBuilder(b)))
+            : clientSide.If(check, b => ifTrue(new SharedLayoutBuilder(b)), b => ifFalse(new SharedLayoutBuilder(b)));
     }
 
     public Var<List<T>> List<T>(IEnumerable<Var<T>> items)
@@ -68,12 +73,18 @@ public class SharedLayoutBuilder : ILayoutBuilder<SharedLayoutBuilder>
 
     public Var<List<TOut>> Map<TIn, TOut>(Var<List<TIn>> list, Func<SharedLayoutBuilder, Var<TIn>, Var<TOut>> transform)
     {
-        return serverSide != null ? serverSide.Map<TIn, TOut>(list, (b, item) => transform(this, item)) : clientSide.Map<TIn, TOut>(list, (b, item) => transform(this, item));
+        return serverSide != null
+            ? serverSide.Map<TIn, TOut>(
+                list,
+                (b, item) => transform(new SharedLayoutBuilder(b), item))
+            : clientSide.Map<TIn, TOut>(list, (b, item) => transform(new SharedLayoutBuilder(b), item));
     }
 
     public Var<IVNode> Optional(Var<bool> ifValue, Func<SharedLayoutBuilder, Var<IVNode>> buildControl)
     {
-        return serverSide != null ? serverSide.Optional(ifValue, b => buildControl(this)) : clientSide.Optional(ifValue, b => buildControl(this));
+        return serverSide != null
+            ? serverSide.Optional(ifValue, b => buildControl(new SharedLayoutBuilder(b)))
+            : clientSide.Optional(ifValue, b => buildControl(new SharedLayoutBuilder(b)));
     }
 
     public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
