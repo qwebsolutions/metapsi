@@ -12,21 +12,22 @@ namespace Metapsi
         public void AddStyle(string property, string value);
     }
 
-    public interface IHtmlPropsBuilder : IStyleBuilder, ICanRequireDependency
+    public interface IHtmlPropsBuilder : IStyleBuilder, ICanRequireDependency, IConstBuilder, ILambdaExpressionBuilder, INullCheckBuilder
     {
         /// <summary>
         /// Sets HTML attribute to specific value
         /// </summary>
         /// <param name="attribute">The attribute to set</param>
         /// <param name="value">The value</param>
-        void SetAttribute(string attribute, string value);
+        void SetAttribute(Var<string> attribute, Var<string> value);
+        void SetAttribute(Var<string> attribute, Var<bool> value);
 
-        /// <summary>
-        /// Sets boolean attribute
-        /// <para>Note that boolean attributes have no 'false' value. If they exist, they are true</para>
-        /// </summary>
-        /// <param name="attribute">The attribute to enable</param>
-        void SetAttribute(string attribute);
+        ///// <summary>
+        ///// Sets boolean attribute
+        ///// <para>Note that boolean attributes have no 'false' value. If they exist, they are true</para>
+        ///// </summary>
+        ///// <param name="attribute">The attribute to enable</param>
+        //void SetAttribute(string attribute);
 
         void AddClass(string className);
 
@@ -35,6 +36,28 @@ namespace Metapsi
 
     public interface IHtmlPropsBuilder<T> : IHtmlPropsBuilder
     {
-        
+
+    }
+
+    public static class HtmlPropsBuilderExtensions
+    {
+        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<string> value)
+        {
+            b.SetAttribute(b.Const(attribute), value);
+        }
+
+        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, string value)
+        {
+            b.SetAttribute(attribute, b.Const(value));
+        }
+
+        /// <summary>
+        /// Sets boolean attribute
+        /// </summary>
+        /// <param name="name"></param>
+        public static void SetAttribute(this IHtmlPropsBuilder b, string name)
+        {
+            b.SetAttribute(b.Const(name), b.Const(true));
+        }
     }
 }

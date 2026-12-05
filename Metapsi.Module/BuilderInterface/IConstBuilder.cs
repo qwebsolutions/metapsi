@@ -1,8 +1,8 @@
 ﻿namespace Metapsi.Syntax
 {
-    public interface IConstBuilder<TSyntaxBuilder>
-        where TSyntaxBuilder : IConstBuilder<TSyntaxBuilder>
+    public interface IConstBuilder
     {
         Var<T> Const<T>(T value);
     }
 }
+

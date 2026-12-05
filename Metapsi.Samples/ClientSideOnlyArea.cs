@@ -76,90 +76,14 @@ public static class ClientSideOnlyArea
 
     public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
     {
-        return b.HtmlDiv(
-            b =>
-            {
-                b.AddClass(Stylesheet.Panel);
-                b.AddClass(Stylesheet.MessageBoard);
-            },
-            b.Optional(
-                b.Get(model, x => x.Messages.Any()),
-                b => b.HtmlUl(
-                    b =>
-                    {
-                        b.AddClass(Stylesheet.Messages);
-                    },
-                    b.Map(
-                        b.Get(model, x => x.Messages),
-                        (b, message) => b.HtmlLi(
-                            b.HtmlSpan(
-                                b =>
-                                {
-                                    b.AddClass(Stylesheet.MessageTime);
-                                },
-                                b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))),
-                            b.HtmlSpan(b.Text(b.Get(message, x => x.Text))))))),
-            b.Optional(
-                b.Not(b.Get(model, x => x.Messages.Any())),
-                b => b.HtmlDiv(
-                    b =>
-                    {
-                        b.AddClass(Stylesheet.EmptyState);
-                    },
-                    b.Text("No messages yet. Write the first one below."))),
-            b.HtmlTextarea(
-                b =>
-                {
-                    b.AddClass(Stylesheet.Input);
-                    b.SetAttribute("rows", "2");
-                    b.BindTo(model, x => x.DraftMessage);
-                }),
-            b.HtmlButton(
-                b =>
-                {
-                    b.AddClass(Stylesheet.Button);
-                    b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.DraftMessage))));
-                    b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
-                    {
-                        return b.MakeStateWithEffects(
-                            b.Clone(model),
-                            b.PostJsonEffect(
-                                b.Get(model, x => x.PostUrl),
-                                b.NewObj<PostMessageRequest>(
-                                    b=>
-                                    {
-                                        b.Set(x => x.Text, b.Get(model, x => x.DraftMessage));
-                                    }),
-                                b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostMessageResponse> response) =>
-                                {
-                                    b.Set(model, x => x.Messages, b.Get(response, x => x.Messages));
-                                    b.Set(model, x => x.DraftMessage, b.Const(string.Empty));
-                                    return b.Clone(model);
-                                }),
-                                b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Html.Error> error) =>
-                                {
-                                    return b.MakeStateWithEffects(
-                                        model,
-                                        b => b.Alert(b.Get(error, x => x.message)));
-                                })));
-                    }));
-                },
-                b.Text("Post message")));
+        b.Log(b.Get(model, x => x.Messages));
+        return SharedView(new SharedLayoutBuilder(b), model);
     }
 
-    //public static Var<bool> Not(this ILayoutBuilder b, Var<bool> value)
-    //{
-    //    return b.Get(value, x => !x);
-    //}
-
-    //public static Var<IVNode> SharedView<TLayoutBuilder>(
-    //    this TLayoutBuilder b,
-    //    Var<Model> model,
-    //    Func<TLayoutBuilder, Var<Message>, Var<string>> postedAtTextNode)
-    //    where TLayoutBuilder: ILayoutBuilder
+    //public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
     //{
     //    return b.HtmlDiv(
-    //        (IHtmlPropsBuilder<HtmlDiv> b) =>
+    //        b =>
     //        {
     //            b.AddClass(Stylesheet.Panel);
     //            b.AddClass(Stylesheet.MessageBoard);
@@ -179,7 +103,7 @@ public static class ClientSideOnlyArea
     //                            {
     //                                b.AddClass(Stylesheet.MessageTime);
     //                            },
-    //                            b.Text(postedAtTextNode(b, message))),
+    //                            b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))),
     //                        b.HtmlSpan(b.Text(b.Get(message, x => x.Text))))))),
     //        b.Optional(
     //            b.Not(b.Get(model, x => x.Messages.Any())),
@@ -208,7 +132,7 @@ public static class ClientSideOnlyArea
     //                        b.PostJsonEffect(
     //                            b.Get(model, x => x.PostUrl),
     //                            b.NewObj<PostMessageRequest>(
-    //                                b =>
+    //                                b=>
     //                                {
     //                                    b.Set(x => x.Text, b.Get(model, x => x.DraftMessage));
     //                                }),
@@ -228,6 +152,102 @@ public static class ClientSideOnlyArea
     //            },
     //            b.Text("Post message")));
     //}
+
+    //public static Var<bool> Not(this ILayoutBuilder b, Var<bool> value)
+    //{
+    //    return b.Get(value, x => !x);
+    //}
+
+    public static Var<IVNode> SharedView(
+        this SharedLayoutBuilder b,
+        Var<Model> model)
+    {
+        return b.HtmlDiv(
+            b =>
+            {
+                b.AddClass(Stylesheet.Panel);
+                b.AddClass(Stylesheet.MessageBoard);
+            },
+            b.Optional(
+                b.Get(model, x => x.Messages.Any()),
+                b => b.HtmlUl(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.Messages);
+                    },
+                    b.Map(
+                        b.Get(model, x => x.Messages),
+                        (b, message) =>
+                        {
+                            b.Log(b.Get(message, x => x.PostedAt));
+                            return b.HtmlLi(
+                                b.HtmlSpan(
+                                    b =>
+                                    {
+                                        b.AddClass(Stylesheet.MessageTime);
+                                    },
+                                    b.Text(
+                                        b.Either(
+                                            b => b.Const("This works!"),
+                                            b => b.FormatTimestamp(b.Get(message, x => x.PostedAt)))
+                                        )),
+                                b.HtmlSpan(b.Text(b.Get(message, x => x.Text))));
+                        }))),
+            b.Optional(
+                b.Not(b.Get(model, x => x.Messages.Any())),
+                b => b.HtmlDiv(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.EmptyState);
+                    },
+                    b.Text("No messages yet. Write the first one below."))),
+            b.HtmlTextarea(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Input);
+                    b.SetAttribute("rows", "2");
+                    b.Either(b => { }, b =>
+                    {
+                        b.BindTo(model, x => x.DraftMessage);
+                    });
+                }),
+            b.HtmlButton(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Button);
+                    b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.DraftMessage))));
+                    b.Either(
+                        b => { },
+                        b =>
+                        {
+                            b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
+                            {
+                                return b.MakeStateWithEffects(
+                                    b.Clone(model),
+                                    b.PostJsonEffect(
+                                        b.Get(model, x => x.PostUrl),
+                                        b.NewObj<PostMessageRequest>(
+                                            b =>
+                                            {
+                                                b.Set(x => x.Text, b.Get(model, x => x.DraftMessage));
+                                            }),
+                                        b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostMessageResponse> response) =>
+                                        {
+                                            b.Set(model, x => x.Messages, b.Get(response, x => x.Messages));
+                                            b.Set(model, x => x.DraftMessage, b.Const(string.Empty));
+                                            return b.Clone(model);
+                                        }),
+                                        b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Html.Error> error) =>
+                                        {
+                                            return b.MakeStateWithEffects(
+                                                model,
+                                                b => b.Alert(b.Get(error, x => x.message)));
+                                        })));
+                            }));
+                        });
+                },
+                b.Text("Post message")));
+    }
 
 
     //public static Var<IVNode> ClientSideViewSS(this ILayoutBuilder b, Var<Model> model)
@@ -286,7 +306,7 @@ public static class ClientSideOnlyArea
         }).ToList();
     }
 
-    public static Var<string> FormatTimestamp(this SyntaxBuilder b, Var<string> isoTimestamp)
+    public static Var<string> FormatTimestamp(this ISyntaxBuilder b, Var<string> isoTimestamp)
     {
         var date = b.Construct(b.GetClass<object>("Date"), isoTimestamp);
         var dateTimeFormat = b.NewIntlDateTimeFormat(

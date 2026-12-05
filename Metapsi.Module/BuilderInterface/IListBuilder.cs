@@ -2,8 +2,7 @@
 
 namespace Metapsi.Syntax
 {
-    public interface IListBuilder<TSyntaxBuilder>
-        where TSyntaxBuilder : IListBuilder<TSyntaxBuilder>
+    public interface IListBuilder
     {
         Var<List<T>> List<T>(IEnumerable<Var<T>> items);
     }

@@ -74,7 +74,7 @@ namespace Metapsi.Html
             return b.CallCoreFunction<IVariable>(nameof(Throw), errorMessage);
         }
 
-        public static Var<Window> Window(this SyntaxBuilder b)
+        public static Var<Window> Window(this ISyntaxBuilder b)
         {
             return b.GetProperty<Window>(b.Self(), "window");
         }

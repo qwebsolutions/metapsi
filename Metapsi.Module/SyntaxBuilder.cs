@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 
@@ -14,19 +15,19 @@ namespace Metapsi.Syntax
         List<SyntaxNode> GetNodes();
     }
 
-    public class SyntaxBuilder :
-        ISyntaxBuilder,
-        IIfStatementBuilder<SyntaxBuilder>,
-        IIfExpressionBuilder<SyntaxBuilder>,
-        IForeachBuilder<SyntaxBuilder>,
-        ICanRequestResourcePath,
-        ICanRequireDependency
+    public class SyntaxBuilderBase : ISyntaxBuilder, ICanRequireDependency, ICanRequestResourcePath
     {
         private ModuleBuilder moduleBuilder;
         private List<SyntaxNode> nodes { get; set; } = new List<SyntaxNode>();
 
         ModuleBuilder ISyntaxBuilder.ModuleBuilder => this.moduleBuilder;
-        
+
+        public SyntaxBuilderBase(ModuleBuilder moduleBuilder, List<SyntaxNode> nodes)
+        {
+            this.moduleBuilder = moduleBuilder;
+            this.nodes = nodes;
+        }
+
         void ISyntaxBuilder.AddSyntaxNode(SyntaxNode syntaxNode)
         {
             this.nodes.Add(syntaxNode);
@@ -35,14 +36,6 @@ namespace Metapsi.Syntax
         List<SyntaxNode> ISyntaxBuilder.GetNodes()
         {
             return this.nodes;
-        }
-
-        //List<SyntaxNode> ISyntaxBuilder.Nodes => this.nodes;
-
-        public SyntaxBuilder(ModuleBuilder moduleBuilder, List<SyntaxNode> nodes)
-        {
-            this.moduleBuilder = moduleBuilder;
-            this.nodes = nodes;
         }
 
         public string ResolvePath(IResource resource)
@@ -54,6 +47,67 @@ namespace Metapsi.Syntax
         {
             moduleBuilder.DependencyResolver.Import(dependency);
         }
+    }
+
+    public class SyntaxBuilder :
+        SyntaxBuilderBase,
+        ITransformationsBuilder<SyntaxBuilder>,
+        IIfStatementBuilder<SyntaxBuilder>,
+        //IIfExpressionBuilder<SyntaxBuilder>,
+        IForeachBuilder<SyntaxBuilder>
+        //ICanRequestResourcePath,
+        //ICanRequireDependency
+    {
+
+        public SyntaxBuilder(ModuleBuilder moduleBuilder, List<SyntaxNode> nodes): base(moduleBuilder, nodes)
+        {
+        }
+
+        public Var<T> Const<T>(T value)
+        {
+            return SyntaxBuilderExtensions.Const(this, value);
+        }
+
+        public Var<TResult> Get<TInput1, TResult>(Var<TInput1> input, Expression<Func<TInput1, TResult>> expression)
+        {
+            return Core.GetLax(this, expression, input).As<TResult>();
+        }
+
+        public Var<TResult> Get<TInput1, TInput2, TResult>(Var<TInput1> input1, Var<TInput2> input2, Expression<Func<TInput1, TInput2, TResult>> expression)
+        {
+            return Core.GetLax(this, expression, input1, input2).As<TResult>();
+        }
+
+        public Var<TResult> Get<TInput1, TInput2, TInput3, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Expression<Func<TInput1, TInput2, TInput3, TResult>> expression)
+        {
+            return Core.GetLax(this, expression, input1, input2, input3).As<TResult>();
+        }
+
+        public Var<TResult> Get<TInput1, TInput2, TInput3, TInput4, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Var<TInput4> input4, Expression<Func<TInput1, TInput2, TInput3, TInput4, TResult>> expression)
+        {
+            return Core.GetLax(this, expression, input1, input2, input3, input4).As<TResult>();
+        }
+
+        public Var<TResult> Get<TInput1, TInput2, TInput3, TInput4, TInput5, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Var<TInput4> input4, Var<TInput5> input5, Expression<Func<TInput1, TInput2, TInput3, TInput4, TInput5, TResult>> expression)
+        {
+            return Core.GetLax(this, expression, input1, input2, input3, input4, input5).As<TResult>();
+        }
+
+        public Var<TResult> Get<TInput1, TInput2, TInput3, TInput4, TInput5, TInput6, TResult>(Var<TInput1> input1, Var<TInput2> input2, Var<TInput3> input3, Var<TInput4> input4, Var<TInput5> input5, Var<TInput6> input6, Expression<Func<TInput1, TInput2, TInput3, TInput4, TInput5, TInput6, TResult>> expression)
+        {
+            return Core.GetLax(this, expression, input1, input2, input3, input4, input5, input6).As<TResult>();
+        }
+
+        public Var<List<T>> List<T>(IEnumerable<Var<T>> values)
+        {
+            return Metapsi.Syntax.Core.List<T>(this, values);
+        }
+
+        public Var<TResult> If<TResult>(Var<bool> check, Func<SyntaxBuilder, Var<TResult>> ifTrue, Func<SyntaxBuilder, Var<TResult>> ifFalse)
+        {
+            return Core.If(this, check, ifTrue, ifFalse);
+        }
+
 
         public void If(Var<bool> check, Action<SyntaxBuilder> ifTrue, Action<SyntaxBuilder> ifFalse)
         {
@@ -65,15 +119,10 @@ namespace Metapsi.Syntax
             Core.If(this, check, ifTrue);
         }
 
-        public Var<TResult> If<TResult>(Var<bool> check, Func<SyntaxBuilder, Var<TResult>> ifTrue, Func<SyntaxBuilder, Var<TResult>> ifFalse)
-        {
-            return Core.If(this, check, ifTrue, ifFalse);
-        }
-
-        public Var<TResult> Switch<TResult, TInput>(Var<TInput> v, Func<SyntaxBuilder, Var<TResult>> @default, params (TInput, Func<SyntaxBuilder, Var<TResult>>)[] cases)
-        {
-            return Core.Switch(this, v, @default, cases);
-        }
+        //public Var<TResult> Switch<TResult, TInput>(Var<TInput> v, Func<SyntaxBuilder, Var<TResult>> @default, params (TInput, Func<SyntaxBuilder, Var<TResult>>)[] cases)
+        //{
+        //    return Core.Switch(this, v, @default, cases);
+        //}
 
         public void Foreach<TItem>(Var<List<TItem>> collection, Action<SyntaxBuilder, Var<TItem>, Var<int>> onItem)
         {
@@ -83,6 +132,16 @@ namespace Metapsi.Syntax
         public void Foreach<TItem>(Var<List<TItem>> collection, Action<SyntaxBuilder, Var<TItem>> onItem)
         {
             Core.Foreach(this, collection, onItem);
+        }
+
+        public Var<bool> HasValue(Var<string> v)
+        {
+            return Core.HasValue(this, v);
+        }
+
+        public Var<bool> HasObject<T>(Var<T> v)
+        {
+            return Core.HasObject(this, v);
         }
     }
 

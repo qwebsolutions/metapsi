@@ -158,7 +158,8 @@ namespace Metapsi.Syntax
             b.CallDynamic<int>(ImportFn(b, nameof(Remove)), fromCollection, item);
         }
 
-        public static Var<bool> Not(this ISyntaxBuilder b, Var<bool> v)
+        public static Var<bool> Not<TSyntaxBuilder>(TSyntaxBuilder b, Var<bool> v)
+            where TSyntaxBuilder: ISyntaxBuilder
         {
             return b.CallDynamic<bool>(ImportFn(b, nameof(Not)), v);
         }
@@ -193,7 +194,7 @@ namespace Metapsi.Syntax
             return b.CallDynamic<bool>(ImportFn(b, nameof(IsNull)), v);
         }
 
-        public static Var<bool> HasValue(this ISyntaxBuilder b, Var<string> v)
+        public static Var<bool> HasValue(ISyntaxBuilder b, Var<string> v)
         {
             return b.CallDynamic<bool>(ImportFn(b, nameof(HasValue)), v);
         }
@@ -203,7 +204,7 @@ namespace Metapsi.Syntax
             return b.CallDynamic<bool>(ImportFn(b, nameof(HasId)), v);
         }
 
-        public static Var<bool> HasObject<T>(this ISyntaxBuilder b, Var<T> v)
+        public static Var<bool> HasObject<T>(ISyntaxBuilder b, Var<T> v)
         {
             return b.CallDynamic<bool>(ImportFn(b, nameof(HasObject)), v);
         }

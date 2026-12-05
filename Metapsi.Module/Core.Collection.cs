@@ -121,12 +121,14 @@ namespace Metapsi.Syntax
         }
 
 
-        public static Var<List<TItem>> Filter<TItem>(this SyntaxBuilder b, Var<List<TItem>> list, Var<Func<TItem, bool>> predicate)
+        public static Var<List<TItem>> Filter<TItem, TSyntaxBuilder>(this TSyntaxBuilder b, Var<List<TItem>> list, Var<Func<TItem, bool>> predicate)
+            where TSyntaxBuilder: ISyntaxBuilder
         {
             return b.On(list, b => b.Call<List<TItem>>("filter", predicate));
         }
 
-        public static Var<List<T>> Filter<T>(this SyntaxBuilder b, Var<List<T>> list, Func<SyntaxBuilder, Var<T>, Var<bool>> predicate)
+        public static Var<List<T>> Filter<T, TSyntaxBuilder>(this TSyntaxBuilder b, Var<List<T>> list, Func<TSyntaxBuilder, Var<T>, Var<bool>> predicate)
+            where TSyntaxBuilder: ISyntaxBuilder
         {
             return b.Filter(list, b.Def(predicate));
         }

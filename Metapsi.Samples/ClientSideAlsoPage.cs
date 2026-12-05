@@ -59,11 +59,12 @@ public static class ClientSideAlsoPage
                         b.AddClass(Stylesheet.Explainer);
                     },
                     b.Text(model.Explainer))),
-            //(ClientSideOnlyArea.SharedView(
-            //    b, 
-            //    new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel),
+            (ClientSideOnlyArea.SharedView(
+                new SharedLayoutBuilder(b),
+                new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             //    (HtmlBuilder b, Var<ClientSideOnlyArea.Message> message) => string.Empty) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             //(ClientSideOnlyArea.ClientSideViewSS(b, new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
+            
             b.ClientSide(
                 model.ClientModel,
                 ClientSideOnlyArea.ClientSideView),

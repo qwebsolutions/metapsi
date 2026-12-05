@@ -101,19 +101,19 @@ namespace Metapsi.Hyperapp
             return b.H(b.Const(tag), b.NewObj<object>());
         }
 
-        public static Var<bool> IsVoidNode<TSyntaxBuilder>(this TSyntaxBuilder b, Var<IVNode> node)
-            where TSyntaxBuilder : SyntaxBuilder
+        public static Var<bool> IsVoidNode(this LayoutBuilder b, Var<IVNode> node)
+            //where TSyntaxBuilder : SyntaxBuilder
         {
             return b.AreEqual(b.GetProperty<string>(node, b.Const("tag")), b.Const(ViewBuilder.VoidNodeTag));
         }
 
-        public static Var<bool> IsValidNode<TSyntaxBuilder>(this TSyntaxBuilder b, Var<IVNode> node)
-            where TSyntaxBuilder : SyntaxBuilder
+        public static Var<bool> IsValidNode(this LayoutBuilder b, Var<IVNode> node)
+            //where TSyntaxBuilder : SyntaxBuilder
         {
             return b.Not(b.IsVoidNode(node));
         }
 
-        public static Var<List<IVNode>> ValidChildren(this SyntaxBuilder b, Var<List<IVNode>> children)
+        public static Var<List<IVNode>> ValidChildren(this LayoutBuilder b, Var<List<IVNode>> children)
         {
             return b.Filter(children, IsValidNode);
         }

@@ -7,11 +7,8 @@ using System.Linq.Expressions;
 
 namespace Metapsi.Hyperapp
 {
-    public interface ILayoutBuilder<TLayoutBuilder> :
-        IConstBuilder<TLayoutBuilder>,
-        IListBuilder<TLayoutBuilder>,
-        IIfExpressionBuilder<TLayoutBuilder>,
-        ILambdaExpressionBuilder<TLayoutBuilder>
+    public interface ILayoutBuilder<TLayoutBuilder> : ITransformationsBuilder<TLayoutBuilder>
+        
         where TLayoutBuilder : ILayoutBuilder<TLayoutBuilder>
     {
         Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children);
@@ -23,27 +20,7 @@ namespace Metapsi.Hyperapp
             Func<TLayoutBuilder, Var<TIn>, Var<TOut>> transform);
     }
 
-    //public interface ILayoutBuilder: IIfExpressionBuilder<ILayoutBuilder>
-    //{
-        
-    //    Var<T> Const<T>(T value);
-
-    //    Var<TResult> Get<TInput, TResult>(
-    //        Var<TInput> input,
-    //        Expression<Func<TInput, TResult>> expression);
-    //    Var<List<T>> ToList<T>(IEnumerable<Var<T>> items);
-
-    //    Var<string> AsString<T>(Var<T> value);
-
-    //    Var<IVNode> Optional(Var<bool> ifValue, System.Func<ILayoutBuilder, Var<IVNode>> buildControl);
-    //    Var<List<TOut>> Map<TIn, TOut>(
-    //        Var<List<TIn>> list,
-    //        Func<ILayoutBuilder, Var<TIn>, Var<TOut>> transform);
-
-    //    Var<List<T>> List<T>(params Var<T>[] values);
-    //}
-
-    public class LayoutBuilder : SyntaxBuilder, ILayoutBuilder<LayoutBuilder>
+    public class LayoutBuilder : SyntaxBuilderBase, ILayoutBuilder<LayoutBuilder>
     {
         public LayoutBuilder(ModuleBuilder b, List<SyntaxNode> nodes) : base(b, nodes) { }
 
@@ -133,10 +110,31 @@ namespace Metapsi.Hyperapp
         {
             return Core.GetLax(this, expression, input1, input2, input3, input4, input5, input6).As<TResult>();
         }
+
+        public Var<bool> HasValue(Var<string> v)
+        {
+            return Core.HasValue(this, v);
+        }
+
+        public Var<bool> HasObject<T>(Var<T> v)
+        {
+            return Core.HasObject(this, v);
+        }
     }
 
     public static partial class LayoutBuilderExtensions
     {
+        public static Var<bool> Not(this ILambdaExpressionBuilder b, Var<bool> value)
+        {
+            return b.Get(value, x => !x);
+        }
+
+        public static Var<IVNode> Text<TB>(this ILayoutBuilder<TB> b, string text)
+            where TB : ILayoutBuilder<TB>
+        {
+            return b.Text(b.Const(text));
+        }
+
         //public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
         //{
         //    return b.Tag(b.Const(tagName), setProps, children);

@@ -3,8 +3,7 @@ using System.Linq.Expressions;
 
 namespace Metapsi.Syntax
 {
-    public interface ILambdaExpressionBuilder<TSyntaxBuilder>
-        where TSyntaxBuilder : ILambdaExpressionBuilder<TSyntaxBuilder>
+    public interface ILambdaExpressionBuilder
     {
         Var<TResult> Get<TInput, TResult>(
             Var<TInput> input,

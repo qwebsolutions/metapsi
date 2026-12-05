@@ -929,10 +929,10 @@ public static class Program
         b.Log(b.Const("Sample log message"));
 
 
-        b.Debounce(b.Const(1000), b.MakeAction((SyntaxBuilder b, Var<object> model) =>
-        {
-            return b.Clone(model);
-        }));
+        //b.Debounce(b.Const(1000), b.MakeAction((SyntaxBuilder b, Var<object> model) =>
+        //{
+        //    return b.Clone(model);
+        //}));
         return b.HtmlDiv(
             //b.TomSelect(
             //    b=>
