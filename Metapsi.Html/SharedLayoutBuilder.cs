@@ -119,6 +119,13 @@ public class SharedLayoutBuilder : ILayoutBuilder<SharedLayoutBuilder>
         return serverSide != null ? serverSideOnly(serverSide) : clientSideOnly(clientSide);
     }
 
+    public Var<TOut> Either<TOut>(
+        Func<HtmlBuilder, TOut> serverSideOnly,
+        Func<LayoutBuilder, Var<TOut>> clientSideOnly)
+    {
+        return serverSide != null ? serverSide.Const(serverSideOnly(serverSide)) : clientSideOnly(clientSide);
+    }
+
     public void Log(Var<string> value)
     {
         if (serverSide != null)

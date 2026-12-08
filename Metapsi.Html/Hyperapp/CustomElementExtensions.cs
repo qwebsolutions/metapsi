@@ -27,15 +27,6 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
         });
     }
 
-    //public JsFragment(Action<ModuleBuilder> build, IJsonSerializer jsonSerializer)
-    //{
-    //    this.Builder = build;
-    //    var moduleBuilder = new ModuleBuilder(new DependenciesTracker(), IdentityResolver.Instance);
-    //    Builder(moduleBuilder);
-    //    var content = moduleBuilder.Module.ToJs(jsonSerializer, new ToJavaScriptOptions());
-    //    this.DependencyId = WebResourceBuilder.Hash(content);
-    //}
-
     void IInlineImport.Import(HtmlBuilder b)
     {
         b.HeadAppend(b.HtmlScriptModule(this.Builder));
@@ -107,122 +98,7 @@ public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements
         var content = module.ToJs(jsonSerializer, options);
         return content;
     }
-
-    //internal class IgnoreDependencies : IDependencies
-    //{
-    //    public void Add(IDependency dependency)
-    //    {
-    //        // This runs outside of a HTML document, dependencies are ignored
-    //        // Dependencies will end up in the HTML document when the fragments are required THERE
-    //    }
-    //}
 }
-
-//public class ModuleDependency : IDependency
-//{
-//    public ModuleDependency(string moduleName, Action<ModuleBuilder> buildModule)
-//    {
-//        ModuleName = moduleName;
-//        BuildModule = buildModule;
-//    }
-
-//    public string DependencyId => this.ModuleName;
-
-//    public string ModuleName { get; }
-//    public Action<ModuleBuilder> BuildModule { get; }
-
-//    //public void Import(HtmlBuilder b)
-//    //{        
-//    //    if (b.ResourceResolver.TryResolveDependencyResource(DependencyId, out var resource))
-//    //    {
-//    //        var path = b.ResourceResolver.ResolvePath(resource);
-
-//    //        b.HeadAppend(
-//    //            b.HtmlScript(
-//    //                b =>
-//    //                {
-//    //                    b.SetSrc(path);
-//    //                    b.SetTypeModule();
-//    //                }));
-//    //    }
-//    //    else
-//    //    {
-//    //        var module = ModuleBuilder.New(b.DependencyResolver, b.ResourceResolver, this.BuildModule);
-//    //        b.HeadAppend(
-//    //            b.HtmlScript(
-//    //                b =>
-//    //                {
-//    //                    b.SetTypeModule();
-//    //                },
-//    //                new JsModuleNode()
-//    //                {
-//    //                    Module = module,
-//    //                }));
-//    //    }
-//    //}
-//}
-
-//public static class CustomElementDependencyExtensions
-//{
-//    public static IDependency ModuleDependency(this ICustomElement customElement)
-//    {
-//        return new ModuleDependency(customElement.Tag, customElement.BuildModule);
-//    }
-//}
-
-//public class ModuleResource : IModuleResource
-//{
-//    protected ModuleResource()
-//    {
-//        this.ModulePath = this.GetType() + ".js";
-//    }
-
-//    public ModuleResource(Action<ModuleBuilder> buildModule)
-//    {
-//        this.BuildModule = buildModule;
-//        this.ModulePath = this.GetType() + ".js";
-//    }
-
-//    public bool IsScriptTypeModule { get; set; } = true;
-
-//    public string ModulePath { get; set; }
-//    protected internal Action<ModuleBuilder> BuildModule;
-
-//    public string ResourceId => this.ModulePath;
-
-//    public string DependencyId => this.ModulePath;
-
-//    public Module GetModule(IResourcePathResolver resolver)
-//    {
-//        var moduleBuilder = new ModuleBuilder(resolver);
-//        this.BuildModule(moduleBuilder);
-//        return moduleBuilder.Module;
-//    }
-
-//    public void Import(HtmlBuilder b)
-//    {
-//        var sw = System.Diagnostics.Stopwatch.StartNew();
-//        var path = b.ResolvePath(this);
-//        this.GetModule(b.Resolver);
-//        b.HeadAppend(
-//             b.HtmlScript(
-//                 b =>
-//                 {
-//                     if (IsScriptTypeModule)
-//                     {
-//                         b.SetTypeModule();
-//                     }
-//                     b.SetSrc(path);
-//                 }));
-//        Console.WriteLine($"Import {path} {sw.ElapsedMilliseconds} ms");
-//    }
-
-//    public string GetDefaultPath()
-//    {
-//        var module = this.GetModule(new JsOnlyResolver());
-//        return $"/metapsi-js-module/{this.ModulePath}?h={module.Hash()}";
-//    }
-//}
 
 public interface ICustomElement : IDependency, IInlineImport
 {
@@ -475,18 +351,6 @@ public static partial class CustomElementExtensions
                 b.Set(x => x.props, b.NewObj<TInitProps>(setInitProps));
             });
     }
-
-    //public static void SetInitProps<TBuilder, TInitProps>(this TBuilder b, Action<PropsBuilder<TInitProps>> setInitProps)
-    //    where TBuilder : IHtmlPropsBuilder, ISyntaxBuilder // PropsBuilder<IHasInitProps<TInitProps>>
-    //    where TInitProps : new()
-    //{
-    //    b.SetProps<IHasInitProps<TInitProps>>(
-    //        b.NewObj(),
-    //        b =>
-    //        {
-    //            b.Set(x => x.props, b.NewObj<TInitProps>(setInitProps));
-    //        });
-    //}
 
     /// <summary>
     /// Retrieves the 'props' property of element as T
