@@ -42,7 +42,7 @@ public interface IResource
     string Package { get; }
     string FileName { get; }
     //string ResourceId { get; }
-    List<string> ResolvesDependencyIds { get; }
+    IReadOnlyList<string> ResolvesDependencyIds { get; }
 }
 
 

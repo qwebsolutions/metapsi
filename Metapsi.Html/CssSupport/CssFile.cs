@@ -23,7 +23,7 @@ public class CssFile : IResource, IInlineImport
 
     public List<CssFragment> Fragments { get; set; } = new();
 
-    public List<string> ResolvesDependencyIds => Fragments.Select(x => x.DependencyId).ToList();
+    public IReadOnlyList<string> ResolvesDependencyIds => Fragments.Select(x => x.DependencyId).ToList();
 
     public CssFile Add(CssFragment cssFragment)
     {

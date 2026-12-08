@@ -55,7 +55,7 @@ namespace Metapsi
         public string Package { get; }
         public string FileName { get; }
 
-        public List<string> ResolvesDependencyIds => new List<string>();
+        public IReadOnlyList<string> ResolvesDependencyIds => new List<string>();
 
         public static EmbeddedResource Versioned(Assembly assembly, string version, string logicalName)
         {

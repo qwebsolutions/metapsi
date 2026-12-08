@@ -50,13 +50,12 @@ public class JsModuleFile : IResource, IInlineImport
     public string ModuleName { get; }
 
     public List<JsFragment> Fragments { get; } = new List<JsFragment>();
-    //public Action<ModuleBuilder> BuildModule { get; }
 
     public string FileName { get; }
 
     public string ResourceId => FileName;
 
-    public List<string> ResolvesDependencyIds => new List<string>() { this.ModuleName };
+    public IReadOnlyList<string> ResolvesDependencyIds => Fragments.Select(x => x.DependencyId).ToList();
 
     public string Package { get; }
 
