@@ -266,6 +266,55 @@ public static partial class HyperappExtensions
         return Hyperapp(b, model, view, subscriptions);
     }
 
+    public static IHtmlNode ClientSide<TModel>(
+        this HtmlBuilder b,
+        TModel model,
+        Func<SharedLayoutBuilder, Var<TModel>, Var<IVNode>> view,
+        params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
+    {
+        var serverBuilder = new SharedLayoutBuilder(b);
+        var serverNode = view(serverBuilder, b.Const(model));
+        ServerVar<IVNode> serverNodeVar = serverNode as ServerVar<IVNode>;
+        if (serverNodeVar == null)
+        {
+            throw new Exception("Shared layouts must return a root tag node");
+        }
+        var tag = serverNodeVar.ServerSideValue as HtmlTag;
+        string mountNodeId = HyperappCounterNode.GetCounterId(b);
+        b.AddAttributes(
+            tag,
+            b =>
+            {
+                b.SetId(mountNodeId);
+            });
+
+        b.Require(new JsFragment(mountNodeId, b =>
+        {
+            b.Call(b =>
+            {
+                var node = b.GetElementById(mountNodeId);
+
+                b.Hyperapp(b.NewObj<HyperType.App<TModel>>(
+                    b =>
+                    {
+                        b.Set(x => x.init, b.Const(model).As<HyperType.Init>());
+                        b.Set(x => x.view, b.Def((LayoutBuilder b, Var<TModel> model) =>
+                        {
+                            var clientSideBuilder = new SharedLayoutBuilder(b);
+                            return view(clientSideBuilder, model);
+                        }));
+                        b.Set(x => x.node, node);
+                        // TODO: Subscriptions not implemented
+                    }));
+            });
+        }));
+
+        return tag;
+        //return Hyperapp(
+        //    b, 
+        //    model,view, subscriptions);
+    }
+
     public static Var<Func<TModel, List<HyperType.Subscription>>> MakeSubscriptions<TModel>(
         this ISyntaxBuilder b,
         Var<List<Func<TModel, HyperType.Subscription>>> subscriptions)

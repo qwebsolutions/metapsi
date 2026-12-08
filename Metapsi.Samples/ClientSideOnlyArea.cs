@@ -158,6 +158,34 @@ public static class ClientSideOnlyArea
     //    return b.Get(value, x => !x);
     //}
 
+    public static string SkeletonClass(CssBuilder b)
+    {
+        const string className = "skeleton";
+
+        b.AddRule($".{className}", b =>
+        {
+            b.AddStyle("color", "transparent");
+            b.AddStyle("border-radius", "0.25em");
+            b.AddStyle("background", "linear-gradient(90deg, rgba(0,0,0,.08) 25%, rgba(0,0,0,.16) 37%, rgba(0,0,0,.08) 63%)");
+            b.AddStyle("background-size", "400% 100%");
+            b.AddStyle("animation", "skeleton-shimmer 1.4s ease infinite");
+            b.AddStyle("user-select", "none");
+        });
+
+        b.AddRule("@keyframes skeleton-shimmer", b =>
+        {
+            b.AddRule("from", b => b.AddStyle("background-position", "100% 50%"));
+            b.AddRule("to", b => b.AddStyle("background-position", "0 50%"));
+        });
+
+        b.AddRule("@media (prefers-reduced-motion: reduce)", b =>
+        {
+            b.AddRule($".{className}", b => b.AddStyle("animation", "none"));
+        });
+
+        return className;
+    }
+
     public static Var<IVNode> SharedView(
         this SharedLayoutBuilder b,
         Var<Model> model)
@@ -168,13 +196,6 @@ public static class ClientSideOnlyArea
                 b.AddClass(Stylesheet.Panel);
                 b.AddClass(Stylesheet.MessageBoard);
             },
-            b.Either(
-                b => b.Text(b.Const(string.Empty)),
-                b=>
-                {
-                    b.Require(new JsFragment("alert-test", b => { }));
-                    return b.Text(string.Empty);
-                }),
             b.Optional(
                 b.Get(model, x => x.Messages.Any()),
                 b => b.HtmlUl(
@@ -193,10 +214,14 @@ public static class ClientSideOnlyArea
                                     {
                                         b.AddClass(Stylesheet.MessageTime);
                                     },
-                                    b.Text(
-                                        b.Either(
-                                            b => b.Const("This works!"),
-                                            b => b.FormatTimestamp(b.Get(message, x => x.PostedAt)))
+                                    b.Either(
+                                        b => b.HtmlDiv(
+                                                b=>
+                                                {
+                                                    b.AddClass(SkeletonClass);
+                                                },
+                                                b.Text("This works!")),
+                                        b=> b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))
                                         )),
                                 b.HtmlSpan(b.Text(b.Get(message, x => x.Text))));
                         }))),
