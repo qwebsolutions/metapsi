@@ -9,7 +9,7 @@ namespace Metapsi.Syntax
     /// <para> - Constants are not declared twice</para>
     /// <para> - Local variables have unique names</para>
     /// </summary>
-    public class ModuleBuilder
+    public class ModuleBuilder : IHasDependencyRequirements
     {
         /// <summary>
         /// Store function name to avoid duplicate signatures. 
@@ -25,21 +25,30 @@ namespace Metapsi.Syntax
 
         public static List<Type> ScalarTypes = new List<Type>() { typeof(string), typeof(int), typeof(bool), typeof(Guid) };
 
-        public IDependencies Dependencies { get; private set; }
         public IResourceResolver ResourcePathResolver { get; private set; }
 
         public ModuleBuilder(
-            IDependencies dependencies,
             IResourceResolver resourcePathResolver)
         {
             this.Module = new Module();
-            this.Dependencies = dependencies;
             this.ResourcePathResolver = resourcePathResolver;
         }
 
         public Metapsi.Syntax.Module Module { get; private set; }
 
         public int CurrentVarIndex { get; set; } = 0;
+
+        private readonly List<IDependency> requiredDependencies = new List<IDependency>();
+
+        public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies;
+
+        public void Require(IDependency dependency)
+        {
+            if (!requiredDependencies.Any(x => x.DependencyId == dependency.DependencyId))
+            {
+                this.requiredDependencies.Add(dependency);
+            }
+        }
 
         public string NewName()
         {
@@ -267,9 +276,9 @@ namespace Metapsi.Syntax
         //    return builder.Module;
         //}
 
-        public static Module New(IDependencies dependencies, IResourceResolver resourcePathResolver, Action<ModuleBuilder> build)
+        public static Module New(IResourceResolver resourcePathResolver, Action<ModuleBuilder> build)
         {
-            var builder = new ModuleBuilder(dependencies, resourcePathResolver);
+            var builder = new ModuleBuilder(resourcePathResolver);
             build(builder);
             return builder.Module;
         }

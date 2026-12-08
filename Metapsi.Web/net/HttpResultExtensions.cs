@@ -92,9 +92,7 @@ internal class MetapsiJsBuilderResult: IResult
     public async Task ExecuteAsync(HttpContext httpContext)
     {
         var resolver = httpContext.GetResourceResolver();
-        IDependencies dependencies = new DependenciesTracker();
-        var module = ModuleBuilder.New(dependencies, resolver, this.build);
-        Console.WriteLine(dependencies.Dependencies.Count);
+        var module = ModuleBuilder.New(resolver, this.build);
         await httpContext.WriteJsModuleResponse(module, toJavaScriptOptions, jsonSerializer);
     }
 }

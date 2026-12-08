@@ -49,7 +49,7 @@ public static partial class Scenario
 
     public static async Task CustomElementHttpHandler(this HttpContext httpContext)
     {
-        var module = ModuleBuilder.New(null, null, CustomElementWithExplicitHttpHandler().BuildModule);
+        var module = ModuleBuilder.New(null, CustomElementWithExplicitHttpHandler().BuildModule);
 
         httpContext.Response.Headers["Cache-Control"] = "public,max-age=31536000"; // Cache for 1 year
         await httpContext.WriteJsModuleResponse(module);

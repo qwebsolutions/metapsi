@@ -153,9 +153,9 @@ public class WebResourceProvider : IResourceRepository
                 build,
                 reloadEnabled);
 
-            foreach (var dependencyId in resource.ResolvesDependencyIds)
+            foreach (var dependency in resource.ResolvesDependencies)
             {
-                byDependencyId[dependencyId] = resource;
+                byDependencyId[dependency.DependencyId] = resource;
             }
         }
     }

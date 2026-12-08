@@ -25,13 +25,15 @@ public interface ICanRequireDependency
     void Require(IDependency dependency);
 }
 
-/// <summary>
-/// A collection of dependencies
-/// </summary>
-public interface IDependencies
+public interface IHasDependencyRequirements
 {
-    void Add(IDependency dependency);
-    IReadOnlyList<IDependency> Dependencies { get; }
+    //void Require(IDependency dependency);
+    IReadOnlyList<IDependency> RequiredDependencies { get; }
+}
+
+public interface IProvidesDependencies
+{
+    IReadOnlyList<IDependency> ProvidedDependencies { get; }
 }
 
 /// <summary>
@@ -42,7 +44,7 @@ public interface IResource
     string Package { get; }
     string FileName { get; }
     //string ResourceId { get; }
-    IReadOnlyList<string> ResolvesDependencyIds { get; }
+    IReadOnlyList<IDependency> ResolvesDependencies { get; }
 }
 
 

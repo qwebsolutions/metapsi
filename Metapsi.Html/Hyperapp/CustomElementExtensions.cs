@@ -55,7 +55,7 @@ public class JsModuleFile : IResource, IInlineImport
 
     public string ResourceId => FileName;
 
-    public IReadOnlyList<string> ResolvesDependencyIds => Fragments.Select(x => x.DependencyId).ToList();
+    public IReadOnlyList<IDependency> ResolvesDependencies => Fragments;
 
     public string Package { get; }
 
@@ -85,8 +85,7 @@ public class JsModuleFile : IResource, IInlineImport
 
     public string ToJs(IResourceResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
     {
-        IDependencies dependencies = new DependenciesTracker();
-        var module = ModuleBuilder.New(dependencies, resourceResolver, b =>
+        var module = ModuleBuilder.New(resourceResolver, b =>
         {
             foreach (var fragment in Fragments)
             {
@@ -94,7 +93,6 @@ public class JsModuleFile : IResource, IInlineImport
             }
         });
         var content = module.ToJs(jsonSerializer, options);
-        Console.WriteLine(dependencies.Dependencies.Count);
         return content;
     }
 

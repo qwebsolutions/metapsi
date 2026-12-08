@@ -23,14 +23,13 @@ public class ServerVar<T> : Var<T>
     public T ServerSideValue { get; private set; }
 }
 
-public class AttributesBuilder : IHtmlPropsBuilder
+public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 {
-    private readonly IDependencies dependencies;
+    private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
     private readonly IResourceResolver resourceResolver;
 
-    internal AttributesBuilder(IDependencies dependencyResolver, IResourceResolver resolver)
+    internal AttributesBuilder(IResourceResolver resolver)
     {
-        this.dependencies = dependencyResolver;
         this.resourceResolver = resolver;
     }
 
@@ -41,8 +40,10 @@ public class AttributesBuilder : IHtmlPropsBuilder
 
     public void Require(IDependency dependency)
     {
-        this.dependencies.Add(dependency);
+        this.requiredDependenciesTracker.Require(dependency);
     }
+
+    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependenciesTracker.RequiredDependencies;
 
     public string ResolvePath(IResource resource)
     {
@@ -75,12 +76,12 @@ public class AttributesBuilder : IHtmlPropsBuilder
         this.AddStyle(property, (value as ServerVar<string>).ServerSideValue);
     }
 
-    public IHtmlPropsBuilder<TElement> ForElement<TElement>()
-    {
-        return new AttributesBuilder<TElement>(this.dependencies, this.resourceResolver)
-        {
-        };
-    }
+    //public IHtmlPropsBuilder<TElement> ForElement<TElement>()
+    //{
+    //    return new AttributesBuilder<TElement>(this.dependencies, this.resourceResolver)
+    //    {
+    //    };
+    //}
 
     /// <summary>
     /// Sets attribute to value
@@ -184,7 +185,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
 
 public class AttributesBuilder<TTag> : AttributesBuilder, IHtmlPropsBuilder<TTag>
 {
-    internal AttributesBuilder(IDependencies dependencies, IResourceResolver resourceResolver) : base(dependencies, resourceResolver)
+    internal AttributesBuilder(IResourceResolver resourceResolver) : base(resourceResolver)
     {
 
     }

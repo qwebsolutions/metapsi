@@ -16,10 +16,14 @@ public static class HtmlScriptExtensions
         Action<AttributesBuilder<HtmlScript>> setAttributes,
         Action<ModuleBuilder> buildScript)
     {
-        ModuleBuilder moduleBuilder = new ModuleBuilder(b.Dependencies, b.ResourceResolver);
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourceResolver);
         if (buildScript != null)
         {
             buildScript(moduleBuilder);
+        }
+        foreach (var dependency in moduleBuilder.RequiredDependencies)
+        {
+            b.Require(dependency);
         }
         return b.HtmlScript(
             b =>

@@ -178,17 +178,43 @@ public interface IInlineImport
     Action<HtmlBuilder> Import();
 }
 
-public class DependenciesTracker : IDependencies
+//public class DependenciesTracker : IDependencies
+//{
+//    internal List<IDependency> Dependencies { get; } = new List<IDependency>();
+
+//    IReadOnlyList<IDependency> IDependencies.Dependencies => this.Dependencies;
+
+//    public void Add(IDependency dependency)
+//    {
+//        if (!this.Dependencies.Any(x => x.DependencyId == dependency.DependencyId))
+//        {
+//            this.Dependencies.Add(dependency);
+//        }
+//    }
+//}
+
+internal class RequiredDependenciesTracker
 {
-    internal List<IDependency> Dependencies { get; } = new List<IDependency>();
+    private readonly List<IDependency> requiredDependencies = new List<IDependency>();
 
-    IReadOnlyList<IDependency> IDependencies.Dependencies => this.Dependencies;
+    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies;
 
-    public void Add(IDependency dependency)
+    public void Require(IDependency dependency)
     {
-        if (!this.Dependencies.Any(x => x.DependencyId == dependency.DependencyId))
+        if (!requiredDependencies.Any(x => x.DependencyId == dependency.DependencyId))
         {
-            this.Dependencies.Add(dependency);
+            this.requiredDependencies.Add(dependency);
+        }
+    }
+}
+
+internal static class RequiredDependenciesExtension
+{
+    public static void RequireAll(this ICanRequireDependency canRequireDependency, IHasDependencyRequirements hasDependencyRequirements)
+    {
+        foreach (var dependency in hasDependencyRequirements.RequiredDependencies)
+        {
+            canRequireDependency.Require(dependency);
         }
     }
 }
@@ -196,11 +222,9 @@ public class DependenciesTracker : IDependencies
 /// <summary>
 /// Builder for an HTML document
 /// </summary>
-public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayoutBuilder<HtmlBuilder>
+public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasDependencyRequirements, ILayoutBuilder<HtmlBuilder>
 {
-    public IDependencies Dependencies => dependencies;
-
-    internal readonly DependenciesTracker dependencies = new DependenciesTracker();
+    private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
 
     /// <summary>
     /// The HTML document
@@ -228,8 +252,10 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
     /// <param name="dependency"></param>
     public void Require(IDependency dependency)
     {
-        this.Dependencies.Add(dependency);
+        this.requiredDependenciesTracker.Require(dependency);
     }
+
+    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependenciesTracker.RequiredDependencies;
 
     public static HtmlDocument FromDefault(IResourceResolver resourceResolver, Action<HtmlBuilder> build)
     {
@@ -247,18 +273,18 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
                     b.SetAttribute("charset", "UTF-8");
                 }));
         build(b);
-        ResolveDependencies(b, b.ResourceResolver, b.dependencies, new HashSet<string>());
+        ResolveDependencies(b, b.ResourceResolver, b.RequiredDependencies, new HashSet<string>());
         return b.Document;
     }
 
-    private static void ResolveDependencies(HtmlBuilder b, IResourceResolver resourceResolver, DependenciesTracker dependencies, HashSet<string> resolvedDependencyIds)
+    private static void ResolveDependencies(HtmlBuilder b, IResourceResolver resourceResolver, IReadOnlyList<IDependency> requiredDependencies, HashSet<string> resolvedDependencyIds)
     {
         // They're not compared to the ones that are already added
         // The're compared to the ones that are registered in the provider
 
-        var dependenciesSnapshot = new List<IDependency>(dependencies.Dependencies);
+        IReadOnlyList<IDependency> requiredDependenciesSnapshot = new List<IDependency>(requiredDependencies);
 
-        foreach (var dependency in dependenciesSnapshot)
+        foreach (var dependency in requiredDependenciesSnapshot)
         {
             // Already handled
             if (!resolvedDependencyIds.Add(dependency.DependencyId))
@@ -272,16 +298,16 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
 
                 if (resource is IInlineImport)
                 {
-                    foreach (var dependencyId in resource.ResolvesDependencyIds)
+                    foreach (var resourceResolvedDependency in resource.ResolvesDependencies)
                     {
-                        resolvedDependencyIds.Add(dependencyId);
+                        resolvedDependencyIds.Add(resourceResolvedDependency.DependencyId);
                     }
 
                     var inlineImport = resource as IInlineImport;
                     var importAction = inlineImport.Import();
                     var unatachedBuilder = new HtmlBuilder(resourceResolver);
                     importAction(unatachedBuilder);
-                    ResolveDependencies(b, resourceResolver, unatachedBuilder.dependencies, resolvedDependencyIds);
+                    ResolveDependencies(b, resourceResolver, unatachedBuilder.RequiredDependencies, resolvedDependencyIds);
                     importAction(b);
                 }
                 else
@@ -297,7 +323,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
                     var importAction = inlineImport.Import();
                     var unatachedBuilder = new HtmlBuilder(resourceResolver);
                     importAction(unatachedBuilder);
-                    var transientDependencies = unatachedBuilder.dependencies;
+                    var transientDependencies = unatachedBuilder.RequiredDependencies;
                     ResolveDependencies(b, resourceResolver, transientDependencies, resolvedDependencyIds);
                     importAction(b);
                     //Console.WriteLine(scratchBuilder.Dependencies);
@@ -329,11 +355,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
 
     public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)
     {
-        var attributesBuilder = new AttributesBuilder(this.Dependencies, this.ResourceResolver);
+        var attributesBuilder = new AttributesBuilder(this.ResourceResolver);
         if (add != null)
         {
             add(attributesBuilder);
         }
+        this.RequireAll(attributesBuilder);
         foreach (var attribute in attributesBuilder.Attributes)
         {
             existingTag.AddAttribute(attribute.Key, attribute.Value);
@@ -388,11 +415,13 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
 
     public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<AttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
-        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.Dependencies, this.ResourceResolver);
+        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.ResourceResolver);
         if (setProps != null)
         {
             setProps(attributesBuilder);
         }
+
+        this.RequireAll(attributesBuilder);
 
         return new ServerVar<IVNode>(new HtmlTag(GetValue(tagName), attributesBuilder.Attributes, GetValue(children).Cast<IHtmlNode>()));
     }
@@ -626,10 +655,14 @@ public static class HtmlBuilderExtensions
 
     public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, List<IHtmlNode> children)
     {
-        AttributesBuilder<TTag> builder = new(b.Dependencies, b.ResourceResolver);
+        AttributesBuilder<TTag> builder = new(b.ResourceResolver);
         if (buildAttributes != null)
         {
             buildAttributes(builder);
+        }
+        foreach (var dependency in builder.RequiredDependencies)
+        {
+            b.Require(dependency);
         }
         return b.Tag(tagName, builder.Attributes, children);
     }

@@ -45,7 +45,7 @@ namespace Metapsi.Syntax
 
         public void Require(IDependency dependency)
         {
-            moduleBuilder.Dependencies.Add(dependency);
+            moduleBuilder.Require(dependency);
         }
     }
 
