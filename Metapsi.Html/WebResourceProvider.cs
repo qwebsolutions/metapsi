@@ -111,7 +111,7 @@ public class WebResourceProvider : IResourceRepository
     }
 
     // resourceId => WebResourceBuilder
-    private readonly Dictionary<string, WebResourceBuilder> resurceBuilders = new();
+    private readonly Dictionary<string, WebResourceBuilder> resourceBuilders = new();
     // resourceId(package,fileName) => version
     private readonly Dictionary<string, IResource> byDependencyId = new Dictionary<string, IResource>();
 
@@ -137,7 +137,7 @@ public class WebResourceProvider : IResourceRepository
 
     public void Register(IResource resource, Func<WebResourceProvider.ResourceOptions, WebResource> build, bool reloadEnabled)
     {
-        if (this.resurceBuilders.TryGetValue(resource.GetId(), out var existingResource))
+        if (this.resourceBuilders.TryGetValue(resource.GetId(), out var existingResource))
         {
             if (existingResource.Resource != resource)
             {
@@ -148,21 +148,25 @@ public class WebResourceProvider : IResourceRepository
         }
         else
         {
-            this.resurceBuilders[resource.GetId()] = new WebResourceBuilder(
+            this.resourceBuilders[resource.GetId()] = new WebResourceBuilder(
                 resource,
                 build,
                 reloadEnabled);
 
-            foreach (var dependency in resource.ResolvesDependencies)
+            if (resource is IProvidesDependencies)
             {
-                byDependencyId[dependency.DependencyId] = resource;
+                var dependencyProvider = resource as IProvidesDependencies;
+                foreach (var dependency in dependencyProvider.ProvidedDependencies)
+                {
+                    byDependencyId[dependency.DependencyId] = resource;
+                }
             }
         }
     }
 
     public WebResourceBuilder GetWebResourceBuilder(string package, string fileName)
     {
-        if (resurceBuilders.TryGetValue(WebResourceBuilder.CreateId(package, fileName), out var webResourceBuilder))
+        if (resourceBuilders.TryGetValue(WebResourceBuilder.CreateId(package, fileName), out var webResourceBuilder))
         {
             return webResourceBuilder;
         }

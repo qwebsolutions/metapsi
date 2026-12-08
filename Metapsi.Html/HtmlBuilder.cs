@@ -296,18 +296,25 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
             {
                 // dependency resolved by registered resource, so reference that
 
-                if (resource is IInlineImport)
+                if (resource is IProvidesDependencies)
                 {
-                    foreach (var resourceResolvedDependency in resource.ResolvesDependencies)
+                    var dependencyProvider = resource as IProvidesDependencies;
+                    foreach (var resourceResolvedDependency in dependencyProvider.ProvidedDependencies)
                     {
                         resolvedDependencyIds.Add(resourceResolvedDependency.DependencyId);
                     }
+                }
 
+                if (resource is IHasDependencyRequirements)
+                {
+                    var requirements = resource as IHasDependencyRequirements;
+                    ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
+                }
+
+                if (resource is IInlineImport)
+                {
                     var inlineImport = resource as IInlineImport;
                     var importAction = inlineImport.Import();
-                    var unatachedBuilder = new HtmlBuilder(resourceResolver);
-                    importAction(unatachedBuilder);
-                    ResolveDependencies(b, resourceResolver, unatachedBuilder.RequiredDependencies, resolvedDependencyIds);
                     importAction(b);
                 }
                 else
@@ -317,16 +324,17 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
             }
             else
             {
+                if (dependency is IHasDependencyRequirements)
+                {
+                    var requirements = dependency as IHasDependencyRequirements;
+                    ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
+                }
+
                 if (dependency is IInlineImport)
                 {
                     var inlineImport = dependency as IInlineImport;
                     var importAction = inlineImport.Import();
-                    var unatachedBuilder = new HtmlBuilder(resourceResolver);
-                    importAction(unatachedBuilder);
-                    var transientDependencies = unatachedBuilder.RequiredDependencies;
-                    ResolveDependencies(b, resourceResolver, transientDependencies, resolvedDependencyIds);
                     importAction(b);
-                    //Console.WriteLine(scratchBuilder.Dependencies);
                 }
                 else
                 {

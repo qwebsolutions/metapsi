@@ -27,8 +27,7 @@ namespace Metapsi.Syntax
 
         public IResourceResolver ResourcePathResolver { get; private set; }
 
-        public ModuleBuilder(
-            IResourceResolver resourcePathResolver)
+        public ModuleBuilder(IResourceResolver resourcePathResolver)
         {
             this.Module = new Module();
             this.ResourcePathResolver = resourcePathResolver;

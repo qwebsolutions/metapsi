@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Metapsi.Html;
 
-public class CssFile : IResource, IInlineImport
+public class CssFile : IResource, IInlineImport, IProvidesDependencies
 {
     public CssFile(string package, string fileName)
     {
@@ -23,7 +23,7 @@ public class CssFile : IResource, IInlineImport
 
     public List<CssFragment> Fragments { get; set; } = new();
 
-    public IReadOnlyList<IDependency> ResolvesDependencies => Fragments;
+    public IReadOnlyList<IDependency> ProvidedDependencies => Fragments;
 
     public CssFile Add(CssFragment cssFragment)
     {

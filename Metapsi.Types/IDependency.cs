@@ -43,8 +43,6 @@ public interface IResource
 {
     string Package { get; }
     string FileName { get; }
-    //string ResourceId { get; }
-    IReadOnlyList<IDependency> ResolvesDependencies { get; }
 }
 
 

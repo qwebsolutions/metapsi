@@ -6,15 +6,25 @@ using System.Collections.Generic;
 
 namespace Metapsi.Html;
 
-public class JsFragment : IDependency, IInlineImport
+public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
 {
     public string DependencyId { get; }
     public Action<ModuleBuilder> Builder { get; }
+
+    private readonly Lazy<IReadOnlyList<IDependency>> requiredDependencies;
+
+    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
 
     public JsFragment(string dependencyId, Action<ModuleBuilder> build)
     {
         this.DependencyId = dependencyId;
         this.Builder = build;
+        this.requiredDependencies = new Lazy<IReadOnlyList<IDependency>>(() =>
+        {
+            var moduleBuilder = new ModuleBuilder(IdentityResolver.Instance);
+            this.Builder(moduleBuilder);
+            return moduleBuilder.RequiredDependencies;
+        });
     }
 
     //public JsFragment(Action<ModuleBuilder> build, IJsonSerializer jsonSerializer)
@@ -32,8 +42,10 @@ public class JsFragment : IDependency, IInlineImport
     }
 }
 
-public class JsModuleFile : IResource, IInlineImport
+public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements,  IProvidesDependencies
 {
+    private readonly RequiredDependenciesTracker dependenciesTracker = new RequiredDependenciesTracker();
+
     public JsModuleFile(string package, string moduleName)
     {
         this.Package = package;
@@ -55,9 +67,11 @@ public class JsModuleFile : IResource, IInlineImport
 
     public string ResourceId => FileName;
 
-    public IReadOnlyList<IDependency> ResolvesDependencies => Fragments;
+    public IReadOnlyList<IDependency> RequiredDependencies => this.Fragments.SelectMany(x => x.RequiredDependencies).ToList();
+    public IReadOnlyList<IDependency> ProvidedDependencies => Fragments;
 
     public string Package { get; }
+
 
     public JsModuleFile Add(JsFragment jsFragment)
     {
@@ -65,6 +79,7 @@ public class JsModuleFile : IResource, IInlineImport
         {
             this.Fragments.Add(jsFragment);
         }
+
         return this;
     }
 
