@@ -1,4 +1,5 @@
-﻿using Metapsi.Samples;
+﻿using Metapsi.Html;
+using Metapsi.Samples;
 using Metapsi.Web;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -114,6 +115,19 @@ public class Program
             var httpContext = services.GetRequiredService<IHttpContextAccessor>().HttpContext;
             return new RequestServices(globalServices, httpContext);
         });
+
+        WebResourceProvider.Default.RegisterCssFile(
+            new CssFile("samples","styles")
+            .Add(Stylesheet.DefaultText));
+        WebResourceProvider.Default.RegisterJsModuleFile(
+            new JsModuleFile("samples", "alert-test").Add(new JsFragment("alert-test", b =>
+            {
+                b.Call(
+                    b =>
+                    {
+                        b.Alert("TEST!");
+                    });
+            })));
 
         var webApp = builder.Build();
         webApp.Urls.Add("http://localhost:5000");

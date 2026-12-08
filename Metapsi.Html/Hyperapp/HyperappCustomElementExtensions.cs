@@ -220,10 +220,8 @@ public static partial class CustomElementExtensions
         var tagName = GetCustomElementTagName<TModel>();
 
         return b.HtmlScriptModule(
-            b =>
-            {
-                b.DefineCustomElement(init, render, subscriptions);
-            });
+            b => b.Call(
+                b => b.DefineCustomElement(init, render, subscriptions)));
     }
 
 

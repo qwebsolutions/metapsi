@@ -15,6 +15,8 @@ namespace Metapsi
         private readonly WebResourceProvider webResourceProvider;
         private readonly VersionsRepository versionsRepository;
 
+        public IResourceRepository Repository => webResourceProvider;
+
         internal ResourceResolver(
             HttpContext httpContext,
             WebResourceProvider webResourceProvider,

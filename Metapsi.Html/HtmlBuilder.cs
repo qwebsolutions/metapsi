@@ -2,6 +2,7 @@
 using Metapsi.Syntax;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
@@ -51,43 +52,50 @@ public class ResolverOverride
 //    }
 //}
 
-public class JsOnlyDependencyResolver : IDependencyResolver
-{
-    public void Import(IDependency dependency)
-    {
-        // 
-    }
+//public class JsOnlyDependencyResolver : IDependencies
+//{
+//    //public void Import(IDependency dependency)
+//    //{
+//    //    // 
+//    //}
 
-    public static readonly JsOnlyDependencyResolver Default = new JsOnlyDependencyResolver();
-}
+//    public void Add(IDependency dependency)
+//    {
+        
+//    }
 
-public class DependencyResolver : IDependencyResolver
-{
-    public DependencyResolver(HtmlBuilder htmlBuilder)
-    {
-        this.HtmlBuilder = htmlBuilder;
-    }
+//    public static readonly JsOnlyDependencyResolver Default = new JsOnlyDependencyResolver();
 
-    HtmlBuilder HtmlBuilder { get; set; }
+//    IReadOnlyList<IDependency> IDependencies.Dependencies => throw new NotImplementedException();
+//}
 
-    HashSet<string> ResolvedIds = new HashSet<string>();
+//public class DependencyResolver : IDependencyResolver
+//{
+//    public DependencyResolver(HtmlBuilder htmlBuilder)
+//    {
+//        this.HtmlBuilder = htmlBuilder;
+//    }
 
-    public void Import(IDependency dependency)
-    {
-        if (ResolvedIds.Contains(dependency.DependencyId))
-            return;
+//    HtmlBuilder HtmlBuilder { get; set; }
 
-        if (dependency is IDependencyDefaultImport)
-        {
-            IDependencyDefaultImport defaultImport = dependency as IDependencyDefaultImport;
-            defaultImport.Import(this.HtmlBuilder);
-            ResolvedIds.Add(dependency.DependencyId);
-            return;
-        }
+//    HashSet<string> ResolvedIds = new HashSet<string>();
 
-        throw new System.Exception($"Dependency {dependency.DependencyId} cannot be imported");
-    }
-}
+//    public void Import(IDependency dependency)
+//    {
+//        if (ResolvedIds.Contains(dependency.DependencyId))
+//            return;
+
+//        if (dependency is IDependencyDefaultImport)
+//        {
+//            IDependencyDefaultImport defaultImport = dependency as IDependencyDefaultImport;
+//            defaultImport.Import(this.HtmlBuilder);
+//            ResolvedIds.Add(dependency.DependencyId);
+//            return;
+//        }
+
+//        throw new System.Exception($"Dependency {dependency.DependencyId} cannot be imported");
+//    }
+//}
 
 ///// <summary>
 ///// When resolving inside HTML, required tags are actually added to the document
@@ -165,9 +173,24 @@ public class DependencyResolver : IDependencyResolver
 //    }
 //}
 
-public interface IDependencyDefaultImport : IDependency
+public interface IInlineImport
 {
-    void Import(HtmlBuilder b);
+    Action<HtmlBuilder> Import();
+}
+
+public class DependenciesTracker : IDependencies
+{
+    internal List<IDependency> Dependencies { get; } = new List<IDependency>();
+
+    IReadOnlyList<IDependency> IDependencies.Dependencies => this.Dependencies;
+
+    public void Add(IDependency dependency)
+    {
+        if (!this.Dependencies.Any(x => x.DependencyId == dependency.DependencyId))
+        {
+            this.Dependencies.Add(dependency);
+        }
+    }
 }
 
 /// <summary>
@@ -175,6 +198,10 @@ public interface IDependencyDefaultImport : IDependency
 /// </summary>
 public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayoutBuilder<HtmlBuilder>
 {
+    public IDependencies Dependencies => dependencies;
+
+    internal readonly DependenciesTracker dependencies = new DependenciesTracker();
+
     /// <summary>
     /// The HTML document
     /// </summary>
@@ -183,12 +210,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
     private HtmlBuilder(IResourceResolver resourceResolver)
     {
         this.Document = new HtmlDocument();
-        this.DependencyResolver = new DependencyResolver(this);
+        //this.DependencyResolver = new DependencyResolver(this);
         this.ResourceResolver = resourceResolver;
     }
 
     public IResourceResolver ResourceResolver { get; private set; } 
-    public IDependencyResolver DependencyResolver { get; private set; }
+    //public IDependencyResolver DependencyResolver { get; private set; }
 
     public string ResolvePath(IResource resource)
     {
@@ -196,13 +223,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
     }
 
     /// <summary>
-    /// Ensures that some resource exists, for example CSS stylesheet, JavaScript module, CSS class.
-    /// This allows different resolutions per dependency, for example some stylesheet might be inlined while other imported
+    /// Ensures that some dependency fragment exists in the final document
     /// </summary>
     /// <param name="dependency"></param>
     public void Require(IDependency dependency)
     {
-        this.DependencyResolver.Import(dependency);
+        this.Dependencies.Add(dependency);
     }
 
     public static HtmlDocument FromDefault(IResourceResolver resourceResolver, Action<HtmlBuilder> build)
@@ -221,7 +247,67 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
                     b.SetAttribute("charset", "UTF-8");
                 }));
         build(b);
+        ResolveDependencies(b, b.ResourceResolver, b.dependencies, new HashSet<string>());
         return b.Document;
+    }
+
+    private static void ResolveDependencies(HtmlBuilder b, IResourceResolver resourceResolver, DependenciesTracker dependencies, HashSet<string> resolvedDependencyIds)
+    {
+        // They're not compared to the ones that are already added
+        // The're compared to the ones that are registered in the provider
+
+        var dependenciesSnapshot = new List<IDependency>(dependencies.Dependencies);
+
+        foreach (var dependency in dependenciesSnapshot)
+        {
+            // Already handled
+            if (!resolvedDependencyIds.Add(dependency.DependencyId))
+            {
+                continue;
+            }
+
+            if (resourceResolver.Repository.TryGetByDependencyId(dependency.DependencyId, out var resource))
+            {
+                // dependency resolved by registered resource, so reference that
+
+                if (resource is IInlineImport)
+                {
+                    foreach (var dependencyId in resource.ResolvesDependencyIds)
+                    {
+                        resolvedDependencyIds.Add(dependencyId);
+                    }
+
+                    var inlineImport = resource as IInlineImport;
+                    var importAction = inlineImport.Import();
+                    var unatachedBuilder = new HtmlBuilder(resourceResolver);
+                    importAction(unatachedBuilder);
+                    ResolveDependencies(b, resourceResolver, unatachedBuilder.dependencies, resolvedDependencyIds);
+                    importAction(b);
+                }
+                else
+                {
+                    throw new System.Exception($"Resource {resource.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
+                }
+            }
+            else
+            {
+                if (dependency is IInlineImport)
+                {
+                    var inlineImport = dependency as IInlineImport;
+                    var importAction = inlineImport.Import();
+                    var unatachedBuilder = new HtmlBuilder(resourceResolver);
+                    importAction(unatachedBuilder);
+                    var transientDependencies = unatachedBuilder.dependencies;
+                    ResolveDependencies(b, resourceResolver, transientDependencies, resolvedDependencyIds);
+                    importAction(b);
+                    //Console.WriteLine(scratchBuilder.Dependencies);
+                }
+                else
+                {
+                    throw new System.Exception($"Dependency {dependency.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
+                }
+            }
+        }
     }
 
     /// <summary>
@@ -241,18 +327,31 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
         });
     }
 
-    /// <summary>
-    /// Builds a fragment of a document, discarding the head and body
-    /// </summary>
-    /// <param name="build"></param>
-    /// <returns></returns>
-    public static IHtmlNode Node(
-        IResourceResolver resourceResolver, 
-        Func<HtmlBuilder, IHtmlNode> build)
+    public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)
     {
-        var builder = new HtmlBuilder(resourceResolver);
-        return build(builder);
+        var attributesBuilder = new AttributesBuilder(this.Dependencies, this.ResourceResolver);
+        if (add != null)
+        {
+            add(attributesBuilder);
+        }
+        foreach (var attribute in attributesBuilder.Attributes)
+        {
+            existingTag.AddAttribute(attribute.Key, attribute.Value);
+        }
     }
+
+    ///// <summary>
+    ///// Builds a fragment of a document, discarding the head and body
+    ///// </summary>
+    ///// <param name="build"></param>
+    ///// <returns></returns>
+    //public static IHtmlNode Node(
+    //    IResourceResolver resourceResolver, 
+    //    Func<HtmlBuilder, IHtmlNode> build)
+    //{
+    //    var builder = new HtmlBuilder(resourceResolver);
+    //    return build(builder);
+    //}
 
     //public IHtmlNode Tag(string tagName, IHtmlProps attrs, params IHtmlNode[] children)
     //{
@@ -266,10 +365,10 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
         return HtmlBuilderExtensions.Text(this, text);
     }
 
-    public IHtmlPropsBuilder<TElement> GetPropsBuilder<TElement>()
-    {
-        return new AttributesBuilder<TElement>(this.DependencyResolver, this.ResourceResolver);
-    }
+    //public IHtmlPropsBuilder<TElement> GetPropsBuilder<TElement>()
+    //{
+    //    return new AttributesBuilder<TElement>(this.DependencyResolver, this.ResourceResolver);
+    //}
 
     private T GetValue<T>(Var<T> fromVariable)
     {
@@ -289,7 +388,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, ILayo
 
     public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<AttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
-        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.DependencyResolver, this.ResourceResolver);
+        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(this.Dependencies, this.ResourceResolver);
         if (setProps != null)
         {
             setProps(attributesBuilder);
@@ -474,18 +573,6 @@ public static class HtmlBuilderExtensions
         }
     }
 
-    public static void AddAttributes(this HtmlBuilder b, HtmlTag existingTag, Action<AttributesBuilder> add)
-    {
-        var attributesBuilder = new AttributesBuilder(b.DependencyResolver, b.ResourceResolver);
-        if (add != null)
-        {
-            add(attributesBuilder);
-        }
-        foreach (var attribute in attributesBuilder.Attributes)
-        {
-            existingTag.AddAttribute(attribute.Key, attribute.Value);
-        }
-    }
 
     /// <summary>
     /// Creates a tag
@@ -539,7 +626,7 @@ public static class HtmlBuilderExtensions
 
     public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, List<IHtmlNode> children)
     {
-        AttributesBuilder<TTag> builder = new(b.DependencyResolver, b.ResourceResolver);
+        AttributesBuilder<TTag> builder = new(b.Dependencies, b.ResourceResolver);
         if (buildAttributes != null)
         {
             buildAttributes(builder);

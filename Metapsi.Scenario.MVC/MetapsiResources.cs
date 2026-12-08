@@ -27,6 +27,8 @@ namespace Metapsi.Scenario.MVC
 
         private readonly UrlHelper url;
 
+        public IResourceRepository Repository => WebResourceProvider.Default;
+
         public MvcResourceResolver(UrlHelper url)
         {
             this.url = url;

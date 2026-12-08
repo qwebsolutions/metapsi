@@ -168,6 +168,13 @@ public static class ClientSideOnlyArea
                 b.AddClass(Stylesheet.Panel);
                 b.AddClass(Stylesheet.MessageBoard);
             },
+            b.Either(
+                b => b.Text(b.Const(string.Empty)),
+                b=>
+                {
+                    b.Require(new JsFragment("alert-test", b => { }));
+                    return b.Text(string.Empty);
+                }),
             b.Optional(
                 b.Get(model, x => x.Messages.Any()),
                 b => b.HtmlUl(

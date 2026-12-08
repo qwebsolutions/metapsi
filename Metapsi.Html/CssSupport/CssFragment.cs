@@ -1,19 +1,30 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 
 namespace Metapsi.Html;
 
-public class CssFragment : IDependency, IDependencyDefaultImport
-{
-    internal sealed class IdentityResolver : IResourceResolver
-    {
-        public static readonly IdentityResolver Instance = new();
-        public string ResolvePath(IResource r) => $"{r.Package}/{r.FileName}";       // stable, distinct per resource, never served
-        public bool TryResolveDependencyResource(string id, out IResource r) { r = null; return false; }
-    }
 
+internal sealed class IdentityResolver : IResourceResolver
+{
+    public static readonly IdentityResolver Instance = new();
+
+    public IResourceRepository Repository => new IdentityRepository();
+
+    public string ResolvePath(IResource r) => $"{r.Package}/{r.FileName}";       // stable, distinct per resource, never served
+}
+
+internal sealed class IdentityRepository : IResourceRepository
+{
+    public static readonly IdentityRepository Instance = new();
+
+    public bool TryGetByDependencyId(string dependencyId, out IResource resource)
+    {
+        resource = null;
+        return false;
+    }
+}
+
+public class CssFragment : IDependency, IInlineImport
+{
     public string DependencyId { get; }
     public Action<CssBuilder> Builder { get; }
 
@@ -49,24 +60,30 @@ public class CssFragment : IDependency, IDependencyDefaultImport
         this.DependencyId = WebResourceBuilder.Hash(outRule);
     }
 
-    public void Import(HtmlBuilder b)
+    Action<HtmlBuilder> IInlineImport.Import()
     {
-        var tracker = CssTrackerNode.Get(b);
-
-        // Already provided by a file linked earlier (or by an explicit CssFileReference): nothing to do.
-        if (tracker.ExternalFragmentIds.Contains(this.DependencyId))
-            return;
-
-        if (b.ResourceResolver.TryResolveDependencyResource(this.DependencyId, out var resource))
-        {
-            tracker.ExternalFragmentIds.AddRange(resource.ResolvesDependencyIds);
-            var path = b.ResolvePath(resource);
-            b.HeadAppend(b.HtmlLink(l => { l.SetRel("stylesheet"); l.SetHref(path); }));
-            return;
-        }
-
-        tracker.RequiredFragments.Add(this);
+        return b => b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
     }
+
+    //public void Import(HtmlBuilder b)
+    //{
+    //    b.HeadAppend()
+    //    var tracker = CssTrackerNode.Get(b);
+
+    //    // Already provided by a file linked earlier (or by an explicit CssFileReference): nothing to do.
+    //    if (tracker.ExternalFragmentIds.Contains(this.DependencyId))
+    //        return;
+
+    //    if (b.ResourceResolver.TryResolveDependencyResource(this.DependencyId, out var resource))
+    //    {
+    //        tracker.ExternalFragmentIds.AddRange(resource.ResolvesDependencyIds);
+    //        var path = b.ResolvePath(resource);
+    //        b.HeadAppend(b.HtmlLink(l => { l.SetRel("stylesheet"); l.SetHref(path); }));
+    //        return;
+    //    }
+
+    //    tracker.RequiredFragments.Add(this);
+    //}
 }
 
 public static class CssFragmentExtensions

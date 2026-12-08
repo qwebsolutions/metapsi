@@ -7,7 +7,7 @@ using System.Reflection;
 
 namespace Metapsi.Html;
 
-public interface IAutoRegisterModule
+public interface IAutoRegisterPackage
 {
     void Register(WebResourceProvider webResourceProvider);
 }
@@ -43,6 +43,8 @@ internal class FixedPathsResourceResolver : IResourceResolver
 
     internal string Prefix { get; set; } = "resource";
     public IJsonSerializer JsonSerializer { get; }
+
+    public IResourceRepository Repository => provider;
 
     internal FixedPathsResourceResolver(
         Metapsi.IJsonSerializer jsonSerializer,
@@ -86,7 +88,7 @@ internal class FixedPathsResourceResolver : IResourceResolver
     }
 }
 
-public class WebResourceProvider
+public class WebResourceProvider : IResourceRepository
 {
     public class ResourceOptions
     {
@@ -182,11 +184,11 @@ public class WebResourceProvider
         var allReferencedAssemblies = GetReferencedCustomAssemblies(allAssemblyNames, System.Reflection.Assembly.GetEntryAssembly());
         Console.WriteLine(allReferencedAssemblies.Count);
 
-        var autoRegisterTypes = allReferencedAssemblies.ToList().FindAllTypesImplementing<IAutoRegisterModule>();
+        var autoRegisterTypes = allReferencedAssemblies.ToList().FindAllTypesImplementing<IAutoRegisterPackage>();
 
         foreach (var autoRegisterType in autoRegisterTypes)
         {
-            var autoRegisterInstance = System.Activator.CreateInstance(autoRegisterType) as IAutoRegisterModule;
+            var autoRegisterInstance = System.Activator.CreateInstance(autoRegisterType) as IAutoRegisterPackage;
             autoRegisterInstance.Register(webResourceProvider);
         }
     }

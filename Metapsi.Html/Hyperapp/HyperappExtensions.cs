@@ -94,46 +94,98 @@ public static partial class HyperappExtensions
         Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
-        ModuleBuilder moduleBuilder = new ModuleBuilder(b.DependencyResolver, b.ResourceResolver);
-        var main = moduleBuilder.AddFunction<HyperType.Dispatcher>("main", b =>
+        var jsFragment = new JsFragment($"hyperapp-{mountNodeId}", b =>
         {
-            var appConfig = b.NewObj().As<HyperType.App<TModel>>();
-            if (init != null)
+            b.Call(b =>
             {
-                b.Set(appConfig, x => x.init, b.Call(init));
-            }
-            if (view != null)
-            {
-                b.Set(appConfig, x => x.view, b.Def(view));
-            }
-            b.Set(appConfig, x => x.node, b.GetElementById(b.Const(mountNodeId)));
-            if (subscriptions != null)
-            {
-                b.Set(appConfig, x => x.subscriptions, b.Call(subscriptions));
-            }
+                var appConfig = b.NewObj().As<HyperType.App<TModel>>();
+                if (init != null)
+                {
+                    b.Set(appConfig, x => x.init, b.Call(init));
+                }
+                if (view != null)
+                {
+                    b.Set(appConfig, x => x.view, b.Def(view));
+                }
+                b.Set(appConfig, x => x.node, b.GetElementById(b.Const(mountNodeId)));
+                if (subscriptions != null)
+                {
+                    b.Set(appConfig, x => x.subscriptions, b.Call(subscriptions));
+                }
 
-            return b.Hyperapp(appConfig); ;
+                b.Hyperapp(appConfig); ;
+            });
         });
-        moduleBuilder.Call(b =>
-        {
-            b.Call(main);
-        });
+        b.Require(jsFragment);
 
-        b.HeadAppend(b.HtmlScript(
-            b =>
-            {
-                b.SetTypeModule();
-            },
-            new JsModuleNode()
-            {
-                Module = moduleBuilder.Module
-            }));
+        //ModuleBuilder moduleBuilder = new ModuleBuilder(b.Dependencies, b.ResourceResolver);
+
+
+        //b.HeadAppend(b.HtmlScript(
+        //    b =>
+        //    {
+        //        b.SetTypeModule();
+        //    },
+        //    new JsModuleNode()
+        //    {
+        //        Module = moduleBuilder.Module
+        //    }));
 
         return b.HtmlDiv(
             b =>
             {
                 b.SetId(mountNodeId);
             });
+    }
+
+    public static IHtmlNode Hyperapp<TModel>(
+        HtmlBuilder b,
+        Func<SyntaxBuilder, Var<HyperType.Dispatcher>> startHyperapp)
+    {
+
+        throw new NotImplementedException();
+
+        //b.Require(new JsFragment( startHyperapp));
+        //ModuleBuilder moduleBuilder = new ModuleBuilder(b.Dependencies, b.ResourceResolver);
+        //var main = moduleBuilder.AddFunction<HyperType.Dispatcher>("main", b =>
+        //{
+        //    var appConfig = b.NewObj().As<HyperType.App<TModel>>();
+        //    if (init != null)
+        //    {
+        //        b.Set(appConfig, x => x.init, b.Call(init));
+        //    }
+        //    if (view != null)
+        //    {
+        //        b.Set(appConfig, x => x.view, b.Def(view));
+        //    }
+        //    b.Set(appConfig, x => x.node, b.GetElementById(b.Const(mountNodeId)));
+        //    if (subscriptions != null)
+        //    {
+        //        b.Set(appConfig, x => x.subscriptions, b.Call(subscriptions));
+        //    }
+
+        //    return b.Hyperapp(appConfig); ;
+        //});
+        //moduleBuilder.Call(b =>
+        //{
+        //    b.Call(main);
+        //});
+
+        //b.HeadAppend(b.HtmlScript(
+        //    b =>
+        //    {
+        //        b.SetTypeModule();
+        //    },
+        //    new JsModuleNode()
+        //    {
+        //        Module = moduleBuilder.Module
+        //    }));
+
+        //return b.HtmlDiv(
+        //    b =>
+        //    {
+        //        b.SetId(mountNodeId);
+        //    });
     }
 
 
@@ -165,7 +217,6 @@ public static partial class HyperappExtensions
         string mountNodeId = HyperappCounterNode.GetCounterId(b);
         return Hyperapp(b, mountNodeId, init, view, subscriptions);
     }
-
 
     public static IHtmlNode ClientSide<TModel>(
         HtmlBuilder b,

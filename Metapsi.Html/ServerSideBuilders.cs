@@ -25,12 +25,12 @@ public class ServerVar<T> : Var<T>
 
 public class AttributesBuilder : IHtmlPropsBuilder
 {
-    private readonly IDependencyResolver dependencyResolver;
+    private readonly IDependencies dependencies;
     private readonly IResourceResolver resourceResolver;
 
-    public AttributesBuilder(IDependencyResolver dependencyResolver, IResourceResolver resolver)
+    internal AttributesBuilder(IDependencies dependencyResolver, IResourceResolver resolver)
     {
-        this.dependencyResolver = dependencyResolver;
+        this.dependencies = dependencyResolver;
         this.resourceResolver = resolver;
     }
 
@@ -41,7 +41,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
 
     public void Require(IDependency dependency)
     {
-        this.dependencyResolver.Import(dependency);
+        this.dependencies.Add(dependency);
     }
 
     public string ResolvePath(IResource resource)
@@ -77,7 +77,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
 
     public IHtmlPropsBuilder<TElement> ForElement<TElement>()
     {
-        return new AttributesBuilder<TElement>(this.dependencyResolver, this.resourceResolver)
+        return new AttributesBuilder<TElement>(this.dependencies, this.resourceResolver)
         {
         };
     }
@@ -184,7 +184,7 @@ public class AttributesBuilder : IHtmlPropsBuilder
 
 public class AttributesBuilder<TTag> : AttributesBuilder, IHtmlPropsBuilder<TTag>
 {
-    public AttributesBuilder(IDependencyResolver dependencyResolver, IResourceResolver resourceResolver) : base(dependencyResolver, resourceResolver)
+    internal AttributesBuilder(IDependencies dependencies, IResourceResolver resourceResolver) : base(dependencies, resourceResolver)
     {
 
     }

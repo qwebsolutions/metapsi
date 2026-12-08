@@ -1,28 +1,44 @@
-﻿using System.Web;
-using System;
+﻿using System;
 using Metapsi.Hyperapp;
 using Metapsi.Syntax;
 using System.Linq;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace Metapsi.Html;
 
-//ModuleBuilder vs ModuleDependency? Vs ModuleResource vs Module
-
-//public interface IModuleResource: IResource, IDependency, IDependencyDefaultImport
-//{
-//    public string ModulePath { get; }
-//    public Module GetModule(IResourcePathResolver resolver);
-//}
-
-public class JsModuleFile : IResource
+public class JsFragment : IDependency, IInlineImport
 {
-    public JsModuleFile(string package, string moduleName, Action<ModuleBuilder> buildModule)
+    public string DependencyId { get; }
+    public Action<ModuleBuilder> Builder { get; }
+
+    public JsFragment(string dependencyId, Action<ModuleBuilder> build)
+    {
+        this.DependencyId = dependencyId;
+        this.Builder = build;
+    }
+
+    //public JsFragment(Action<ModuleBuilder> build, IJsonSerializer jsonSerializer)
+    //{
+    //    this.Builder = build;
+    //    var moduleBuilder = new ModuleBuilder(new DependenciesTracker(), IdentityResolver.Instance);
+    //    Builder(moduleBuilder);
+    //    var content = moduleBuilder.Module.ToJs(jsonSerializer, new ToJavaScriptOptions());
+    //    this.DependencyId = WebResourceBuilder.Hash(content);
+    //}
+
+    Action<HtmlBuilder> IInlineImport.Import()
+    {
+        return b => b.HeadAppend(b.HtmlScriptModule(this.Builder));
+    }
+}
+
+public class JsModuleFile : IResource, IInlineImport
+{
+    public JsModuleFile(string package, string moduleName)
     {
         this.Package = package;
         this.ModuleName = moduleName;
-        this.BuildModule = buildModule;
+        //this.BuildModule = buildModule;
         var lowercaseName = this.ModuleName.ToLowerInvariant();
         if (!lowercaseName.EndsWith(".js"))
         {
@@ -32,7 +48,9 @@ public class JsModuleFile : IResource
     }
 
     public string ModuleName { get; }
-    public Action<ModuleBuilder> BuildModule { get; }
+
+    public List<JsFragment> Fragments { get; } = new List<JsFragment>();
+    //public Action<ModuleBuilder> BuildModule { get; }
 
     public string FileName { get; }
 
@@ -42,57 +60,98 @@ public class JsModuleFile : IResource
 
     public string Package { get; }
 
+    public JsModuleFile Add(JsFragment jsFragment)
+    {
+        if (!Fragments.Any(x => x.DependencyId == jsFragment.DependencyId))
+        {
+            this.Fragments.Add(jsFragment);
+        }
+        return this;
+    }
+
+    public Action<HtmlBuilder> Import()
+    {
+        return b =>
+        {
+            var scriptPath = b.ResolvePath(this);
+            b.HeadAppend(
+                b.HtmlScript(
+                    b =>
+                    {
+                        b.SetTypeModule();
+                        b.SetSrc(scriptPath);
+                    }));
+        };
+    }
+
     public string ToJs(IResourceResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
     {
-        var module = ModuleBuilder.New(new JsOnlyDependencyResolver(), resourceResolver, this.BuildModule);
+        IDependencies dependencies = new DependenciesTracker();
+        var module = ModuleBuilder.New(dependencies, resourceResolver, b =>
+        {
+            foreach (var fragment in Fragments)
+            {
+                fragment.Builder(b);
+            }
+        });
         var content = module.ToJs(jsonSerializer, options);
+        Console.WriteLine(dependencies.Dependencies.Count);
         return content;
     }
+
+    //internal class IgnoreDependencies : IDependencies
+    //{
+    //    public void Add(IDependency dependency)
+    //    {
+    //        // This runs outside of a HTML document, dependencies are ignored
+    //        // Dependencies will end up in the HTML document when the fragments are required THERE
+    //    }
+    //}
 }
 
-public class ModuleDependency : IDependency, IDependencyDefaultImport
-{
-    public ModuleDependency(string moduleName, Action<ModuleBuilder> buildModule)
-    {
-        ModuleName = moduleName;
-        BuildModule = buildModule;
-    }
+//public class ModuleDependency : IDependency
+//{
+//    public ModuleDependency(string moduleName, Action<ModuleBuilder> buildModule)
+//    {
+//        ModuleName = moduleName;
+//        BuildModule = buildModule;
+//    }
 
-    public string DependencyId => this.ModuleName;
+//    public string DependencyId => this.ModuleName;
 
-    public string ModuleName { get; }
-    public Action<ModuleBuilder> BuildModule { get; }
+//    public string ModuleName { get; }
+//    public Action<ModuleBuilder> BuildModule { get; }
 
-    public void Import(HtmlBuilder b)
-    {        
-        if (b.ResourceResolver.TryResolveDependencyResource(DependencyId, out var resource))
-        {
-            var path = b.ResourceResolver.ResolvePath(resource);
+//    //public void Import(HtmlBuilder b)
+//    //{        
+//    //    if (b.ResourceResolver.TryResolveDependencyResource(DependencyId, out var resource))
+//    //    {
+//    //        var path = b.ResourceResolver.ResolvePath(resource);
 
-            b.HeadAppend(
-                b.HtmlScript(
-                    b =>
-                    {
-                        b.SetSrc(path);
-                        b.SetTypeModule();
-                    }));
-        }
-        else
-        {
-            var module = ModuleBuilder.New(b.DependencyResolver, b.ResourceResolver, this.BuildModule);
-            b.HeadAppend(
-                b.HtmlScript(
-                    b =>
-                    {
-                        b.SetTypeModule();
-                    },
-                    new JsModuleNode()
-                    {
-                        Module = module,
-                    }));
-        }
-    }
-}
+//    //        b.HeadAppend(
+//    //            b.HtmlScript(
+//    //                b =>
+//    //                {
+//    //                    b.SetSrc(path);
+//    //                    b.SetTypeModule();
+//    //                }));
+//    //    }
+//    //    else
+//    //    {
+//    //        var module = ModuleBuilder.New(b.DependencyResolver, b.ResourceResolver, this.BuildModule);
+//    //        b.HeadAppend(
+//    //            b.HtmlScript(
+//    //                b =>
+//    //                {
+//    //                    b.SetTypeModule();
+//    //                },
+//    //                new JsModuleNode()
+//    //                {
+//    //                    Module = module,
+//    //                }));
+//    //    }
+//    //}
+//}
 
 //public static class CustomElementDependencyExtensions
 //{
@@ -156,7 +215,7 @@ public class ModuleDependency : IDependency, IDependencyDefaultImport
 //    }
 //}
 
-public interface ICustomElement
+public interface ICustomElement : IDependency, IInlineImport
 {
     string Tag { get; }
     Action<ModuleBuilder> BuildModule { get; }
@@ -170,10 +229,25 @@ public class CustomElement : ICustomElement
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
+    string IDependency.DependencyId => this.Tag;
+
     public CustomElement(string tag, Action<ModuleBuilder> buildModule)
     {
         this.Tag = tag;
         BuildModule = buildModule;
+    }
+
+    Action<HtmlBuilder> IInlineImport.Import()
+    {
+        return b =>
+        {
+            b.HeadAppend(
+                b.HtmlScriptModule(
+                    b =>
+                    {
+                    },
+                    BuildModule));
+        };
     }
 }
 
@@ -212,6 +286,8 @@ public abstract class CustomElement<TModel> : ICustomElement
     /// could be different in case we use shadowDom
     /// </summary>
     internal Var<string> layoutRootTag { get; set; }
+
+    string IDependency.DependencyId => this.Tag;
 
     public abstract Var<HyperType.StateWithEffects> OnInit(SyntaxBuilder b, Var<Element> element);
 
@@ -269,6 +345,19 @@ public abstract class CustomElement<TModel> : ICustomElement
                     }));
         });
     }
+
+    Action<HtmlBuilder> IInlineImport.Import()
+    {
+        return b =>
+        {
+            b.HeadAppend(
+                b.HtmlScriptModule(
+                    b =>
+                    {
+                    },
+                    BuildModule));
+        };
+    }
 }
 
 public abstract class CustomElement<TModel, TProps> : CustomElement<TModel>, IHasInitProps<TProps>
@@ -281,7 +370,6 @@ public abstract class CustomElement<TModel, TProps> : CustomElement<TModel>, IHa
     }
     public abstract Var<HyperType.StateWithEffects> OnInitProps(SyntaxBuilder b, Var<TProps> props);
 }
-
 
 public class ArcCustomElementDefinition
 {
@@ -357,10 +445,9 @@ public static partial class CustomElementExtensions
         Action<SyntaxBuilder, Var<Element>> attach = null,
         Action<SyntaxBuilder, Var<Element>> cleanup = null)
     {
-        return b.HtmlScriptModule(b =>
-        {
-            b.DefineCustomElement(tagName, render, attach, cleanup);
-        });
+        return b.HtmlScriptModule(
+            b => b.Call(
+                b => b.DefineCustomElement(tagName, render, attach, cleanup)));
     }
 
     public static void AddCustomElement(
@@ -414,7 +501,7 @@ public static partial class CustomElementExtensions
         where T : ICustomElement, new()
     {
         var customElement = new T();
-        b.Require(new ModuleDependency(customElement.Tag, customElement.BuildModule));
+        b.Require(new JsFragment(customElement.Tag, customElement.BuildModule));
         return customElement;
     }
 }

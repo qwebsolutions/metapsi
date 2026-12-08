@@ -6,47 +6,15 @@ using System.Threading.Tasks;
 
 namespace Metapsi
 {
-    /// <summary>
-    /// A logical requirement that makes the HTML document render correctly. Dependency types are differentiated by their resulting import HTML tags
-    /// </summary>
-    public interface IDependency
-    {
-        /// <summary>
-        /// The ID of the dependency instance. Must be unique so we know if it's already resolved or not
-        /// </summary>
-        string DependencyId { get; }
-    }
 
-    /// <summary>
-    /// Builders that can raise logical requirements as IDependency
-    /// </summary>
-    public interface ICanRequireDependency
-    {
-        /// <summary>
-        /// Ensures that some resource exists, for example CSS stylesheet, JavaScript module, CSS class
-        /// </summary>
-        /// <param name="dependency"></param>
-        void Require(IDependency dependency);
-    }
+    ///// <summary>
+    ///// Resolves a dependency by manipulating the HTML document
+    ///// </summary>
+    //public interface IDependencyResolver
+    //{
+    //    public void Import(IDependency dependency);
+    //}
 
-    /// <summary>
-    /// Resolves a dependency by manipulating the HTML document
-    /// </summary>
-    public interface IDependencyResolver
-    {
-        public void Import(IDependency dependency);
-    }
-
-    /// <summary>
-    /// A reference to a web asset
-    /// </summary>
-    public interface IResource
-    {
-        string Package { get; }
-        string FileName { get; }
-        //string ResourceId { get; }
-        List<string> ResolvesDependencyIds { get; }
-    }
 
     /// <summary>
     /// Builders that can ask for resource paths
@@ -66,8 +34,10 @@ namespace Metapsi
     /// </summary>
     public interface IResourceResolver
     {
+        IResourceRepository Repository { get; }
         string ResolvePath(IResource resource);
-        bool TryResolveDependencyResource(string dependencyId, out IResource resource);
+
+        //bool TryResolveDependencyResource(string dependencyId, out IResource resource);
     }
 
     public class EmbeddedResource : IResource

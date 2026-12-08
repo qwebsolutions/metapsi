@@ -26,7 +26,7 @@ public class WebComponentTrackerNode : IHtmlNode
     }
 }
 
-public class WebComponentTracker: IDependency, IDependencyDefaultImport
+public class WebComponentTracker: IDependency
 {
     public WebComponentTracker(string tag)
     {
@@ -96,7 +96,8 @@ public static class WebComponentExtensions
         return b.HtmlScriptModule(
             b =>
             {
-                b.PromiseThen(
+                b.Call(
+                    b => b.PromiseThen(
                     b.WhenDefined(webComponentTags.ToArray()),
                     (SyntaxBuilder b, Var<object> _) =>
                     {
@@ -104,7 +105,7 @@ public static class WebComponentExtensions
                             b.Get(b.Document(), x => x.body.classList),
                             "add",
                             b.Const("ready"));
-                    });
+                    }));
             });
     }
 }

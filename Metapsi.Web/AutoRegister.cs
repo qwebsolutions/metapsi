@@ -2,7 +2,7 @@
 
 namespace Metapsi.Web;
 
-public class AutoRegister : IAutoRegisterModule
+public class AutoRegister : IAutoRegisterPackage
 {
     public void Register(WebResourceProvider webResourceProvider)
     {

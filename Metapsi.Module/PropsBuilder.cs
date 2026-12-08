@@ -38,7 +38,7 @@ namespace Metapsi.Syntax
 
         public void Require(IDependency dependency)
         {
-            this.moduleBuilder.DependencyResolver.Import(dependency);
+            this.moduleBuilder.Dependencies.Add(dependency);
         }
 
         public void AddClass(string className)

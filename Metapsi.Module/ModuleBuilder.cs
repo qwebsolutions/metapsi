@@ -25,15 +25,15 @@ namespace Metapsi.Syntax
 
         public static List<Type> ScalarTypes = new List<Type>() { typeof(string), typeof(int), typeof(bool), typeof(Guid) };
 
-        public IDependencyResolver DependencyResolver { get; private set; }
+        public IDependencies Dependencies { get; private set; }
         public IResourceResolver ResourcePathResolver { get; private set; }
 
         public ModuleBuilder(
-            IDependencyResolver dependencyResolver,
+            IDependencies dependencies,
             IResourceResolver resourcePathResolver)
         {
             this.Module = new Module();
-            this.DependencyResolver = dependencyResolver;
+            this.Dependencies = dependencies;
             this.ResourcePathResolver = resourcePathResolver;
         }
 
@@ -267,9 +267,9 @@ namespace Metapsi.Syntax
         //    return builder.Module;
         //}
 
-        public static Module New(IDependencyResolver dependencyResolver, IResourceResolver resourcePathResolver, Action<ModuleBuilder> build)
+        public static Module New(IDependencies dependencies, IResourceResolver resourcePathResolver, Action<ModuleBuilder> build)
         {
-            var builder = new ModuleBuilder(dependencyResolver, resourcePathResolver);
+            var builder = new ModuleBuilder(dependencies, resourcePathResolver);
             build(builder);
             return builder.Module;
         }

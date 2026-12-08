@@ -6,12 +6,16 @@ using System.Threading.Tasks;
 
 namespace Metapsi.Html;
 
-public class CssFile : IResource
+public class CssFile : IResource, IInlineImport
 {
     public CssFile(string package, string fileName)
     {
         this.Package = package;
         this.FileName = fileName;
+        if (!fileName.EndsWith(".css"))
+        {
+            this.FileName += ".css";
+        }
     }
 
     public string Package { get; }
@@ -28,6 +32,20 @@ public class CssFile : IResource
             this.Fragments.Add(cssFragment);
         }
         return this;
+    }
+
+    public Action<HtmlBuilder> Import()
+    {
+        return b =>
+        {
+            var path = b.ResolvePath(this);
+            b.HeadAppend(b.HtmlLink(
+                b =>
+                {
+                    b.SetRel("stylesheet");
+                    b.SetHref(path);
+                }));
+        };
     }
 
     public string ToCss(IResourceResolver resourceResolver, ToCssOptions toCssOptions = null)

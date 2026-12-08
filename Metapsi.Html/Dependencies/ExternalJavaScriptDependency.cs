@@ -1,24 +1,29 @@
-﻿namespace Metapsi.Html;
+﻿using System;
 
-public class ExternalJavaScriptDependency : IDependency
+namespace Metapsi.Html;
+
+public class ExternalJavaScriptDependency : IDependency, IInlineImport
 {
     public string JsPath { get; set; }
     public bool IsModule { get; set; }
 
     public string DependencyId => JsPath;
 
-    public void Import(HtmlBuilder b)
+    Action<HtmlBuilder> IInlineImport.Import()
     {
-        b.HeadAppend(
-            b.HtmlScript(
-                b =>
-                {
-                    b.SetSrc(JsPath);
-                    if (IsModule)
+        return b =>
+        {
+            b.HeadAppend(
+                b.HtmlScript(
+                    b =>
                     {
-                        b.SetTypeModule();
-                    }
-                }));
+                        b.SetSrc(JsPath);
+                        if (IsModule)
+                        {
+                            b.SetTypeModule();
+                        }
+                    }));
+        };
     }
 }
 

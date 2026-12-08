@@ -41,62 +41,66 @@ public static class CommonLayout
     public static IHtmlNode ServerSideLayout(this HtmlBuilder b, Model model)
     {
         b.HeadAppend(b.HtmlScriptModule(
-            (SyntaxBuilder b) =>
+            b =>
             {
-                var appDiv = b.QuerySelector("#app");
-
-                var app = b.NewObj<HyperType.App<Model>>(
+                b.Call(
                     b =>
                     {
-                        b.SetInitModel(model);
-                        //b.SetView(b.Def((LayoutBuilder b, Var<Model> model) =>
-                        //{
-                        //    return b.HtmlDiv(b.Text(b.Get(model, x => x.Name)));
-                        //}));
-                        b.SetView(b.Def<LayoutBuilder, Model, IVNode>((b, model) =>
+                        var appDiv = b.QuerySelector("#app");
+
+                        var app = b.NewObj<HyperType.App<Model>>(
+                            b =>
+                            {
+                                b.SetInitModel(model);
+                                //b.SetView(b.Def((LayoutBuilder b, Var<Model> model) =>
+                                //{
+                                //    return b.HtmlDiv(b.Text(b.Get(model, x => x.Name)));
+                                //}));
+                                b.SetView(b.Def<LayoutBuilder, Model, IVNode>((b, model) =>
+                                {
+                                    throw new NotImplementedException();
+                                    //return b.RenderLayout(
+                                    //    model,
+                                    //    buildButton: (b, children) =>
+                                    //    {
+                                    //        return b.HtmlButton(
+                                    //            b =>
+                                    //            {
+                                    //                b.AddStyle("background-color", "green");
+                                    //                b.AddStyle("font-weight", "900");
+                                    //                b.SetDisabled();
+                                    //                b.SetProperty(b.Props, "disabled", b.Const(false));
+
+                                    //                b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Event> e) =>
+                                    //                {
+                                    //                    var newItem = b.NewObj<Item>(
+                                    //                        b =>
+                                    //                        {
+                                    //                            b.Set(x => x.Id, "client-side");
+                                    //                            b.Set(x => x.Value, 20);
+                                    //                        });
+                                    //                    b.Push(b.Get(model, x => x.Items), newItem);
+                                    //                    b.CallOnObject<Promise>(b.QuerySelector("#id-popover"), "togglePopover", null);
+
+                                    //                    return b.Clone(model);
+                                    //                }));
+                                    //            },
+                                    //            children);
+                                    //    });
+                                }));
+                                b.SetNode(appDiv);
+                            });
+                        b.SetTimeout(b.Def((SyntaxBuilder b) =>
                         {
-                            throw new NotImplementedException();
-                            //return b.RenderLayout(
-                            //    model,
-                            //    buildButton: (b, children) =>
-                            //    {
-                            //        return b.HtmlButton(
-                            //            b =>
-                            //            {
-                            //                b.AddStyle("background-color", "green");
-                            //                b.AddStyle("font-weight", "900");
-                            //                b.SetDisabled();
-                            //                b.SetProperty(b.Props, "disabled", b.Const(false));
-
-                            //                b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Event> e) =>
-                            //                {
-                            //                    var newItem = b.NewObj<Item>(
-                            //                        b =>
-                            //                        {
-                            //                            b.Set(x => x.Id, "client-side");
-                            //                            b.Set(x => x.Value, 20);
-                            //                        });
-                            //                    b.Push(b.Get(model, x => x.Items), newItem);
-                            //                    b.CallOnObject<Promise>(b.QuerySelector("#id-popover"), "togglePopover", null);
-
-                            //                    return b.Clone(model);
-                            //                }));
-                            //            },
-                            //            children);
-                            //    });
-                        }));
-                        b.SetNode(appDiv);
+                            b.Hyperapp(app);
+                            b.On(b.Document(),
+                                b =>
+                                {
+                                    b.Set(x => x.title, "Client side!");
+                                });
+                        }),
+                        b.Const(5000));
                     });
-                b.SetTimeout(b.Def((SyntaxBuilder b) =>
-                {
-                    b.Hyperapp(app);
-                    b.On(b.Document(),
-                        b =>
-                        {
-                            b.Set(x => x.title, "Client side!");
-                        });
-                }),
-                b.Const(5000));
             }));
 
         //return b.HtmlDiv(

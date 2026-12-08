@@ -1,6 +1,8 @@
-﻿namespace Metapsi.Html;
+﻿using System;
 
-public class EmbeddedStylesheetDependency : IDependency, IDependencyDefaultImport
+namespace Metapsi.Html;
+
+public class EmbeddedStylesheetDependency : IDependency, IInlineImport
 {
     private readonly EmbeddedResource embeddedResource;
 
@@ -11,15 +13,18 @@ public class EmbeddedStylesheetDependency : IDependency, IDependencyDefaultImpor
 
     public string DependencyId => embeddedResource.FileName;
 
-    public void Import(HtmlBuilder b)
+    Action<HtmlBuilder> IInlineImport.Import()
     {
-        var path = b.ResolvePath(this.embeddedResource);
-        b.HeadAppend(
-            b.HtmlLink(
-                b =>
-                {
-                    b.SetRel("stylesheet");
-                    b.SetHref(path);
-                }));
+        return b =>
+        {
+            var path = b.ResolvePath(this.embeddedResource);
+            b.HeadAppend(
+                b.HtmlLink(
+                    b =>
+                    {
+                        b.SetRel("stylesheet");
+                        b.SetHref(path);
+                    }));
+        };
     }
 }

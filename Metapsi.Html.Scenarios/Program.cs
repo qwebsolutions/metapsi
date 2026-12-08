@@ -216,7 +216,7 @@ public static class Program
 
 
         var qwebMediaLoader = new MediaLoader();
-        WebResourceProvider.Default.RegisterJsModuleFile(new JsModuleFile("playground", qwebMediaLoader.Tag, qwebMediaLoader.BuildModule));
+        WebResourceProvider.Default.RegisterJsModuleFile(new JsModuleFile("playground", qwebMediaLoader.Tag).Add(new JsFragment("build-qweb-media-loader", qwebMediaLoader.BuildModule)));
         //WebResourceProvider.Default.AutoLoadCustomElementsFrom(typeof(Program).Assembly, new ToJavaScriptOptions()
         //{
         //    JsonSerializer = Serialize.Serializer
@@ -676,13 +676,12 @@ public static class Program
                         b.HtmlScriptModule(
                             b =>
                             {
-
-                            },
-                            b =>
-                            {
-                                var setTheme = b.ImportName<Action<string>>("https://cdn.jsdelivr.net/npm/@fluentui/web-components@beta/+esm", "setTheme");
-                                var webLightTheme = b.ImportName<string>("https://cdn.jsdelivr.net/npm/@fluentui/tokens/+esm", "webLightTheme");
-                                b.Call(setTheme, webLightTheme);
+                                b.Call(b =>
+                                {
+                                    var setTheme = b.ImportName<Action<string>>("https://cdn.jsdelivr.net/npm/@fluentui/web-components@beta/+esm", "setTheme");
+                                    var webLightTheme = b.ImportName<string>("https://cdn.jsdelivr.net/npm/@fluentui/tokens/+esm", "webLightTheme");
+                                    b.Call(setTheme, webLightTheme);
+                                });
                             }));
                     //b.UseWebComponentsFadeIn();
                     b.HeadAppend(b.HtmlTitle("Market data, absolutely real time for sure ..."));
@@ -714,7 +713,7 @@ public static class Program
                 b =>
                 {
                     var root = new RootCustomElement();
-                    b.Require(new ModuleDependency(root.Tag, root.BuildModule));
+                    b.Require(new JsFragment(root.Tag, root.BuildModule));
                     b.BodyAppend(b.Tag(root.Tag));
                 }));
         });

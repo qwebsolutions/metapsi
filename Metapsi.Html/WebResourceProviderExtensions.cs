@@ -72,38 +72,38 @@ public static class WebResourceProviderExtensions
             false);
     }
 
-    public static void RegisterCustomElement(
-        this WebResourceProvider webResourceProvider,
-        ICustomElement customElement,
-        bool reloadEnabled = false)
-    {
-        var package = customElement.GetType().Assembly.GetName().Name.ToLowerInvariant();
-        var jsFile = new JsModuleFile(package, customElement.Tag, customElement.BuildModule);
-        jsFile.ResolvesDependencyIds.Add(customElement.Tag);
-        webResourceProvider.RegisterJsModuleFile(jsFile, reloadEnabled);
-    }
+    //public static void RegisterCustomElement(
+    //    this WebResourceProvider webResourceProvider,
+    //    ICustomElement customElement,
+    //    bool reloadEnabled = false)
+    //{
+    //    var package = customElement.GetType().Assembly.GetName().Name.ToLowerInvariant();
+    //    var jsFile = new JsModuleFile(package, customElement.Tag, customElement.BuildModule);
+    //    jsFile.ResolvesDependencyIds.Add(customElement.Tag);
+    //    webResourceProvider.RegisterJsModuleFile(jsFile, reloadEnabled);
+    //}
 
-    public static void AutoLoadCustomElementsFrom(
-        this WebResourceProvider webResourceProvider,
-        System.Reflection.Assembly assembly,
-        bool reloadEnabled)
-    {
-        var allCustomElementTypes = new List<System.Reflection.Assembly>() { assembly }.FindAllTypesImplementing<Metapsi.Html.ICustomElement>();
-        foreach (var customElementType in allCustomElementTypes)
-        {
-            ICustomElement customElement = System.Activator.CreateInstance(customElementType) as ICustomElement;
-            if (customElement == null)
-            {
-                throw new InvalidOperationException($"Cannot instantiate custom element type {customElementType.GetType().Name}. Custom elements must have a default constructor with no parameters");
-            }
-            webResourceProvider.RegisterCustomElement(customElement, reloadEnabled);
-        }
-    }
+    //public static void AutoRegisterJsModulesFrom(
+    //    this WebResourceProvider webResourceProvider,
+    //    System.Reflection.Assembly assembly,
+    //    bool reloadEnabled)
+    //{
+    //    var allCustomElementTypes = new List<System.Reflection.Assembly>() { assembly }.FindAllTypesImplementing<Metapsi.Html.JsModuleFile>();
+    //    foreach (var customElementType in allCustomElementTypes)
+    //    {
+    //        ICustomElement customElement = System.Activator.CreateInstance(customElementType) as ICustomElement;
+    //        if (customElement == null)
+    //        {
+    //            throw new InvalidOperationException($"Cannot instantiate custom element type {customElementType.GetType().Name}. Custom elements must have a default constructor with no parameters");
+    //        }
+    //        webResourceProvider.RegisterCustomElement(customElement, reloadEnabled);
+    //    }
+    //}
 
-    public static void AutoLoadCustomElementsFrom(
-        this WebResourceProvider webResourceProvider,
-        System.Reflection.Assembly assembly)
-    {
-        webResourceProvider.AutoLoadCustomElementsFrom(assembly, System.Diagnostics.Debugger.IsAttached);
-    }
+    //public static void AutoLoadCustomElementsFrom(
+    //    this WebResourceProvider webResourceProvider,
+    //    System.Reflection.Assembly assembly)
+    //{
+    //    webResourceProvider.AutoLoadCustomElementsFrom(assembly, System.Diagnostics.Debugger.IsAttached);
+    //}
 }
