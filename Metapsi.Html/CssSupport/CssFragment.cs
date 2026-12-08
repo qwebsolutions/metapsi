@@ -60,9 +60,9 @@ public class CssFragment : IDependency, IInlineImport
         this.DependencyId = WebResourceBuilder.Hash(outRule);
     }
 
-    Action<HtmlBuilder> IInlineImport.Import()
+    void IInlineImport.Import(HtmlBuilder b)
     {
-        return b => b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
+        b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
     }
 
     //public void Import(HtmlBuilder b)

@@ -36,9 +36,9 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
     //    this.DependencyId = WebResourceBuilder.Hash(content);
     //}
 
-    Action<HtmlBuilder> IInlineImport.Import()
+    void IInlineImport.Import(HtmlBuilder b)
     {
-        return b => b.HeadAppend(b.HtmlScriptModule(this.Builder));
+        b.HeadAppend(b.HtmlScriptModule(this.Builder));
     }
 }
 
@@ -83,19 +83,16 @@ public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements
         return this;
     }
 
-    public Action<HtmlBuilder> Import()
+    public void Import(HtmlBuilder b)
     {
-        return b =>
-        {
-            var scriptPath = b.ResolvePath(this);
-            b.HeadAppend(
-                b.HtmlScript(
-                    b =>
-                    {
-                        b.SetTypeModule();
-                        b.SetSrc(scriptPath);
-                    }));
-        };
+        var scriptPath = b.ResolvePath(this);
+        b.HeadAppend(
+            b.HtmlScript(
+                b =>
+                {
+                    b.SetTypeModule();
+                    b.SetSrc(scriptPath);
+                }));
     }
 
     public string ToJs(IResourceResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
@@ -249,17 +246,14 @@ public class CustomElement : ICustomElement
         BuildModule = buildModule;
     }
 
-    Action<HtmlBuilder> IInlineImport.Import()
+    void IInlineImport.Import(HtmlBuilder b)
     {
-        return b =>
-        {
-            b.HeadAppend(
-                b.HtmlScriptModule(
-                    b =>
-                    {
-                    },
-                    BuildModule));
-        };
+        b.HeadAppend(
+            b.HtmlScriptModule(
+                b =>
+                {
+                },
+                BuildModule));
     }
 }
 
@@ -358,17 +352,15 @@ public abstract class CustomElement<TModel> : ICustomElement
         });
     }
 
-    Action<HtmlBuilder> IInlineImport.Import()
+    void IInlineImport.Import(HtmlBuilder b)
     {
-        return b =>
-        {
-            b.HeadAppend(
-                b.HtmlScriptModule(
-                    b =>
-                    {
-                    },
-                    BuildModule));
-        };
+
+        b.HeadAppend(
+            b.HtmlScriptModule(
+                b =>
+                {
+                },
+                BuildModule));
     }
 }
 

@@ -34,18 +34,15 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
         return this;
     }
 
-    public Action<HtmlBuilder> Import()
+    public void Import(HtmlBuilder b)
     {
-        return b =>
-        {
-            var path = b.ResolvePath(this);
-            b.HeadAppend(b.HtmlLink(
-                b =>
-                {
-                    b.SetRel("stylesheet");
-                    b.SetHref(path);
-                }));
-        };
+        var path = b.ResolvePath(this);
+        b.HeadAppend(b.HtmlLink(
+            b =>
+            {
+                b.SetRel("stylesheet");
+                b.SetHref(path);
+            }));
     }
 
     public string ToCss(IResourceResolver resourceResolver, ToCssOptions toCssOptions = null)

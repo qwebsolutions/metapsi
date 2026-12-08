@@ -13,18 +13,15 @@ public class EmbeddedStylesheetDependency : IDependency, IInlineImport
 
     public string DependencyId => embeddedResource.FileName;
 
-    Action<HtmlBuilder> IInlineImport.Import()
+    void IInlineImport.Import(HtmlBuilder b)
     {
-        return b =>
-        {
-            var path = b.ResolvePath(this.embeddedResource);
-            b.HeadAppend(
-                b.HtmlLink(
-                    b =>
-                    {
-                        b.SetRel("stylesheet");
-                        b.SetHref(path);
-                    }));
-        };
+        var path = b.ResolvePath(this.embeddedResource);
+        b.HeadAppend(
+            b.HtmlLink(
+                b =>
+                {
+                    b.SetRel("stylesheet");
+                    b.SetHref(path);
+                }));
     }
 }

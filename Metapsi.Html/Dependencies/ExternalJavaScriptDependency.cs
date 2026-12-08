@@ -9,21 +9,18 @@ public class ExternalJavaScriptDependency : IDependency, IInlineImport
 
     public string DependencyId => JsPath;
 
-    Action<HtmlBuilder> IInlineImport.Import()
+    void IInlineImport.Import(HtmlBuilder b)
     {
-        return b =>
-        {
-            b.HeadAppend(
-                b.HtmlScript(
-                    b =>
+        b.HeadAppend(
+            b.HtmlScript(
+                b =>
+                {
+                    b.SetSrc(JsPath);
+                    if (IsModule)
                     {
-                        b.SetSrc(JsPath);
-                        if (IsModule)
-                        {
-                            b.SetTypeModule();
-                        }
-                    }));
-        };
+                        b.SetTypeModule();
+                    }
+                }));
     }
 }
 

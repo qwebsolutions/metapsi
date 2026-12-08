@@ -61,7 +61,7 @@ public class ResolverOverride
 
 //    public void Add(IDependency dependency)
 //    {
-        
+
 //    }
 
 //    public static readonly JsOnlyDependencyResolver Default = new JsOnlyDependencyResolver();
@@ -175,7 +175,7 @@ public class ResolverOverride
 
 public interface IInlineImport
 {
-    Action<HtmlBuilder> Import();
+    void Import(HtmlBuilder b);
 }
 
 //public class DependenciesTracker : IDependencies
@@ -314,8 +314,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
                 if (resource is IInlineImport)
                 {
                     var inlineImport = resource as IInlineImport;
-                    var importAction = inlineImport.Import();
-                    importAction(b);
+                    inlineImport.Import(b);
                 }
                 else
                 {
@@ -333,8 +332,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
                 if (dependency is IInlineImport)
                 {
                     var inlineImport = dependency as IInlineImport;
-                    var importAction = inlineImport.Import();
-                    importAction(b);
+                    inlineImport.Import(b);
                 }
                 else
                 {
