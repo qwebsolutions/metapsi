@@ -1,30 +1,40 @@
-﻿using Metapsi.Html;
-using Metapsi.Syntax;
+﻿using Metapsi.Syntax;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
+using System.Runtime.InteropServices;
 
 namespace Metapsi.Hyperapp
 {
-    public interface ILayoutBuilder<TLayoutBuilder> : ITransformationsBuilder<TLayoutBuilder>
-        
-        where TLayoutBuilder : ILayoutBuilder<TLayoutBuilder>
+    //public interface ILayoutBuilder<TLayoutBuilder> : ITransformationsBuilder<TLayoutBuilder>
+
+    //    where TLayoutBuilder : ILayoutBuilder<TLayoutBuilder>
+    //{
+    //    Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children);
+    //    Var<IVNode> Text(Var<string> text);
+
+    //    Var<IVNode> Optional(Var<bool> ifValue, System.Func<TLayoutBuilder, Var<IVNode>> buildControl);
+    //    Var<List<TOut>> Map<TIn, TOut>(
+    //        Var<List<TIn>> list,
+    //        Func<TLayoutBuilder, Var<TIn>, Var<TOut>> transform);
+    //}
+
+    public interface ILayoutBuilder : ITransformationsBuilder<ILayoutBuilder>
     {
         Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children);
         Var<IVNode> Text(Var<string> text);
 
-        Var<IVNode> Optional(Var<bool> ifValue, System.Func<TLayoutBuilder, Var<IVNode>> buildControl);
+        Var<IVNode> Optional(Var<bool> ifValue, System.Func<ILayoutBuilder, Var<IVNode>> buildControl);
         Var<List<TOut>> Map<TIn, TOut>(
             Var<List<TIn>> list,
-            Func<TLayoutBuilder, Var<TIn>, Var<TOut>> transform);
+            Func<ILayoutBuilder, Var<TIn>, Var<TOut>> transform);
     }
 
-    public class LayoutBuilder : SyntaxBuilderBase, ILayoutBuilder<LayoutBuilder>
+    public class LayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
     {
         public LayoutBuilder(ModuleBuilder b, List<SyntaxNode> nodes) : base(b, nodes) { }
 
-        Var<IVNode> ILayoutBuilder<LayoutBuilder>.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+        Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
         {
             return this.Tag<TTag>(tagName, (PropsBuilder<TTag> b) => setProps(b), children);
         }
@@ -120,6 +130,21 @@ namespace Metapsi.Hyperapp
         {
             return Core.HasObject(this, v);
         }
+
+        Var<IVNode> ILayoutBuilder.Optional(Var<bool> ifValue, Func<ILayoutBuilder, Var<IVNode>> buildControl)
+        {
+            return this.Optional(ifValue, buildControl);
+        }
+
+        Var<List<TOut>> ILayoutBuilder.Map<TIn, TOut>(Var<List<TIn>> list, Func<ILayoutBuilder, Var<TIn>, Var<TOut>> transform)
+        {
+            return this.Map(list, transform);
+        }
+
+        Var<TResult> IIfExpressionBuilder<ILayoutBuilder>.If<TResult>(Var<bool> check, Func<ILayoutBuilder, Var<TResult>> ifTrue, Func<ILayoutBuilder, Var<TResult>> ifFalse)
+        {
+            return this.If(check, ifTrue, ifFalse);
+        }
     }
 
     public static partial class LayoutBuilderExtensions
@@ -129,16 +154,21 @@ namespace Metapsi.Hyperapp
             return b.Get(value, x => !x);
         }
 
-        public static Var<IVNode> Text<TB>(this ILayoutBuilder<TB> b, string text)
-            where TB : ILayoutBuilder<TB>
+        public static Var<IVNode> Text(this ILayoutBuilder b, string text)
         {
             return b.Text(b.Const(text));
         }
 
-        //public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+        //public static Var<IVNode> Text<TB>(this ILayoutBuilder<TB> b, string text)
+        //    where TB : ILayoutBuilder<TB>
         //{
-        //    return b.Tag(b.Const(tagName), setProps, children);
+        //    return b.Text(b.Const(text));
         //}
+
+        public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+        {
+            return b.Tag(b.Const(tagName), setProps, children);
+        }
 
         //public static Var<IVNode> Optional(this LayoutBuilder b, Var<bool> ifValue, System.Func<LayoutBuilder, Var<IVNode>> buildControl)
         //{

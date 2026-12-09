@@ -77,7 +77,7 @@ public static class ClientSideOnlyArea
     public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
     {
         b.Log(b.Get(model, x => x.Messages));
-        return SharedView(new SharedLayoutBuilder(b), model);
+        return SharedView(b, model);
     }
 
     //public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
@@ -187,7 +187,7 @@ public static class ClientSideOnlyArea
     }
 
     public static Var<IVNode> SharedView(
-        this SharedLayoutBuilder b,
+        this ILayoutBuilder b,
         Var<Model> model)
     {
         return b.HtmlDiv(
@@ -207,7 +207,7 @@ public static class ClientSideOnlyArea
                         b.Get(model, x => x.Messages),
                         (b, message) =>
                         {
-                            b.Log(b.Get(message, x => x.PostedAt));
+                            //b.Log(b.Get(message, x => x.PostedAt));
                             return b.HtmlLi(
                                 b.HtmlSpan(
                                     b =>
@@ -248,8 +248,7 @@ public static class ClientSideOnlyArea
                 {
                     b.AddClass(Stylesheet.Button);
                     b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.DraftMessage))));
-                    b.Either(
-                        b => { },
+                    b.ClientOnly(
                         b =>
                         {
                             b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
