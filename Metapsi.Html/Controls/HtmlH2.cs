@@ -53,7 +53,7 @@ public static partial class HtmlH2Control
     /// </summary>
     public static Var<IVNode> HtmlH2(this LayoutBuilder b, Action<PropsBuilder<HtmlH2>> buildProps, params Var<IVNode>[] children)
     {
-        return b.H("h2", buildProps, children);
+        return b.Tag<HtmlH2>("h2", buildProps, children);
     }
     /// <summary>
     /// <para> The HTML h2 tag </para>
