@@ -128,7 +128,7 @@ public class Program
                         b.Alert("TEST!");
                     });
             })));
-        WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<TestSharedApp>());
+        WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<SharedApp>());
         WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<TestClientApp>());
 
         var webApp = builder.Build();
@@ -153,9 +153,9 @@ public class Program
 
         }).WithName(RoutesService.ClientSidePage);
 
-        webApp.MapPost("/perfectly-normal-api", async (ClientSideOnlyArea.PostMessageRequest message, IRequestServices services, HttpContext httpContext) =>
+        webApp.MapPost("/perfectly-normal-api", async (SharedApp.PostMessageRequest message, IRequestServices services, HttpContext httpContext) =>
         {
-            await ClientSideOnlyArea.PostMessage(
+            await SharedApp.PostMessage(
                 message,
                 new CfHttpResponse(httpContext.Response),
                 services.User,

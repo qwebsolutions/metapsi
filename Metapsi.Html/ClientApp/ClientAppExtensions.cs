@@ -39,7 +39,7 @@ public static class ClientAppExtensions
             throw new Exception($"ClientApp init model must be a server-side variable");
         }
 
-        RequireClientAppInstance<TModel>(b, sharedAppDefinition, serverModel.ServerSideValue, (SyntaxBuilder b) => b.GetElementById(mountNodeId));
+        RequireClientAppInstance<TModel>(b, sharedAppDefinition, serverModel.ServerSideValue, mountNodeId);
         return mountNode;
     }
 
@@ -55,7 +55,7 @@ public static class ClientAppExtensions
             throw new Exception($"ClientApp init model must be a server-side variable");
         }
 
-        RequireClientAppInstance(b, clientAppDefinition, serverModel.ServerSideValue, (SyntaxBuilder b) => b.GetElementById(mountNodeId));
+        RequireClientAppInstance(b, clientAppDefinition, serverModel.ServerSideValue, mountNodeId);
 
         return b.HtmlDiv(
             b =>
@@ -68,23 +68,52 @@ public static class ClientAppExtensions
         ServerLayoutBuilder b,
         ClientAppDefinition clientAppDefinition,
         TModel initModel,
-        Func<SyntaxBuilder, Var<Element>> getMountNode)
+        string mountNodeId)
     {
-        string mountNodeId = HyperappCounterNode.GetCounterId(b.HtmlBuilder);
-        if (!b.HtmlBuilder.ResourceResolver.Repository.TryGetByDependencyId(clientAppDefinition.Name, out var module))
+        var fragmentId = $"{clientAppDefinition.Name}-{mountNodeId}";
+        
+        if (b.HtmlBuilder.ResourceResolver.Repository.TryGetByDependencyId(clientAppDefinition.Name, out var module))
         {
-            throw new Exception($"Client app {clientAppDefinition.Name} is not registered! Add it to the associated {nameof(WebResourceProvider)} at application startup");
-        }
-        var path = b.HtmlBuilder.ResourceResolver.ResolvePath(module);
-        b.Require(new JsFragment(mountNodeId, b =>
-        {
-            b.Call(
+            b.RequireAll(module as IHasDependencyRequirements);
+            var path = b.HtmlBuilder.ResourceResolver.ResolvePath(module);
+            b.Require(new JsFragment("external-" + fragmentId,
                 b =>
                 {
-                    var main = b.ImportName<Action<Func<Element>, TModel>>(path, "main");
-                    b.Call(main, b.Def(getMountNode), b.Const(initModel));
-                });
-        }));
+                    b.Call(
+                        b =>
+                        {
+                            var main = b.ImportName<Action<Func<Element>, TModel>>(path, "main");
+                            b.Call(main, b.Def((SyntaxBuilder b) => b.GetElementById(mountNodeId)), b.Const(initModel));
+                        });
+                }));
+        }
+        else
+        {
+            b.Require(new JsFragment("inline-" + fragmentId,
+                b =>
+                {
+                    b.Call(
+                        (SyntaxBuilder b) =>
+                        {
+                            var node = b.Call((SyntaxBuilder b) => b.GetElementById(mountNodeId));
+
+                            b.Hyperapp(b.NewObj<HyperType.App<object>>(
+                                b =>
+                                {
+                                    b.Set(x => x.init, b.Const(initModel).As<HyperType.Init>());
+                                    b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<object> model) =>
+                                    {
+                                        return clientAppDefinition.View(b, model);
+                                    }));
+                                    b.Set(x => x.node, node);
+                                    if (clientAppDefinition.Subscriptions != null)
+                                    {
+                                        b.Set(x => x.subscriptions, b.Def(clientAppDefinition.Subscriptions));
+                                    }
+                                }));
+                        });
+                }));
+        }
     }
 
     public static JsModuleFile ClientAppJsModule<TApp>()

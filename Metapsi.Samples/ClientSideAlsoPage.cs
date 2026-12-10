@@ -14,7 +14,7 @@ public static class ClientSideAlsoPage
         public string Title { get; set; } = "Client-side also page";
         public string Explainer { get; set; } = "All pages are served as HTML. Some of them, like this one, also have areas that update live in the browser, without reloading the page.";
         public string ServerSideRoute { get; set; }
-        public ClientSideOnlyArea.Model ClientModel { get; set; } = new ClientSideOnlyArea.Model(); // <- It's a good practice to initialze all properties, it reduces undefined references client-side
+        public SharedApp.Model ClientModel { get; set; } = new SharedApp.Model(); // <- It's a good practice to initialze all properties, it reduces undefined references client-side
     }
 
     public static async Task<Model> LoadModel(
@@ -33,7 +33,7 @@ public static class ClientSideAlsoPage
         var model = new Model();
         model.ServerSideRoute = await routesService.GetServerPageUrl();
         model.ClientModel.PostUrl = await routesService.GetPostMessageApiUrl();
-        model.ClientModel.Messages = ClientSideOnlyArea.ToDisplayMessages(messages, userId =>
+        model.ClientModel.Messages = SharedAppExtensions.ToDisplayMessages(messages, userId =>
         {
             if (userId != user.UserId)
             {
@@ -65,8 +65,8 @@ public static class ClientSideAlsoPage
             //    new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             //    (HtmlBuilder b, Var<ClientSideOnlyArea.Message> message) => string.Empty) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             //(ClientSideOnlyArea.ClientSideViewSS(b, new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
-            b.Layout(b=>b.Shared<TestSharedApp, TestSharedApp.Model>(b.Const(new TestSharedApp.Model()))),
-            b.Layout(b => b.ClientApp<TestClientApp, TestClientApp.Model>(b.Const(new TestClientApp.Model()))),
+            b.Layout(b => b.Shared<SharedApp, SharedApp.Model>(b.Const(model.ClientModel))),
+            //b.Layout(b => b.ClientApp<TestClientApp, TestClientApp.Model>(b.Const(new TestClientApp.Model()))),
             //b.Layout(
             //    b=> b.ClientSide(
             //        model.ClientModel,
@@ -129,32 +129,33 @@ public static class ClientSideAlsoPage
 }
 
 
-public class TestSharedApp : SharedApp<TestSharedApp.Model>
-{
-    public override Var<IVNode> Layout(ILayoutBuilder b, Var<Model> model)
-    {
-        return b.HtmlDiv(
-            b.HtmlTextarea(
-                b =>
-                {
-                    b.Either(
-                        b =>
-                        {
-                            b.SetAttribute("value", b.Get(model, x => x.Text));
-                        },
-                        b =>
-                        {
-                            b.BindTo(model, x => x.Text);
-                        });
-                }),
-            b.Text(b.Get(model, x => x.Text)));
-    }
+//public class TestSharedApp : SharedApp<ClientSideOnlyArea.Model>
+//{
+//    public override Var<IVNode> Layout(ILayoutBuilder b, Var<ClientSideOnlyArea.Model> model)
+//    {
+//        return ClientSideOnlyArea.SharedView(b, model);
+//        //return b.HtmlDiv(
+//        //    b.HtmlTextarea(
+//        //        b =>
+//        //        {
+//        //            b.Either(
+//        //                b =>
+//        //                {
+//        //                    b.SetAttribute("value", b.Get(model, x => x.Text));
+//        //                },
+//        //                b =>
+//        //                {
+//        //                    b.BindTo(model, x => x.Text);
+//        //                });
+//        //        }),
+//        //    b.Text(b.Get(model, x => x.Text)));
+//    }
 
-    public class Model
-    {
-        public string Text { get; set; } = "Server set";
-    }
-}
+//    public class Model
+//    {
+//        public string Text { get; set; } = "Server set";
+//    }
+//}
 
 public class TestClientApp : ClientApp<TestClientApp.Model>
 {

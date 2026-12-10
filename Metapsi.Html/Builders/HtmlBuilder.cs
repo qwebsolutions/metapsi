@@ -35,6 +35,9 @@ internal static class RequiredDependenciesExtension
 {
     public static void RequireAll(this ICanRequireDependency canRequireDependency, IHasDependencyRequirements hasDependencyRequirements)
     {
+        if (hasDependencyRequirements == null)
+            return;
+
         foreach (var dependency in hasDependencyRequirements.RequiredDependencies)
         {
             canRequireDependency.Require(dependency);

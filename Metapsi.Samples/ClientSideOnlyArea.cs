@@ -6,11 +6,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static IUserService;
 
 namespace Metapsi.Samples;
 
-public static class ClientSideOnlyArea
+public class SharedApp : SharedApp<SharedApp.Model>
 {
     public class Model
     {
@@ -55,9 +54,9 @@ public static class ClientSideOnlyArea
         });
         var userMessages = await messagesRepository.LoadMessages(user.UserId);
         await httpResponse.WriteJsonResponse(
-            new ClientSideOnlyArea.PostMessageResponse()
+            new PostMessageResponse()
             {
-                Messages = ToDisplayMessages(userMessages, userId =>
+                Messages = SharedAppExtensions.ToDisplayMessages(userMessages, userId =>
                 {
                     if (userId != user.UserId)
                     {
@@ -74,88 +73,10 @@ public static class ClientSideOnlyArea
         public List<Message> Messages { get; set; } = new List<Message>();
     }
 
-    public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
-    {
-        b.Log(b.Get(model, x => x.Messages));
-        return SharedView(b, model);
-    }
-
     //public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
     //{
-    //    return b.HtmlDiv(
-    //        b =>
-    //        {
-    //            b.AddClass(Stylesheet.Panel);
-    //            b.AddClass(Stylesheet.MessageBoard);
-    //        },
-    //        b.Optional(
-    //            b.Get(model, x => x.Messages.Any()),
-    //            b => b.HtmlUl(
-    //                b =>
-    //                {
-    //                    b.AddClass(Stylesheet.Messages);
-    //                },
-    //                b.Map(
-    //                    b.Get(model, x => x.Messages),
-    //                    (b, message) => b.HtmlLi(
-    //                        b.HtmlSpan(
-    //                            b =>
-    //                            {
-    //                                b.AddClass(Stylesheet.MessageTime);
-    //                            },
-    //                            b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))),
-    //                        b.HtmlSpan(b.Text(b.Get(message, x => x.Text))))))),
-    //        b.Optional(
-    //            b.Not(b.Get(model, x => x.Messages.Any())),
-    //            b => b.HtmlDiv(
-    //                b =>
-    //                {
-    //                    b.AddClass(Stylesheet.EmptyState);
-    //                },
-    //                b.Text("No messages yet. Write the first one below."))),
-    //        b.HtmlTextarea(
-    //            b =>
-    //            {
-    //                b.AddClass(Stylesheet.Input);
-    //                b.SetAttribute("rows", "2");
-    //                b.BindTo(model, x => x.DraftMessage);
-    //            }),
-    //        b.HtmlButton(
-    //            b =>
-    //            {
-    //                b.AddClass(Stylesheet.Button);
-    //                b.SetDisabled(b.Not(b.HasValue(b.Get(model, x => x.DraftMessage))));
-    //                b.OnClickAction(b.MakeAction((SyntaxBuilder b, Var<Model> model) =>
-    //                {
-    //                    return b.MakeStateWithEffects(
-    //                        b.Clone(model),
-    //                        b.PostJsonEffect(
-    //                            b.Get(model, x => x.PostUrl),
-    //                            b.NewObj<PostMessageRequest>(
-    //                                b=>
-    //                                {
-    //                                    b.Set(x => x.Text, b.Get(model, x => x.DraftMessage));
-    //                                }),
-    //                            b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<PostMessageResponse> response) =>
-    //                            {
-    //                                b.Set(model, x => x.Messages, b.Get(response, x => x.Messages));
-    //                                b.Set(model, x => x.DraftMessage, b.Const(string.Empty));
-    //                                return b.Clone(model);
-    //                            }),
-    //                            b.MakeAction((SyntaxBuilder b, Var<Model> model, Var<Html.Error> error) =>
-    //                            {
-    //                                return b.MakeStateWithEffects(
-    //                                    model,
-    //                                    b => b.Alert(b.Get(error, x => x.message)));
-    //                            })));
-    //                }));
-    //            },
-    //            b.Text("Post message")));
-    //}
-
-    //public static Var<bool> Not(this ILayoutBuilder b, Var<bool> value)
-    //{
-    //    return b.Get(value, x => !x);
+    //    b.Log(b.Get(model, x => x.Messages));
+    //    return SharedView(b, model);
     //}
 
     public static string SkeletonClass(StylesheetBuilder b)
@@ -172,13 +93,13 @@ public static class ClientSideOnlyArea
             b.AddStyle("user-select", "none");
         });
 
-        b.AddRule("@keyframes skeleton-shimmer", b =>
+        b.AddGroup("@keyframes skeleton-shimmer", b =>
         {
             b.AddRule("from", b => b.AddStyle("background-position", "100% 50%"));
             b.AddRule("to", b => b.AddStyle("background-position", "0 50%"));
         });
 
-        b.AddRule("@media (prefers-reduced-motion: reduce)", b =>
+        b.AddGroup("@media (prefers-reduced-motion: reduce)", b =>
         {
             b.AddRule($".{className}", b => b.AddStyle("animation", "none"));
         });
@@ -186,8 +107,8 @@ public static class ClientSideOnlyArea
         return className;
     }
 
-    public static Var<IVNode> SharedView(
-        this ILayoutBuilder b,
+    public override Var<IVNode> Layout(
+        ILayoutBuilder b,
         Var<Model> model)
     {
         return b.HtmlDiv(
@@ -278,57 +199,14 @@ public static class ClientSideOnlyArea
                 },
                 b.Text("Post message")));
     }
+}
 
+public static class SharedAppExtensions
+{
 
-    //public static Var<IVNode> ClientSideViewSS(this ILayoutBuilder b, Var<Model> model)
-    //{
-    //    return b.HtmlDiv(
-    //        b =>
-    //        {
-    //            b.AddClass(Stylesheet.Panel);
-    //            b.AddClass(Stylesheet.MessageBoard);
-    //        },
-    //        b.If(
-    //            b.Get(model, x => x.Messages.Any()),
-    //            b => b.HtmlUl(
-    //                b =>
-    //                {
-    //                    b.AddClass(Stylesheet.Messages);
-    //                },
-    //                b.Map(
-    //                    b.Get(model, x => x.Messages),
-    //                    (b, message) => b.HtmlLi(
-    //                        b.HtmlDiv(
-    //                            b =>
-    //                            {
-    //                                b.AddClass(Stylesheet.MessageTime);
-    //                            },
-    //                            b.Text("")),
-    //                        b.HtmlDiv(b.Text(b.Get(message, x => x.Text)))))),
-    //        b => b.HtmlDiv(
-    //                b =>
-    //                {
-    //                    b.AddClass(Stylesheet.EmptyState);
-    //                },
-    //                b.Text("No messages yet. Write the first one below."))),
-    //        b.HtmlTextarea(
-    //            b =>
-    //            {
-    //                b.AddClass(Stylesheet.Input);
-    //                b.SetAttribute("rows", "2");
-    //            }),
-    //        b.HtmlButton(
-    //            b =>
-    //            {
-    //                b.AddClass(Stylesheet.Button);
-    //                b.SetAttribute("disabled");
-    //            },
-    //            b.Text("Post message")));
-    //}
-
-    public static List<Message> ToDisplayMessages(IEnumerable<IMessagesRepository.Message> messages, Func<string, string> getUserName)
+    public static List<SharedApp.Message> ToDisplayMessages(IEnumerable<IMessagesRepository.Message> messages, Func<string, string> getUserName)
     {
-        return messages.Select(x => new ClientSideOnlyArea.Message()
+        return messages.Select(x => new SharedApp.Message()
         {
             PostedAt = x.Timestamp.ToString("O"),
             Text = x.Content,

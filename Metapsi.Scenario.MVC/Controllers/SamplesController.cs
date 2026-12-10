@@ -26,8 +26,8 @@ namespace Metapsi.Scenario.MVC.Controllers
         public async Task PostMessage()
         {
             var httpContext = System.Web.HttpContext.Current;
-            var request = await new CfHttpRequest(httpContext.Request).ReadJsonBody<ClientSideOnlyArea.PostMessageRequest>(GlobalServices.JsonSerializer);
-            await ClientSideOnlyArea.PostMessage(
+            var request = await new CfHttpRequest(httpContext.Request).ReadJsonBody<SharedApp.PostMessageRequest>(GlobalServices.JsonSerializer);
+            await SharedApp.PostMessage(
                 request,
                 new CfHttpResponse(httpContext.Response),
                 new UserService(User),

@@ -34,10 +34,10 @@ namespace Metapsi.Scenario.MVC
             this.url = url;
         }
 
-        public bool TryResolveDependencyResource(string dependencyId, out Metapsi.IResource resource)
-        {
-            return WebResourceProvider.Default.TryGetByDependencyId(dependencyId, out resource);
-        }
+        //public bool TryResolveDependencyResource(string dependencyId, out Metapsi.IResource resource)
+        //{
+        //    return WebResourceProvider.Default.TryGetByDependencyId(dependencyId, out resource);
+        //}
 
         public string ResolvePath(Metapsi.IResource resource)
         {
