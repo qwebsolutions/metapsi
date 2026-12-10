@@ -108,7 +108,7 @@ public class MediaLoader : CustomElement<MediaLoader.Model, MediaLoader.Props>
             //    //b.AddStyle("align-items", "center");
             //    //b.AddStyle("justify-content", "center");
             //},
-            //b.HtmlStyle(b.Text(style)),
+            b.Tag("style", b.Text(style)),
             b.HtmlSlot(
                 b=>
                 {
