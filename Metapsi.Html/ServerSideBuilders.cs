@@ -110,25 +110,20 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
     /// <param name="attributeName"></param>
     public void SetAttribute(string attributeName)
     {
-        if (!HtmlTag.IsValidAttributeName(attributeName))
-        {
-            throw new ArgumentException($"Invalid attribute name '{attributeName}'", nameof(attributeName));
-        }
-        this.attributes[attributeName] = "";
+        this.SetAttribute(attributeName, string.Empty);
     }
 
     public void SetAttribute(string attributeName, int value)
     {
-        if (!HtmlTag.IsValidAttributeName(attributeName))
-        {
-            throw new ArgumentException($"Invalid attribute name '{attributeName}'", nameof(attributeName));
-        }
-        this.attributes[attributeName] = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        this.SetAttribute(attributeName, value.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
     public void SetAttribute(string attributeName, bool value)
     {
-        this.SetAttribute(attributeName);
+        if (value)
+        {
+            this.SetAttribute(attributeName);
+        }
     }
 
     private T GetValue<T>(Var<T> fromVariable)
@@ -195,10 +190,7 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 
     public void SetAttribute(Var<string> attribute, Var<bool> value)
     {
-        if (GetValue(value))
-        {
-            this.SetAttribute(GetValue(attribute));
-        }
+        this.SetAttribute(GetValue(attribute), GetValue(value));
     }
 
     public Var<T> Const<T>(T value)
