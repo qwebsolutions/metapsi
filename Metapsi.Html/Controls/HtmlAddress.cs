@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML address tag
+/// </summary>
 public partial class HtmlAddress
 {
-}
 
+}
 public static partial class HtmlAddressControl
 {
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAddress(this HtmlBuilder b, Action<AttributesBuilder<HtmlAddress>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAddress(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAddress>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("address", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAddress(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAddress(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("address", new Dictionary<string, string>(), children);
+        return b.Tag("address", children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAddress(this HtmlBuilder b, Action<AttributesBuilder<HtmlAddress>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAddress(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAddress>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("address", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAddress(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAddress(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("address", new Dictionary<string, string>(), children);
+        return b.Tag("address", children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAddress(this LayoutBuilder b, Action<PropsBuilder<HtmlAddress>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAddress>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("address", buildProps, children);
+        return b.Tag("address", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAddress(this LayoutBuilder b, Action<PropsBuilder<HtmlAddress>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAddress>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("address", buildProps, children);
+        return b.Tag("address", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAddress(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAddress>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("address", children);
+        return b.Tag("address", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML address tag </para>
+    /// Builds a "address" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAddress(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("address", children);
+        return b.Tag("address", children);
+    }
+
+    /// <summary>
+    /// Builds a "address" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAddress>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("address", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "address" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("address", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "address" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAddress>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("address", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "address" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAddress(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAddress>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("address", buildProps, children);
     }
 }
-
+public static partial class HtmlAddressExtensions
+{
+}

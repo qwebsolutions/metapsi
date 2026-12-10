@@ -1,73 +1,50 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML html tag
+/// </summary>
 public partial class HtmlHtml
 {
-}
 
+}
 public static partial class HtmlHtmlControl
 {
     /// <summary>
-    /// <para> The HTML html tag </para>
+    /// Builds a "html" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHtml(this HtmlBuilder b, Action<AttributesBuilder<HtmlHtml>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlHtml(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHtml>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("html", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML html tag </para>
+    /// Builds a "html" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHtml(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlHtml(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("html", new Dictionary<string, string>(), children);
+        return b.Tag("html", children);
     }
+
     /// <summary>
-    /// <para> The HTML html tag </para>
+    /// Builds a "html" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHtml(this HtmlBuilder b, Action<AttributesBuilder<HtmlHtml>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlHtml(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHtml>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("html", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML html tag </para>
+    /// Builds a "html" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHtml(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlHtml(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("html", new Dictionary<string, string>(), children);
-    }
-    /// <summary>
-    /// <para> The HTML html tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlHtml(this LayoutBuilder b, Action<PropsBuilder<HtmlHtml>> buildProps, Var<List<IVNode>> children)
-    {
-        return b.H("html", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML html tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlHtml(this LayoutBuilder b, Action<PropsBuilder<HtmlHtml>> buildProps, params Var<IVNode>[] children)
-    {
-        return b.H("html", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML html tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlHtml(this LayoutBuilder b, Var<List<IVNode>> children)
-    {
-        return b.H("html", children);
-    }
-    /// <summary>
-    /// <para> The HTML html tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlHtml(this LayoutBuilder b, params Var<IVNode>[] children)
-    {
-        return b.H("html", children);
+        return b.Tag("html", children);
     }
 }
-
+public static partial class HtmlHtmlExtensions
+{
+}

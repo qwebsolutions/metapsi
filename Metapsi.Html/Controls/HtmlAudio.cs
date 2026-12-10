@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML audio tag
+/// </summary>
 public partial class HtmlAudio
 {
-}
 
+}
 public static partial class HtmlAudioControl
 {
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, Action<AttributesBuilder<HtmlAudio>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAudio(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAudio>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAudio(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("audio", new Dictionary<string, string>(), children);
+        return b.Tag("audio", children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, Action<AttributesBuilder<HtmlAudio>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAudio(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAudio>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAudio(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("audio", new Dictionary<string, string>(), children);
+        return b.Tag("audio", children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, Action<PropsBuilder<HtmlAudio>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAudio>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("audio", buildProps, children);
+        return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, Action<PropsBuilder<HtmlAudio>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAudio>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("audio", buildProps, children);
+        return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAudio>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("audio", children);
+        return b.Tag("audio", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("audio", children);
+        return b.Tag("audio", children);
+    }
+
+    /// <summary>
+    /// Builds a "audio" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAudio>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("audio", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "audio" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("audio", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "audio" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAudio>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("audio", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "audio" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAudio(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAudio>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("audio", buildProps, children);
     }
 }
-
+public static partial class HtmlAudioExtensions
+{
+}

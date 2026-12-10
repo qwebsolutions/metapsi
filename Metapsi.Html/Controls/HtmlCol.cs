@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML col tag
+/// </summary>
 public partial class HtmlCol
 {
-}
 
+}
 public static partial class HtmlColControl
 {
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCol(this HtmlBuilder b, Action<AttributesBuilder<HtmlCol>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlCol(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCol>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("col", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCol(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlCol(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("col", new Dictionary<string, string>(), children);
+        return b.Tag("col", children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCol(this HtmlBuilder b, Action<AttributesBuilder<HtmlCol>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlCol(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCol>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("col", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCol(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlCol(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("col", new Dictionary<string, string>(), children);
+        return b.Tag("col", children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlCol(this LayoutBuilder b, Action<PropsBuilder<HtmlCol>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCol>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("col", buildProps, children);
+        return b.Tag("col", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlCol(this LayoutBuilder b, Action<PropsBuilder<HtmlCol>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCol>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("col", buildProps, children);
+        return b.Tag("col", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlCol(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlCol>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("col", children);
+        return b.Tag("col", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML col tag </para>
+    /// Builds a "col" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlCol(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("col", children);
+        return b.Tag("col", children);
+    }
+
+    /// <summary>
+    /// Builds a "col" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlCol>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("col", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "col" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("col", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "col" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlCol>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("col", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "col" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlCol>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("col", buildProps, children);
     }
 }
-
+public static partial class HtmlColExtensions
+{
+}

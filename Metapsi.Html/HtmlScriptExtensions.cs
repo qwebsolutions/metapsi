@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Metapsi.Html;
 
-public static class HtmlScriptExtensions
+public static partial class HtmlScriptExtensions
 {
     public static void SetTypeModule(this AttributesBuilder<HtmlScript> b)
     {

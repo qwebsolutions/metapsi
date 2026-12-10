@@ -1,89 +1,146 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML a tag
+/// </summary>
 public partial class HtmlA
 {
-}
 
+}
 public static partial class HtmlAControl
 {
     /// <summary>
-    /// <para> The HTML a tag </para>
+    /// Builds a "a" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlA(this HtmlBuilder b, Action<AttributesBuilder<HtmlA>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlA(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlA>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("a", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML a tag </para>
+    /// Builds a "a" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlA(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlA(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("a", new Dictionary<string, string>(), children);
+        return b.Tag("a", children);
     }
+
     /// <summary>
-    /// <para> The HTML a tag </para>
+    /// Builds a "a" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlA(this HtmlBuilder b, Action<AttributesBuilder<HtmlA>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlA(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlA>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("a", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML a tag </para>
+    /// Builds a "a" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlA(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlA(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("a", new Dictionary<string, string>(), children);
+        return b.Tag("a", children);
     }
+
     /// <summary>
-    ///
+    /// Builds a "a" HTML tag in a server-side layout
     /// </summary>
-    public static void SetHref(this AttributesBuilder<HtmlA> b, string href)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlA>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("a", buildAttributes, children);
+    }
+
+    /// <summary>
+    /// Builds a "a" HTML tag in a server-side layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlA>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("a", buildAttributes, children);
+    }
+
+    /// <summary>
+    /// Builds a "a" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlA>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("a", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "a" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("a", children);
+    }
+
+    /// <summary>
+    /// Builds a "a" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlA>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("a", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "a" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("a", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "a" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlA>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("a", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "a" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlA>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("a", buildProps, children);
+    }
+
+    /// <summary>
+    /// The href attribute of the a tag
+    /// </summary>
+    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlA
     {
         b.SetAttribute("href", href);
     }
 
     /// <summary>
-    ///
+    /// The href attribute of the a tag
     /// </summary>
-    public static void SetTarget(this AttributesBuilder<HtmlA> b, string target)
+    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, string href) where T: HtmlA
+    {
+        b.SetAttribute("href", href);
+    }
+
+    /// <summary>
+    /// The target attribute of the a tag
+    /// </summary>
+    public static void SetTarget<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> target) where T: HtmlA
     {
         b.SetAttribute("target", target);
     }
 
     /// <summary>
-    /// <para> The HTML a tag </para>
+    /// The target attribute of the a tag
     /// </summary>
-    public static Var<IVNode> HtmlA(this LayoutBuilder b, Action<PropsBuilder<HtmlA>> buildProps, Var<List<IVNode>> children)
+    public static void SetTarget<T>(this Metapsi.IHtmlPropsBuilder<T> b, string target) where T: HtmlA
     {
-        return b.H("a", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML a tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlA(this LayoutBuilder b, Action<PropsBuilder<HtmlA>> buildProps, params Var<IVNode>[] children)
-    {
-        return b.H("a", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML a tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlA(this LayoutBuilder b, Var<List<IVNode>> children)
-    {
-        return b.H("a", children);
-    }
-    /// <summary>
-    /// <para> The HTML a tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlA(this LayoutBuilder b, params Var<IVNode>[] children)
-    {
-        return b.H("a", children);
+        b.SetAttribute("target", target);
     }
 }
-
+public static partial class HtmlAExtensions
+{
+}

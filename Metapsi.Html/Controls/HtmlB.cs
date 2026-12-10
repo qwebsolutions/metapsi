@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML b tag
+/// </summary>
 public partial class HtmlB
 {
-}
 
+}
 public static partial class HtmlBControl
 {
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlB(this HtmlBuilder b, Action<AttributesBuilder<HtmlB>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlB(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlB>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("b", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlB(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlB(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("b", new Dictionary<string, string>(), children);
+        return b.Tag("b", children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlB(this HtmlBuilder b, Action<AttributesBuilder<HtmlB>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlB(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlB>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("b", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlB(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlB(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("b", new Dictionary<string, string>(), children);
+        return b.Tag("b", children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlB(this LayoutBuilder b, Action<PropsBuilder<HtmlB>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlB>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("b", buildProps, children);
+        return b.Tag("b", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlB(this LayoutBuilder b, Action<PropsBuilder<HtmlB>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlB>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("b", buildProps, children);
+        return b.Tag("b", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlB(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlB>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("b", children);
+        return b.Tag("b", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML b tag </para>
+    /// Builds a "b" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlB(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("b", children);
+        return b.Tag("b", children);
+    }
+
+    /// <summary>
+    /// Builds a "b" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlB>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("b", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "b" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("b", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "b" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlB>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("b", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "b" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlB(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlB>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("b", buildProps, children);
     }
 }
-
+public static partial class HtmlBExtensions
+{
+}

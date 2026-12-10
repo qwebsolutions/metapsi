@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML legend tag
+/// </summary>
 public partial class HtmlLegend
 {
-}
 
+}
 public static partial class HtmlLegendControl
 {
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLegend(this HtmlBuilder b, Action<AttributesBuilder<HtmlLegend>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlLegend(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLegend>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("legend", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLegend(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlLegend(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("legend", new Dictionary<string, string>(), children);
+        return b.Tag("legend", children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLegend(this HtmlBuilder b, Action<AttributesBuilder<HtmlLegend>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlLegend(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLegend>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("legend", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLegend(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlLegend(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("legend", new Dictionary<string, string>(), children);
+        return b.Tag("legend", children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlLegend(this LayoutBuilder b, Action<PropsBuilder<HtmlLegend>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLegend>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("legend", buildProps, children);
+        return b.Tag("legend", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlLegend(this LayoutBuilder b, Action<PropsBuilder<HtmlLegend>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLegend>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("legend", buildProps, children);
+        return b.Tag("legend", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlLegend(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlLegend>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("legend", children);
+        return b.Tag("legend", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML legend tag </para>
+    /// Builds a "legend" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlLegend(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("legend", children);
+        return b.Tag("legend", children);
+    }
+
+    /// <summary>
+    /// Builds a "legend" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlLegend>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("legend", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "legend" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("legend", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "legend" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlLegend>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("legend", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "legend" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLegend(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlLegend>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("legend", buildProps, children);
     }
 }
-
+public static partial class HtmlLegendExtensions
+{
+}

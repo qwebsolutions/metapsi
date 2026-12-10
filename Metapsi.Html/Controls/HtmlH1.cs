@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML h1 tag
+/// </summary>
 public partial class HtmlH1
 {
-}
 
+}
 public static partial class HtmlH1Control
 {
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH1(this HtmlBuilder b, Action<AttributesBuilder<HtmlH1>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlH1(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH1>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("h1", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH1(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlH1(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("h1", new Dictionary<string, string>(), children);
+        return b.Tag("h1", children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH1(this HtmlBuilder b, Action<AttributesBuilder<HtmlH1>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlH1(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH1>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("h1", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH1(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlH1(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("h1", new Dictionary<string, string>(), children);
+        return b.Tag("h1", children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlH1(this LayoutBuilder b, Action<PropsBuilder<HtmlH1>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH1>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("h1", buildProps, children);
+        return b.Tag("h1", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlH1(this LayoutBuilder b, Action<PropsBuilder<HtmlH1>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH1>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("h1", buildProps, children);
+        return b.Tag("h1", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlH1(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlH1>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("h1", children);
+        return b.Tag("h1", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML h1 tag </para>
+    /// Builds a "h1" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlH1(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("h1", children);
+        return b.Tag("h1", children);
+    }
+
+    /// <summary>
+    /// Builds a "h1" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlH1>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("h1", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "h1" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("h1", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "h1" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlH1>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("h1", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "h1" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH1(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlH1>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("h1", buildProps, children);
     }
 }
-
+public static partial class HtmlH1Extensions
+{
+}

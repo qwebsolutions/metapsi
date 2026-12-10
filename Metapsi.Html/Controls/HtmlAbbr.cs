@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML abbr tag
+/// </summary>
 public partial class HtmlAbbr
 {
-}
 
+}
 public static partial class HtmlAbbrControl
 {
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAbbr(this HtmlBuilder b, Action<AttributesBuilder<HtmlAbbr>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAbbr(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAbbr>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("abbr", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAbbr(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAbbr(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("abbr", new Dictionary<string, string>(), children);
+        return b.Tag("abbr", children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAbbr(this HtmlBuilder b, Action<AttributesBuilder<HtmlAbbr>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAbbr(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAbbr>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("abbr", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAbbr(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAbbr(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("abbr", new Dictionary<string, string>(), children);
+        return b.Tag("abbr", children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAbbr(this LayoutBuilder b, Action<PropsBuilder<HtmlAbbr>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAbbr>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("abbr", buildProps, children);
+        return b.Tag("abbr", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAbbr(this LayoutBuilder b, Action<PropsBuilder<HtmlAbbr>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAbbr>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("abbr", buildProps, children);
+        return b.Tag("abbr", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAbbr(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAbbr>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("abbr", children);
+        return b.Tag("abbr", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML abbr tag </para>
+    /// Builds a "abbr" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAbbr(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("abbr", children);
+        return b.Tag("abbr", children);
+    }
+
+    /// <summary>
+    /// Builds a "abbr" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAbbr>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("abbr", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "abbr" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("abbr", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "abbr" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAbbr>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("abbr", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "abbr" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAbbr(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAbbr>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("abbr", buildProps, children);
     }
 }
-
+public static partial class HtmlAbbrExtensions
+{
+}

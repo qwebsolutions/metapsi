@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML iframe tag
+/// </summary>
 public partial class HtmlIframe
 {
-}
 
+}
 public static partial class HtmlIframeControl
 {
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIframe(this HtmlBuilder b, Action<AttributesBuilder<HtmlIframe>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("iframe", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIframe(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("iframe", new Dictionary<string, string>(), children);
+        return b.Tag("iframe", children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIframe(this HtmlBuilder b, Action<AttributesBuilder<HtmlIframe>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("iframe", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIframe(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("iframe", new Dictionary<string, string>(), children);
+        return b.Tag("iframe", children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlIframe(this LayoutBuilder b, Action<PropsBuilder<HtmlIframe>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("iframe", buildProps, children);
+        return b.Tag("iframe", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlIframe(this LayoutBuilder b, Action<PropsBuilder<HtmlIframe>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("iframe", buildProps, children);
+        return b.Tag("iframe", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlIframe(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlIframe>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("iframe", children);
+        return b.Tag("iframe", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML iframe tag </para>
+    /// Builds a "iframe" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlIframe(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("iframe", children);
+        return b.Tag("iframe", children);
+    }
+
+    /// <summary>
+    /// Builds a "iframe" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlIframe>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("iframe", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "iframe" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("iframe", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "iframe" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlIframe>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("iframe", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "iframe" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlIframe>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("iframe", buildProps, children);
     }
 }
-
+public static partial class HtmlIframeExtensions
+{
+}

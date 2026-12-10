@@ -1,73 +1,50 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML title tag
+/// </summary>
 public partial class HtmlTitle
 {
-}
 
+}
 public static partial class HtmlTitleControl
 {
     /// <summary>
-    /// <para> The HTML title tag </para>
+    /// Builds a "title" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTitle(this HtmlBuilder b, Action<AttributesBuilder<HtmlTitle>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTitle(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTitle>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("title", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML title tag </para>
+    /// Builds a "title" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTitle(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTitle(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("title", new Dictionary<string, string>(), children);
+        return b.Tag("title", children);
     }
+
     /// <summary>
-    /// <para> The HTML title tag </para>
+    /// Builds a "title" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTitle(this HtmlBuilder b, Action<AttributesBuilder<HtmlTitle>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTitle(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTitle>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("title", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML title tag </para>
+    /// Builds a "title" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTitle(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTitle(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("title", new Dictionary<string, string>(), children);
-    }
-    /// <summary>
-    /// <para> The HTML title tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlTitle(this LayoutBuilder b, Action<PropsBuilder<HtmlTitle>> buildProps, Var<List<IVNode>> children)
-    {
-        return b.H("title", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML title tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlTitle(this LayoutBuilder b, Action<PropsBuilder<HtmlTitle>> buildProps, params Var<IVNode>[] children)
-    {
-        return b.H("title", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML title tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlTitle(this LayoutBuilder b, Var<List<IVNode>> children)
-    {
-        return b.H("title", children);
-    }
-    /// <summary>
-    /// <para> The HTML title tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlTitle(this LayoutBuilder b, params Var<IVNode>[] children)
-    {
-        return b.H("title", children);
+        return b.Tag("title", children);
     }
 }
-
+public static partial class HtmlTitleExtensions
+{
+}

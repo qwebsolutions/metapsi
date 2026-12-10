@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML br tag
+/// </summary>
 public partial class HtmlBr
 {
-}
 
+}
 public static partial class HtmlBrControl
 {
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBr(this HtmlBuilder b, Action<AttributesBuilder<HtmlBr>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlBr(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBr>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("br", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBr(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlBr(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("br", new Dictionary<string, string>(), children);
+        return b.Tag("br", children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBr(this HtmlBuilder b, Action<AttributesBuilder<HtmlBr>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlBr(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBr>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("br", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBr(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlBr(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("br", new Dictionary<string, string>(), children);
+        return b.Tag("br", children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlBr(this LayoutBuilder b, Action<PropsBuilder<HtmlBr>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBr>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("br", buildProps, children);
+        return b.Tag("br", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlBr(this LayoutBuilder b, Action<PropsBuilder<HtmlBr>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBr>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("br", buildProps, children);
+        return b.Tag("br", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlBr(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlBr>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("br", children);
+        return b.Tag("br", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML br tag </para>
+    /// Builds a "br" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlBr(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("br", children);
+        return b.Tag("br", children);
+    }
+
+    /// <summary>
+    /// Builds a "br" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlBr>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("br", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "br" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("br", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "br" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlBr>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("br", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "br" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBr(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlBr>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("br", buildProps, children);
     }
 }
-
+public static partial class HtmlBrExtensions
+{
+}

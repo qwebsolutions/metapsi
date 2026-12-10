@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML aside tag
+/// </summary>
 public partial class HtmlAside
 {
-}
 
+}
 public static partial class HtmlAsideControl
 {
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAside(this HtmlBuilder b, Action<AttributesBuilder<HtmlAside>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAside(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAside>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("aside", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAside(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlAside(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("aside", new Dictionary<string, string>(), children);
+        return b.Tag("aside", children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAside(this HtmlBuilder b, Action<AttributesBuilder<HtmlAside>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAside(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAside>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("aside", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAside(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlAside(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("aside", new Dictionary<string, string>(), children);
+        return b.Tag("aside", children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAside(this LayoutBuilder b, Action<PropsBuilder<HtmlAside>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAside>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("aside", buildProps, children);
+        return b.Tag("aside", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAside(this LayoutBuilder b, Action<PropsBuilder<HtmlAside>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlAside>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("aside", buildProps, children);
+        return b.Tag("aside", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAside(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAside>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("aside", children);
+        return b.Tag("aside", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML aside tag </para>
+    /// Builds a "aside" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAside(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("aside", children);
+        return b.Tag("aside", children);
+    }
+
+    /// <summary>
+    /// Builds a "aside" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlAside>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("aside", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "aside" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("aside", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "aside" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAside>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("aside", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "aside" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlAside(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlAside>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("aside", buildProps, children);
     }
 }
-
+public static partial class HtmlAsideExtensions
+{
+}

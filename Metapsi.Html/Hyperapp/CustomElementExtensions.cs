@@ -163,7 +163,7 @@ public abstract class CustomElement<TModel> : ICustomElement
         this.Tag = CustomElementExtensions.GetCustomElementTagName(this.GetType());
     }
 
-    internal LayoutBuilder rootLayoutBuilder { get; set; }
+    internal ClientLayoutBuilder rootLayoutBuilder { get; set; }
     /// <summary>
     /// could be different in case we use shadowDom
     /// </summary>
@@ -173,7 +173,7 @@ public abstract class CustomElement<TModel> : ICustomElement
 
     public abstract Var<HyperType.StateWithEffects> OnInit(SyntaxBuilder b, Var<Element> element);
 
-    public abstract IRootControl OnRender(LayoutBuilder b, Var<TModel> model);
+    public abstract IRootControl OnRender(ClientLayoutBuilder b, Var<TModel> model);
 
     public virtual Var<Node> OnAttach(SyntaxBuilder b, Var<Element> element)
     {
@@ -192,7 +192,7 @@ public abstract class CustomElement<TModel> : ICustomElement
     // style cannot be set on shadow root, so hide this one until I figure out how to do it better
     private IRootControl Root(Action<PropsBuilder<object>> setProps, params Var<IVNode>[] children)
     {
-        return new RootControl() { RootVirtualNode = rootLayoutBuilder.H(this.layoutRootTag, setProps, children) };
+        return new RootControl() { RootVirtualNode = rootLayoutBuilder.Tag(this.layoutRootTag, setProps,  children) };
     }
 
     public IRootControl Root(params Var<IVNode>[] children)
@@ -210,7 +210,7 @@ public abstract class CustomElement<TModel> : ICustomElement
                     {
                         b.Set(x => x.Tag, b.Const(this.Tag));
                         b.Set(x => x.Init, b.Def<SyntaxBuilder, Element, HyperType.StateWithEffects>(this.OnInit).As<Func<Element, HyperType.Init>>());
-                        b.Set(x => x.View, b.Def((LayoutBuilder b, Var<string> tagName, Var<TModel> model) =>
+                        b.Set(x => x.View, b.Def((ClientLayoutBuilder b, Var<string> tagName, Var<TModel> model) =>
                         {
                             this.rootLayoutBuilder = b;
                             this.layoutRootTag = tagName;

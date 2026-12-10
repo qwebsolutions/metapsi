@@ -25,12 +25,12 @@ public static partial class MediaLoaderExtensions
 
 
     public static Var<IVNode> MediaLoader(
-        this LayoutBuilder b,
+        this ClientLayoutBuilder b,
         Action<PropsBuilder<MediaLoader>> setProps,
         params Var<IVNode>[] children)
     {
         var mediaLoader = b.RequireCustomElement<MediaLoader>();
-        return b.H(mediaLoader.Tag, setProps, children);
+        return b.Tag(mediaLoader.Tag, setProps, children);
     }
 }
 
@@ -87,7 +87,7 @@ public class MediaLoader : CustomElement<MediaLoader.Model, MediaLoader.Props>
             }));
     }
 
-    public override IRootControl OnRender(LayoutBuilder b, Var<Model> model)
+    public override IRootControl OnRender(ClientLayoutBuilder b, Var<Model> model)
     {
         var widthStyle = b.Concat(b.Const("width:"), b.Concat(b.AsString(b.Get(model, x => x.Width)), b.Const("px")));
         var heightStyle = b.Concat(b.Const("height:"), b.Concat(b.AsString(b.Get(model, x => x.Height)), b.Const("px")));
@@ -108,7 +108,7 @@ public class MediaLoader : CustomElement<MediaLoader.Model, MediaLoader.Props>
             //    //b.AddStyle("align-items", "center");
             //    //b.AddStyle("justify-content", "center");
             //},
-            b.HtmlStyle(b.Text(style)),
+            //b.HtmlStyle(b.Text(style)),
             b.HtmlSlot(
                 b=>
                 {

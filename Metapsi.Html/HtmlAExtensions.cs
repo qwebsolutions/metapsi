@@ -3,7 +3,7 @@ using Metapsi.Syntax;
 
 namespace Metapsi.Html;
 
-public static class HtmlAExtensions
+public static partial class HtmlAExtensions
 {
     public static void SetHref(this PropsBuilder<HtmlA> b, Var<string> href)
     {

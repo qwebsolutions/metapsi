@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML object tag
+/// </summary>
 public partial class HtmlObject
 {
-}
 
+}
 public static partial class HtmlObjectControl
 {
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlObject(this HtmlBuilder b, Action<AttributesBuilder<HtmlObject>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlObject(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlObject>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("object", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlObject(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlObject(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("object", new Dictionary<string, string>(), children);
+        return b.Tag("object", children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlObject(this HtmlBuilder b, Action<AttributesBuilder<HtmlObject>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlObject(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlObject>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("object", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlObject(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlObject(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("object", new Dictionary<string, string>(), children);
+        return b.Tag("object", children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlObject(this LayoutBuilder b, Action<PropsBuilder<HtmlObject>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlObject>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("object", buildProps, children);
+        return b.Tag("object", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlObject(this LayoutBuilder b, Action<PropsBuilder<HtmlObject>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlObject>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("object", buildProps, children);
+        return b.Tag("object", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlObject(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlObject>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("object", children);
+        return b.Tag("object", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML object tag </para>
+    /// Builds a "object" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlObject(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("object", children);
+        return b.Tag("object", children);
+    }
+
+    /// <summary>
+    /// Builds a "object" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlObject>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("object", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "object" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("object", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "object" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlObject>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("object", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "object" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlObject(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlObject>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("object", buildProps, children);
     }
 }
-
+public static partial class HtmlObjectExtensions
+{
+}

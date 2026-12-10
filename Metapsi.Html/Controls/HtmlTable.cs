@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML table tag
+/// </summary>
 public partial class HtmlTable
 {
-}
 
+}
 public static partial class HtmlTableControl
 {
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTable(this HtmlBuilder b, Action<AttributesBuilder<HtmlTable>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTable(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTable>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("table", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTable(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTable(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("table", new Dictionary<string, string>(), children);
+        return b.Tag("table", children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTable(this HtmlBuilder b, Action<AttributesBuilder<HtmlTable>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTable(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTable>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("table", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTable(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTable(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("table", new Dictionary<string, string>(), children);
+        return b.Tag("table", children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTable(this LayoutBuilder b, Action<PropsBuilder<HtmlTable>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTable>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("table", buildProps, children);
+        return b.Tag("table", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTable(this LayoutBuilder b, Action<PropsBuilder<HtmlTable>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTable>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("table", buildProps, children);
+        return b.Tag("table", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTable(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlTable>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("table", children);
+        return b.Tag("table", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML table tag </para>
+    /// Builds a "table" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTable(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("table", children);
+        return b.Tag("table", children);
+    }
+
+    /// <summary>
+    /// Builds a "table" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlTable>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("table", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "table" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("table", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "table" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlTable>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("table", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "table" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTable(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlTable>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("table", buildProps, children);
     }
 }
-
+public static partial class HtmlTableExtensions
+{
+}

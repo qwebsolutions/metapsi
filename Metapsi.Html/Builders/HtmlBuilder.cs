@@ -327,6 +327,55 @@ public static class HtmlBuilderExtensions
         return b.Tag(tagName, buildAttributes, children.ToList());
     }
 
+    public static IHtmlNode Tag<TTag>(this ServerLayoutBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)
+    {
+        return b.HtmlBuilder.Tag(tagName, buildAttributes, children.ToList());
+    }
+
+    public static Var<IVNode> Tag(this Metapsi.Html.ILayoutBuilder b, string tagName, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag<object>(b.Const(tagName), b => { }, children);
+    }
+
+
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag<TTag>(b.Const(tagName), buildProps, b.List(children));
+    }
+
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag<TTag>(tagName, buildProps, b.List(children));
+    }
+
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag<TTag>(b.Const(tagName), buildProps, children);
+    }
+
+    public static Var<IVNode> Tag<TTag>(this ServerLayoutBuilder b,  string tagName, System.Action<AttributesBuilder<TTag>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag(b.Const(tagName), buildAttributes, b.List(children));
+    }
+
+    public static Var<IVNode> Tag<TTag>(this ServerLayoutBuilder b, string tagName, System.Action<AttributesBuilder<TTag>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag(b.Const(tagName), buildAttributes, children);
+    }
+
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ILayoutBuilder b, string tagName, System.Action<IHtmlPropsBuilder<TTag>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag(b.Const(tagName), setProps, b.List(children));
+    }
+
+    /// <summary>
+    /// Builds a "a" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> Tag(this ILayoutBuilder b, string tagName, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag<object>(b.Const(tagName), b => { }, b.List(children));
+    }
+
     public static IHtmlNode Text(this HtmlBuilder b, string text)
     {
         return new HtmlText() { Text = text };

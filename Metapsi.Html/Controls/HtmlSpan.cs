@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML span tag
+/// </summary>
 public partial class HtmlSpan
 {
-}
 
+}
 public static partial class HtmlSpanControl
 {
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSpan(this HtmlBuilder b, Action<AttributesBuilder<HtmlSpan>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlSpan(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSpan>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("span", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSpan(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlSpan(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("span", new Dictionary<string, string>(), children);
+        return b.Tag("span", children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSpan(this HtmlBuilder b, Action<AttributesBuilder<HtmlSpan>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlSpan(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSpan>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("span", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSpan(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlSpan(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("span", new Dictionary<string, string>(), children);
+        return b.Tag("span", children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSpan(this LayoutBuilder b, Action<PropsBuilder<HtmlSpan>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSpan>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("span", buildProps, children);
+        return b.Tag("span", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSpan(this LayoutBuilder b, Action<PropsBuilder<HtmlSpan>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSpan>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("span", buildProps, children);
+        return b.Tag("span", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSpan(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlSpan>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("span", children);
+        return b.Tag("span", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML span tag </para>
+    /// Builds a "span" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSpan(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("span", children);
+        return b.Tag("span", children);
+    }
+
+    /// <summary>
+    /// Builds a "span" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlSpan>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("span", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "span" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("span", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "span" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlSpan>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("span", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "span" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSpan(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlSpan>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("span", buildProps, children);
     }
 }
-
+public static partial class HtmlSpanExtensions
+{
+}

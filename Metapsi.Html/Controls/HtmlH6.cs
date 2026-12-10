@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML h6 tag
+/// </summary>
 public partial class HtmlH6
 {
-}
 
+}
 public static partial class HtmlH6Control
 {
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH6(this HtmlBuilder b, Action<AttributesBuilder<HtmlH6>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlH6(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH6>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("h6", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH6(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlH6(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("h6", new Dictionary<string, string>(), children);
+        return b.Tag("h6", children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH6(this HtmlBuilder b, Action<AttributesBuilder<HtmlH6>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlH6(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH6>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("h6", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlH6(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlH6(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("h6", new Dictionary<string, string>(), children);
+        return b.Tag("h6", children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlH6(this LayoutBuilder b, Action<PropsBuilder<HtmlH6>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH6>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("h6", buildProps, children);
+        return b.Tag("h6", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlH6(this LayoutBuilder b, Action<PropsBuilder<HtmlH6>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH6>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("h6", buildProps, children);
+        return b.Tag("h6", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlH6(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlH6>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("h6", children);
+        return b.Tag("h6", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML h6 tag </para>
+    /// Builds a "h6" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlH6(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("h6", children);
+        return b.Tag("h6", children);
+    }
+
+    /// <summary>
+    /// Builds a "h6" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlH6>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("h6", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "h6" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("h6", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "h6" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlH6>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("h6", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "h6" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH6(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlH6>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("h6", buildProps, children);
     }
 }
-
+public static partial class HtmlH6Extensions
+{
+}

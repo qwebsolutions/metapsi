@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML video tag
+/// </summary>
 public partial class HtmlVideo
 {
-}
 
+}
 public static partial class HtmlVideoControl
 {
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVideo(this HtmlBuilder b, Action<AttributesBuilder<HtmlVideo>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlVideo(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVideo>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("video", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVideo(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlVideo(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("video", new Dictionary<string, string>(), children);
+        return b.Tag("video", children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVideo(this HtmlBuilder b, Action<AttributesBuilder<HtmlVideo>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlVideo(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVideo>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("video", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVideo(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlVideo(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("video", new Dictionary<string, string>(), children);
+        return b.Tag("video", children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlVideo(this LayoutBuilder b, Action<PropsBuilder<HtmlVideo>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVideo>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("video", buildProps, children);
+        return b.Tag("video", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlVideo(this LayoutBuilder b, Action<PropsBuilder<HtmlVideo>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVideo>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("video", buildProps, children);
+        return b.Tag("video", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlVideo(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlVideo>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("video", children);
+        return b.Tag("video", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML video tag </para>
+    /// Builds a "video" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlVideo(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("video", children);
+        return b.Tag("video", children);
+    }
+
+    /// <summary>
+    /// Builds a "video" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlVideo>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("video", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "video" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("video", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "video" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlVideo>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("video", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "video" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVideo(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlVideo>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("video", buildProps, children);
     }
 }
-
+public static partial class HtmlVideoExtensions
+{
+}

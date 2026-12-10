@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML s tag
+/// </summary>
 public partial class HtmlS
 {
-}
 
+}
 public static partial class HtmlSControl
 {
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlS(this HtmlBuilder b, Action<AttributesBuilder<HtmlS>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlS(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlS>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("s", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlS(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlS(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("s", new Dictionary<string, string>(), children);
+        return b.Tag("s", children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlS(this HtmlBuilder b, Action<AttributesBuilder<HtmlS>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlS(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlS>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("s", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlS(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlS(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("s", new Dictionary<string, string>(), children);
+        return b.Tag("s", children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlS(this LayoutBuilder b, Action<PropsBuilder<HtmlS>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlS>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("s", buildProps, children);
+        return b.Tag("s", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlS(this LayoutBuilder b, Action<PropsBuilder<HtmlS>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlS>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("s", buildProps, children);
+        return b.Tag("s", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlS(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlS>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("s", children);
+        return b.Tag("s", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML s tag </para>
+    /// Builds a "s" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlS(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("s", children);
+        return b.Tag("s", children);
+    }
+
+    /// <summary>
+    /// Builds a "s" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlS>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("s", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "s" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("s", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "s" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlS>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("s", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "s" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlS(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlS>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("s", buildProps, children);
     }
 }
-
+public static partial class HtmlSExtensions
+{
+}

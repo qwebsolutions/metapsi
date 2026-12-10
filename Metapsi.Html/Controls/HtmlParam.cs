@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML param tag
+/// </summary>
 public partial class HtmlParam
 {
-}
 
+}
 public static partial class HtmlParamControl
 {
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, Action<AttributesBuilder<HtmlParam>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlParam(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlParam>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlParam(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("param", new Dictionary<string, string>(), children);
+        return b.Tag("param", children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, Action<AttributesBuilder<HtmlParam>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlParam(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlParam>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlParam(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("param", new Dictionary<string, string>(), children);
+        return b.Tag("param", children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, Action<PropsBuilder<HtmlParam>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlParam>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("param", buildProps, children);
+        return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, Action<PropsBuilder<HtmlParam>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlParam>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("param", buildProps, children);
+        return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlParam>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("param", children);
+        return b.Tag("param", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("param", children);
+        return b.Tag("param", children);
+    }
+
+    /// <summary>
+    /// Builds a "param" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlParam>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("param", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "param" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("param", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "param" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlParam>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("param", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "param" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlParam(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlParam>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("param", buildProps, children);
     }
 }
-
+public static partial class HtmlParamExtensions
+{
+}

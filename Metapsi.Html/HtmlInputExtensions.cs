@@ -8,7 +8,7 @@ namespace Metapsi.Html;
 
 //}
 
-public static class HtmlInputExtensions
+public static partial class HtmlInputExtensions
 {
     public static void SetName(this AttributesBuilder<HtmlInput> b, string name)
     {

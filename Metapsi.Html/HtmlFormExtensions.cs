@@ -2,7 +2,7 @@
 
 namespace Metapsi.Html;
 
-public static class HtmlFormExtensions
+public static partial class HtmlFormExtensions
 {
     public static void SetMethodPost(this AttributesBuilder<HtmlForm> b)
     {

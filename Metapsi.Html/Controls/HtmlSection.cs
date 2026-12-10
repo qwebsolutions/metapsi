@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML section tag
+/// </summary>
 public partial class HtmlSection
 {
-}
 
+}
 public static partial class HtmlSectionControl
 {
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, Action<AttributesBuilder<HtmlSection>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlSection(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSection>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlSection(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("section", new Dictionary<string, string>(), children);
+        return b.Tag("section", children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, Action<AttributesBuilder<HtmlSection>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlSection(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSection>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlSection(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("section", new Dictionary<string, string>(), children);
+        return b.Tag("section", children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, Action<PropsBuilder<HtmlSection>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSection>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("section", buildProps, children);
+        return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, Action<PropsBuilder<HtmlSection>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSection>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("section", buildProps, children);
+        return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlSection>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("section", children);
+        return b.Tag("section", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("section", children);
+        return b.Tag("section", children);
+    }
+
+    /// <summary>
+    /// Builds a "section" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlSection>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("section", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "section" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("section", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "section" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlSection>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("section", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "section" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSection(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlSection>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("section", buildProps, children);
     }
 }
-
+public static partial class HtmlSectionExtensions
+{
+}

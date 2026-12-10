@@ -1,89 +1,82 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML link tag
+/// </summary>
 public partial class HtmlLink
 {
-}
 
+}
 public static partial class HtmlLinkControl
 {
     /// <summary>
-    /// <para> The HTML link tag </para>
+    /// Builds a "link" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLink(this HtmlBuilder b, Action<AttributesBuilder<HtmlLink>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLink>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("link", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML link tag </para>
+    /// Builds a "link" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLink(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("link", new Dictionary<string, string>(), children);
+        return b.Tag("link", children);
     }
+
     /// <summary>
-    /// <para> The HTML link tag </para>
+    /// Builds a "link" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLink(this HtmlBuilder b, Action<AttributesBuilder<HtmlLink>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLink>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("link", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML link tag </para>
+    /// Builds a "link" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlLink(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("link", new Dictionary<string, string>(), children);
+        return b.Tag("link", children);
     }
+
     /// <summary>
-    ///
+    /// The href attribute of the link tag
     /// </summary>
-    public static void SetHref(this AttributesBuilder<HtmlLink> b, string href)
+    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlLink
     {
         b.SetAttribute("href", href);
     }
 
     /// <summary>
-    ///
+    /// The href attribute of the link tag
     /// </summary>
-    public static void SetRel(this AttributesBuilder<HtmlLink> b, string rel)
+    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, string href) where T: HtmlLink
+    {
+        b.SetAttribute("href", href);
+    }
+
+    /// <summary>
+    /// The rel attribute of the link tag
+    /// </summary>
+    public static void SetRel<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> rel) where T: HtmlLink
     {
         b.SetAttribute("rel", rel);
     }
 
     /// <summary>
-    /// <para> The HTML link tag </para>
+    /// The rel attribute of the link tag
     /// </summary>
-    public static Var<IVNode> HtmlLink(this LayoutBuilder b, Action<PropsBuilder<HtmlLink>> buildProps, Var<List<IVNode>> children)
+    public static void SetRel<T>(this Metapsi.IHtmlPropsBuilder<T> b, string rel) where T: HtmlLink
     {
-        return b.H("link", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML link tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlLink(this LayoutBuilder b, Action<PropsBuilder<HtmlLink>> buildProps, params Var<IVNode>[] children)
-    {
-        return b.H("link", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML link tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlLink(this LayoutBuilder b, Var<List<IVNode>> children)
-    {
-        return b.H("link", children);
-    }
-    /// <summary>
-    /// <para> The HTML link tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlLink(this LayoutBuilder b, params Var<IVNode>[] children)
-    {
-        return b.H("link", children);
+        b.SetAttribute("rel", rel);
     }
 }
-
+public static partial class HtmlLinkExtensions
+{
+}

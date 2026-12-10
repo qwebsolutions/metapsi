@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML dt tag
+/// </summary>
 public partial class HtmlDt
 {
-}
 
+}
 public static partial class HtmlDtControl
 {
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, Action<AttributesBuilder<HtmlDt>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDt(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDt>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDt(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("dt", new Dictionary<string, string>(), children);
+        return b.Tag("dt", children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, Action<AttributesBuilder<HtmlDt>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDt(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDt>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDt(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("dt", new Dictionary<string, string>(), children);
+        return b.Tag("dt", children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, Action<PropsBuilder<HtmlDt>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDt>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dt", buildProps, children);
+        return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, Action<PropsBuilder<HtmlDt>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDt>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("dt", buildProps, children);
+        return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDt>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dt", children);
+        return b.Tag("dt", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dt", children);
+        return b.Tag("dt", children);
+    }
+
+    /// <summary>
+    /// Builds a "dt" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDt>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dt", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "dt" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dt", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dt" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDt>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("dt", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dt" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDt(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDt>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dt", buildProps, children);
     }
 }
-
+public static partial class HtmlDtExtensions
+{
+}

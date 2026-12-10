@@ -1,73 +1,50 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML noscript tag
+/// </summary>
 public partial class HtmlNoscript
 {
-}
 
+}
 public static partial class HtmlNoscriptControl
 {
     /// <summary>
-    /// <para> The HTML noscript tag </para>
+    /// Builds a "noscript" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, Action<AttributesBuilder<HtmlNoscript>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNoscript>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("noscript", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML noscript tag </para>
+    /// Builds a "noscript" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("noscript", new Dictionary<string, string>(), children);
+        return b.Tag("noscript", children);
     }
+
     /// <summary>
-    /// <para> The HTML noscript tag </para>
+    /// Builds a "noscript" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, Action<AttributesBuilder<HtmlNoscript>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNoscript>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("noscript", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML noscript tag </para>
+    /// Builds a "noscript" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("noscript", new Dictionary<string, string>(), children);
-    }
-    /// <summary>
-    /// <para> The HTML noscript tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlNoscript(this LayoutBuilder b, Action<PropsBuilder<HtmlNoscript>> buildProps, Var<List<IVNode>> children)
-    {
-        return b.H("noscript", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML noscript tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlNoscript(this LayoutBuilder b, Action<PropsBuilder<HtmlNoscript>> buildProps, params Var<IVNode>[] children)
-    {
-        return b.H("noscript", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML noscript tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlNoscript(this LayoutBuilder b, Var<List<IVNode>> children)
-    {
-        return b.H("noscript", children);
-    }
-    /// <summary>
-    /// <para> The HTML noscript tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlNoscript(this LayoutBuilder b, params Var<IVNode>[] children)
-    {
-        return b.H("noscript", children);
+        return b.Tag("noscript", children);
     }
 }
-
+public static partial class HtmlNoscriptExtensions
+{
+}

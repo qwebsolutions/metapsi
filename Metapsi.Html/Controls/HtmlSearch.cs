@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML search tag
+/// </summary>
 public partial class HtmlSearch
 {
-}
 
+}
 public static partial class HtmlSearchControl
 {
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSearch(this HtmlBuilder b, Action<AttributesBuilder<HtmlSearch>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlSearch(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSearch>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("search", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSearch(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlSearch(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("search", new Dictionary<string, string>(), children);
+        return b.Tag("search", children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSearch(this HtmlBuilder b, Action<AttributesBuilder<HtmlSearch>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlSearch(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSearch>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("search", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSearch(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlSearch(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("search", new Dictionary<string, string>(), children);
+        return b.Tag("search", children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSearch(this LayoutBuilder b, Action<PropsBuilder<HtmlSearch>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSearch>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("search", buildProps, children);
+        return b.Tag("search", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSearch(this LayoutBuilder b, Action<PropsBuilder<HtmlSearch>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSearch>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("search", buildProps, children);
+        return b.Tag("search", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSearch(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlSearch>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("search", children);
+        return b.Tag("search", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML search tag </para>
+    /// Builds a "search" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSearch(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("search", children);
+        return b.Tag("search", children);
+    }
+
+    /// <summary>
+    /// Builds a "search" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlSearch>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("search", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "search" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("search", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "search" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlSearch>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("search", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "search" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSearch(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlSearch>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("search", buildProps, children);
     }
 }
-
+public static partial class HtmlSearchExtensions
+{
+}

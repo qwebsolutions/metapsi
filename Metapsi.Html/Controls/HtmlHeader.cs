@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML header tag
+/// </summary>
 public partial class HtmlHeader
 {
-}
 
+}
 public static partial class HtmlHeaderControl
 {
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHeader(this HtmlBuilder b, Action<AttributesBuilder<HtmlHeader>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlHeader(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHeader>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("header", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHeader(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlHeader(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("header", new Dictionary<string, string>(), children);
+        return b.Tag("header", children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHeader(this HtmlBuilder b, Action<AttributesBuilder<HtmlHeader>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlHeader(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHeader>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("header", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHeader(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlHeader(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("header", new Dictionary<string, string>(), children);
+        return b.Tag("header", children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlHeader(this LayoutBuilder b, Action<PropsBuilder<HtmlHeader>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHeader>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("header", buildProps, children);
+        return b.Tag("header", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlHeader(this LayoutBuilder b, Action<PropsBuilder<HtmlHeader>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHeader>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("header", buildProps, children);
+        return b.Tag("header", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlHeader(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlHeader>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("header", children);
+        return b.Tag("header", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML header tag </para>
+    /// Builds a "header" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlHeader(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("header", children);
+        return b.Tag("header", children);
+    }
+
+    /// <summary>
+    /// Builds a "header" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlHeader>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("header", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "header" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("header", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "header" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlHeader>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("header", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "header" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHeader(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlHeader>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("header", buildProps, children);
     }
 }
-
+public static partial class HtmlHeaderExtensions
+{
+}

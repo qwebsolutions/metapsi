@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML ins tag
+/// </summary>
 public partial class HtmlIns
 {
-}
 
+}
 public static partial class HtmlInsControl
 {
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIns(this HtmlBuilder b, Action<AttributesBuilder<HtmlIns>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlIns(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIns>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("ins", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIns(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlIns(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("ins", new Dictionary<string, string>(), children);
+        return b.Tag("ins", children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIns(this HtmlBuilder b, Action<AttributesBuilder<HtmlIns>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlIns(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIns>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("ins", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlIns(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlIns(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("ins", new Dictionary<string, string>(), children);
+        return b.Tag("ins", children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlIns(this LayoutBuilder b, Action<PropsBuilder<HtmlIns>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIns>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("ins", buildProps, children);
+        return b.Tag("ins", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlIns(this LayoutBuilder b, Action<PropsBuilder<HtmlIns>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIns>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("ins", buildProps, children);
+        return b.Tag("ins", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlIns(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlIns>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("ins", children);
+        return b.Tag("ins", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML ins tag </para>
+    /// Builds a "ins" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlIns(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("ins", children);
+        return b.Tag("ins", children);
+    }
+
+    /// <summary>
+    /// Builds a "ins" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlIns>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("ins", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "ins" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("ins", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "ins" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlIns>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("ins", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "ins" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIns(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlIns>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("ins", buildProps, children);
     }
 }
-
+public static partial class HtmlInsExtensions
+{
+}

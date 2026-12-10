@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML tbody tag
+/// </summary>
 public partial class HtmlTbody
 {
-}
 
+}
 public static partial class HtmlTbodyControl
 {
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTbody(this HtmlBuilder b, Action<AttributesBuilder<HtmlTbody>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTbody(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTbody>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("tbody", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTbody(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTbody(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("tbody", new Dictionary<string, string>(), children);
+        return b.Tag("tbody", children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTbody(this HtmlBuilder b, Action<AttributesBuilder<HtmlTbody>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTbody(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTbody>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("tbody", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTbody(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTbody(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("tbody", new Dictionary<string, string>(), children);
+        return b.Tag("tbody", children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTbody(this LayoutBuilder b, Action<PropsBuilder<HtmlTbody>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTbody>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("tbody", buildProps, children);
+        return b.Tag("tbody", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTbody(this LayoutBuilder b, Action<PropsBuilder<HtmlTbody>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTbody>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("tbody", buildProps, children);
+        return b.Tag("tbody", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTbody(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlTbody>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("tbody", children);
+        return b.Tag("tbody", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML tbody tag </para>
+    /// Builds a "tbody" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTbody(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("tbody", children);
+        return b.Tag("tbody", children);
+    }
+
+    /// <summary>
+    /// Builds a "tbody" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlTbody>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("tbody", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "tbody" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("tbody", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "tbody" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlTbody>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("tbody", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "tbody" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTbody(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlTbody>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("tbody", buildProps, children);
     }
 }
-
+public static partial class HtmlTbodyExtensions
+{
+}

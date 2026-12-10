@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML ul tag
+/// </summary>
 public partial class HtmlUl
 {
-}
 
+}
 public static partial class HtmlUlControl
 {
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlUl(this HtmlBuilder b, Action<AttributesBuilder<HtmlUl>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlUl(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlUl>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("ul", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlUl(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlUl(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("ul", new Dictionary<string, string>(), children);
+        return b.Tag("ul", children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlUl(this HtmlBuilder b, Action<AttributesBuilder<HtmlUl>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlUl(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlUl>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("ul", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlUl(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlUl(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("ul", new Dictionary<string, string>(), children);
+        return b.Tag("ul", children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlUl(this LayoutBuilder b, Action<PropsBuilder<HtmlUl>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlUl>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("ul", buildProps, children);
+        return b.Tag("ul", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlUl(this LayoutBuilder b, Action<PropsBuilder<HtmlUl>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlUl>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("ul", buildProps, children);
+        return b.Tag("ul", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlUl(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlUl>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("ul", children);
+        return b.Tag("ul", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML ul tag </para>
+    /// Builds a "ul" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlUl(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("ul", children);
+        return b.Tag("ul", children);
+    }
+
+    /// <summary>
+    /// Builds a "ul" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlUl>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("ul", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "ul" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("ul", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "ul" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlUl>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("ul", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "ul" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlUl(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlUl>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("ul", buildProps, children);
     }
 }
-
+public static partial class HtmlUlExtensions
+{
+}

@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML bdo tag
+/// </summary>
 public partial class HtmlBdo
 {
-}
 
+}
 public static partial class HtmlBdoControl
 {
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBdo(this HtmlBuilder b, Action<AttributesBuilder<HtmlBdo>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlBdo(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBdo>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("bdo", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBdo(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlBdo(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("bdo", new Dictionary<string, string>(), children);
+        return b.Tag("bdo", children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBdo(this HtmlBuilder b, Action<AttributesBuilder<HtmlBdo>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlBdo(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBdo>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("bdo", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlBdo(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlBdo(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("bdo", new Dictionary<string, string>(), children);
+        return b.Tag("bdo", children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlBdo(this LayoutBuilder b, Action<PropsBuilder<HtmlBdo>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBdo>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("bdo", buildProps, children);
+        return b.Tag("bdo", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlBdo(this LayoutBuilder b, Action<PropsBuilder<HtmlBdo>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlBdo>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("bdo", buildProps, children);
+        return b.Tag("bdo", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlBdo(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlBdo>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("bdo", children);
+        return b.Tag("bdo", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML bdo tag </para>
+    /// Builds a "bdo" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlBdo(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("bdo", children);
+        return b.Tag("bdo", children);
+    }
+
+    /// <summary>
+    /// Builds a "bdo" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlBdo>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("bdo", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "bdo" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("bdo", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "bdo" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlBdo>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("bdo", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "bdo" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlBdo(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlBdo>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("bdo", buildProps, children);
     }
 }
-
+public static partial class HtmlBdoExtensions
+{
+}

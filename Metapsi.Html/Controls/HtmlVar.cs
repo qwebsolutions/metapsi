@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML var tag
+/// </summary>
 public partial class HtmlVar
 {
-}
 
+}
 public static partial class HtmlVarControl
 {
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVar(this HtmlBuilder b, Action<AttributesBuilder<HtmlVar>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("var", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVar(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("var", new Dictionary<string, string>(), children);
+        return b.Tag("var", children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVar(this HtmlBuilder b, Action<AttributesBuilder<HtmlVar>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("var", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlVar(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("var", new Dictionary<string, string>(), children);
+        return b.Tag("var", children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlVar(this LayoutBuilder b, Action<PropsBuilder<HtmlVar>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("var", buildProps, children);
+        return b.Tag("var", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlVar(this LayoutBuilder b, Action<PropsBuilder<HtmlVar>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("var", buildProps, children);
+        return b.Tag("var", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlVar(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlVar>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("var", children);
+        return b.Tag("var", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML var tag </para>
+    /// Builds a "var" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlVar(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("var", children);
+        return b.Tag("var", children);
+    }
+
+    /// <summary>
+    /// Builds a "var" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlVar>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("var", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "var" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("var", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "var" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlVar>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("var", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "var" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlVar>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("var", buildProps, children);
     }
 }
-
+public static partial class HtmlVarExtensions
+{
+}

@@ -118,7 +118,7 @@ public class TestCustomElement : CustomElement<DataModel>
         return b.MakeStateWithEffects(b.NewObj<DataModel>());
     }
 
-    public override IRootControl OnRender(LayoutBuilder b, Var<DataModel> model)
+    public override IRootControl OnRender(ClientLayoutBuilder b, Var<DataModel> model)
     {
         b.Log("On render test custom");
         return Root(

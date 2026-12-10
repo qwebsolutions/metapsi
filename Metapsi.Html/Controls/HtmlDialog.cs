@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML dialog tag
+/// </summary>
 public partial class HtmlDialog
 {
-}
 
+}
 public static partial class HtmlDialogControl
 {
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDialog(this HtmlBuilder b, Action<AttributesBuilder<HtmlDialog>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDialog(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDialog>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("dialog", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDialog(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDialog(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("dialog", new Dictionary<string, string>(), children);
+        return b.Tag("dialog", children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDialog(this HtmlBuilder b, Action<AttributesBuilder<HtmlDialog>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDialog(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDialog>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("dialog", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDialog(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDialog(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("dialog", new Dictionary<string, string>(), children);
+        return b.Tag("dialog", children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDialog(this LayoutBuilder b, Action<PropsBuilder<HtmlDialog>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDialog>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dialog", buildProps, children);
+        return b.Tag("dialog", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDialog(this LayoutBuilder b, Action<PropsBuilder<HtmlDialog>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDialog>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("dialog", buildProps, children);
+        return b.Tag("dialog", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDialog(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDialog>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dialog", children);
+        return b.Tag("dialog", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML dialog tag </para>
+    /// Builds a "dialog" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDialog(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dialog", children);
+        return b.Tag("dialog", children);
+    }
+
+    /// <summary>
+    /// Builds a "dialog" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDialog>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dialog", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "dialog" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dialog", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dialog" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDialog>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("dialog", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dialog" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDialog(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDialog>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dialog", buildProps, children);
     }
 }
-
+public static partial class HtmlDialogExtensions
+{
+}

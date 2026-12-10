@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML del tag
+/// </summary>
 public partial class HtmlDel
 {
-}
 
+}
 public static partial class HtmlDelControl
 {
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDel(this HtmlBuilder b, Action<AttributesBuilder<HtmlDel>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDel(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDel>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("del", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDel(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDel(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("del", new Dictionary<string, string>(), children);
+        return b.Tag("del", children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDel(this HtmlBuilder b, Action<AttributesBuilder<HtmlDel>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDel(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDel>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("del", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDel(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDel(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("del", new Dictionary<string, string>(), children);
+        return b.Tag("del", children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDel(this LayoutBuilder b, Action<PropsBuilder<HtmlDel>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDel>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("del", buildProps, children);
+        return b.Tag("del", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDel(this LayoutBuilder b, Action<PropsBuilder<HtmlDel>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDel>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("del", buildProps, children);
+        return b.Tag("del", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDel(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDel>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("del", children);
+        return b.Tag("del", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML del tag </para>
+    /// Builds a "del" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDel(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("del", children);
+        return b.Tag("del", children);
+    }
+
+    /// <summary>
+    /// Builds a "del" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDel>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("del", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "del" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("del", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "del" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDel>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("del", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "del" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDel(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDel>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("del", buildProps, children);
     }
 }
-
+public static partial class HtmlDelExtensions
+{
+}

@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML article tag
+/// </summary>
 public partial class HtmlArticle
 {
-}
 
+}
 public static partial class HtmlArticleControl
 {
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlArticle(this HtmlBuilder b, Action<AttributesBuilder<HtmlArticle>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlArticle(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArticle>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("article", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlArticle(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlArticle(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("article", new Dictionary<string, string>(), children);
+        return b.Tag("article", children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlArticle(this HtmlBuilder b, Action<AttributesBuilder<HtmlArticle>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlArticle(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArticle>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("article", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlArticle(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlArticle(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("article", new Dictionary<string, string>(), children);
+        return b.Tag("article", children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlArticle(this LayoutBuilder b, Action<PropsBuilder<HtmlArticle>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArticle>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("article", buildProps, children);
+        return b.Tag("article", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlArticle(this LayoutBuilder b, Action<PropsBuilder<HtmlArticle>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArticle>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("article", buildProps, children);
+        return b.Tag("article", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlArticle(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlArticle>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("article", children);
+        return b.Tag("article", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML article tag </para>
+    /// Builds a "article" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlArticle(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("article", children);
+        return b.Tag("article", children);
+    }
+
+    /// <summary>
+    /// Builds a "article" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlArticle>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("article", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "article" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("article", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "article" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlArticle>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("article", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "article" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArticle(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlArticle>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("article", buildProps, children);
     }
 }
-
+public static partial class HtmlArticleExtensions
+{
+}

@@ -3,7 +3,7 @@ using Metapsi.Syntax;
 
 namespace Metapsi.Html;
 
-public static class HtmlImgExtensions
+public static partial class HtmlImgExtensions
 {
     public static void SetSrc(this AttributesBuilder<HtmlImg> b, string src)
     {

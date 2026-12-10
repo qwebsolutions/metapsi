@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML dd tag
+/// </summary>
 public partial class HtmlDd
 {
-}
 
+}
 public static partial class HtmlDdControl
 {
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDd(this HtmlBuilder b, Action<AttributesBuilder<HtmlDd>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDd(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDd>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("dd", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDd(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDd(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("dd", new Dictionary<string, string>(), children);
+        return b.Tag("dd", children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDd(this HtmlBuilder b, Action<AttributesBuilder<HtmlDd>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDd(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDd>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("dd", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDd(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDd(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("dd", new Dictionary<string, string>(), children);
+        return b.Tag("dd", children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDd(this LayoutBuilder b, Action<PropsBuilder<HtmlDd>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDd>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dd", buildProps, children);
+        return b.Tag("dd", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDd(this LayoutBuilder b, Action<PropsBuilder<HtmlDd>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDd>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("dd", buildProps, children);
+        return b.Tag("dd", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDd(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDd>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dd", children);
+        return b.Tag("dd", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML dd tag </para>
+    /// Builds a "dd" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDd(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("dd", children);
+        return b.Tag("dd", children);
+    }
+
+    /// <summary>
+    /// Builds a "dd" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDd>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dd", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "dd" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dd", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dd" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDd>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("dd", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dd" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDd>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("dd", buildProps, children);
     }
 }
-
+public static partial class HtmlDdExtensions
+{
+}

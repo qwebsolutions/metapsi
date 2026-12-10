@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML div tag
+/// </summary>
 public partial class HtmlDiv
 {
-}
 
+}
 public static partial class HtmlDivControl
 {
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDiv(this HtmlBuilder b, Action<AttributesBuilder<HtmlDiv>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDiv(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDiv>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("div", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDiv(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlDiv(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("div", new Dictionary<string, string>(), children);
+        return b.Tag("div", children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDiv(this HtmlBuilder b, Action<AttributesBuilder<HtmlDiv>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDiv(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDiv>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("div", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDiv(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlDiv(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("div", new Dictionary<string, string>(), children);
+        return b.Tag("div", children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDiv(this LayoutBuilder b, Action<PropsBuilder<HtmlDiv>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDiv>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("div", buildProps, children);
+        return b.Tag("div", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDiv(this LayoutBuilder b, Action<PropsBuilder<HtmlDiv>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlDiv>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("div", buildProps, children);
+        return b.Tag("div", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDiv(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDiv>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("div", children);
+        return b.Tag("div", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML div tag </para>
+    /// Builds a "div" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDiv(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("div", children);
+        return b.Tag("div", children);
+    }
+
+    /// <summary>
+    /// Builds a "div" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDiv>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("div", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "div" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("div", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "div" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDiv>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("div", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "div" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDiv(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlDiv>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("div", buildProps, children);
     }
 }
-
+public static partial class HtmlDivExtensions
+{
+}

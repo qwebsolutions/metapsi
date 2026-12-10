@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML rtc tag
+/// </summary>
 public partial class HtmlRtc
 {
-}
 
+}
 public static partial class HtmlRtcControl
 {
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, Action<AttributesBuilder<HtmlRtc>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("rtc", new Dictionary<string, string>(), children);
+        return b.Tag("rtc", children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, Action<AttributesBuilder<HtmlRtc>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("rtc", new Dictionary<string, string>(), children);
+        return b.Tag("rtc", children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, Action<PropsBuilder<HtmlRtc>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("rtc", buildProps, children);
+        return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, Action<PropsBuilder<HtmlRtc>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("rtc", buildProps, children);
+        return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlRtc>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("rtc", children);
+        return b.Tag("rtc", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("rtc", children);
+        return b.Tag("rtc", children);
+    }
+
+    /// <summary>
+    /// Builds a "rtc" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlRtc>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("rtc", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "rtc" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("rtc", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "rtc" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlRtc>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("rtc", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "rtc" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlRtc>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("rtc", buildProps, children);
     }
 }
-
+public static partial class HtmlRtcExtensions
+{
+}

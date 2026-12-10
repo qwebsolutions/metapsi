@@ -1,73 +1,114 @@
-using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML th tag
+/// </summary>
 public partial class HtmlTh
 {
-}
 
+}
 public static partial class HtmlThControl
 {
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, Action<AttributesBuilder<HtmlTh>> buildAttributes, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTh(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTh>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
     {
         return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, params IHtmlNode[] children)
+    public static Metapsi.Html.IHtmlNode HtmlTh(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
     {
-        return b.Tag("th", new Dictionary<string, string>(), children);
+        return b.Tag("th", children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, Action<AttributesBuilder<HtmlTh>> buildAttributes, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTh(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTh>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
         return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, List<IHtmlNode> children)
+    public static Metapsi.Html.IHtmlNode HtmlTh(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
     {
-        return b.Tag("th", new Dictionary<string, string>(), children);
+        return b.Tag("th", children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, Action<PropsBuilder<HtmlTh>> buildProps, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTh>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("th", buildProps, children);
+        return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, Action<PropsBuilder<HtmlTh>> buildProps, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTh>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
-        return b.H("th", buildProps, children);
+        return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlTh>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("th", children);
+        return b.Tag("th", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
-        return b.H("th", children);
+        return b.Tag("th", children);
+    }
+
+    /// <summary>
+    /// Builds a "th" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlTh>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("th", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "th" node in a shared (server or client) layout
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("th", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "th" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlTh>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag("th", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "th" node
+    /// </summary>
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTh(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlTh>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    {
+        return b.Tag("th", buildProps, children);
     }
 }
-
+public static partial class HtmlThExtensions
+{
+}
