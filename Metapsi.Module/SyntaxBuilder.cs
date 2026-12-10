@@ -162,24 +162,24 @@ namespace Metapsi.Syntax
             return b.ModuleBuilder.Const(constant);
         }
 
-        /// <summary>
-        /// Add or reuse a module-wide constant. Use specified name
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="constant"></param>
-        /// <param name="name"></param>
-        /// <returns></returns>
-        public static Var<T> Const<T>(this ISyntaxBuilder b, T constant, string name)
-        {
-            var outConst = b.Const(constant);
-            (outConst as IClientVar).Name = name;
-            return outConst;
-        }
+        ///// <summary>
+        ///// Add or reuse a module-wide constant. Use specified name
+        ///// </summary>
+        ///// <typeparam name="T"></typeparam>
+        ///// <param name="constant"></param>
+        ///// <param name="name"></param>
+        ///// <returns></returns>
+        //public static Var<T> Const<T>(this ISyntaxBuilder b, T constant, string name)
+        //{
+        //    var outConst = b.Const(constant);
+        //    (outConst as IClientVar).Name = name;
+        //    return outConst;
+        //}
 
-        public static Var<T> As<T>(this IVariable variable)
-        {
-            return new ClientVar<T>((variable as IClientVar).Name);
-        }
+        //public static Var<T> As<T>(this IVariable variable)
+        //{
+        //    return new ClientVar<T>((variable as IClientVar).Name);
+        //}
 
         /// <summary>
         /// Creates a new object of type T, initialized from obj

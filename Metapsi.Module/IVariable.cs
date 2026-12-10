@@ -29,10 +29,13 @@ namespace Metapsi.Syntax
         {
             return base.GetHashCode();
         }
+
+        public abstract Var<T> As<T>();
     }
 
-    public class Var<T> : IVariable
+    public abstract class Var<T> : IVariable
     {
+        
     }
 
     internal interface IClientVar
@@ -40,7 +43,7 @@ namespace Metapsi.Syntax
         string Name { get; set; }
     }
 
-    internal class ClientVar<T> : Var<T>, IClientVar
+    public class ClientVar<T> : Var<T>, IClientVar
     {
         public ClientVar() { }
 
@@ -65,6 +68,10 @@ namespace Metapsi.Syntax
         internal Type Type => typeof(T);
         internal AssignmentNode AssignmentNode { get; set; }
 
+        public override Var<TOther> As<TOther>()
+        {
+            return new ClientVar<TOther>(this.Name);
+        }
     }
 }
 

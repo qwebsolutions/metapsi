@@ -65,10 +65,12 @@ public static class ClientSideAlsoPage
             //    new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             //    (HtmlBuilder b, Var<ClientSideOnlyArea.Message> message) => string.Empty) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
             //(ClientSideOnlyArea.ClientSideViewSS(b, new ServerVar<ClientSideOnlyArea.Model>(model.ClientModel)) as ServerVar<IVNode>).ServerSideValue as IHtmlNode,
-
-            b.Layout(b=> b.ClientSide(
-                    model.ClientModel,
-                    ClientSideOnlyArea.SharedView)),
+            b.Layout(b=>b.Shared<TestSharedApp, TestSharedApp.Model>(b.Const(new TestSharedApp.Model()))),
+            b.Layout(b => b.ClientApp<TestClientApp, TestClientApp.Model>(b.Const(new TestClientApp.Model()))),
+            //b.Layout(
+            //    b=> b.ClientSide(
+            //        model.ClientModel,
+            //        ClientSideOnlyArea.SharedView)),
             b.HtmlA(
                 b =>
                 {
@@ -123,5 +125,60 @@ public static class ClientSideAlsoPage
         //return Hyperapp(
         //    b, 
         //    model,view, subscriptions);
+    }
+}
+
+
+public class TestSharedApp : SharedApp<TestSharedApp.Model>
+{
+    public override Var<IVNode> Layout(ILayoutBuilder b, Var<Model> model)
+    {
+        return b.HtmlDiv(
+            b.HtmlTextarea(
+                b =>
+                {
+                    b.Either(
+                        b =>
+                        {
+                            b.SetAttribute("value", b.Get(model, x => x.Text));
+                        },
+                        b =>
+                        {
+                            b.BindTo(model, x => x.Text);
+                        });
+                }),
+            b.Text(b.Get(model, x => x.Text)));
+    }
+
+    public class Model
+    {
+        public string Text { get; set; } = "Server set";
+    }
+}
+
+public class TestClientApp : ClientApp<TestClientApp.Model>
+{
+    public override Var<IVNode> Layout(ClientLayoutBuilder b, Var<Model> model)
+    {
+        return b.HtmlDiv(
+            b.HtmlTextarea(
+                b =>
+                {
+                    b.Either(
+                        b =>
+                        {
+                            b.SetAttribute("value", b.Get(model, x => x.Text));
+                        },
+                        b =>
+                        {
+                            b.BindTo(model, x => x.Text);
+                        });
+                }),
+            b.Text(b.Get(model, x => x.Text)));
+    }
+
+    public class Model
+    {
+        public string Text { get; set; } = "Server set";
     }
 }

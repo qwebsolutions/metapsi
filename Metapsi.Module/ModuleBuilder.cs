@@ -243,7 +243,27 @@ namespace Metapsi.Syntax
             return this.AddFunction<Action>(b, functionName);
         }
 
+        public Var<Action<TInput1>> AddFunction<TInput1>(string functionName, Action<SyntaxBuilder, Var<TInput1>> b)
+        {
+            return this.AddFunction<Action<TInput1>>(b, functionName);
+        }
+
+        public Var<Action<TInput1, TInput2>> AddFunction<TInput1, TInput2>(string functionName, Action<SyntaxBuilder, Var<TInput1>, Var<TInput2>> b)
+        {
+            return this.AddFunction<Action<TInput1, TInput2>>(b, functionName);
+        }
+
         public Var<Func<TResult>> AddFunction<TResult>(string functionName, Func<SyntaxBuilder, Var<TResult>> b)
+        {
+            return this.AddFunction<Func<TResult>>(b, functionName);
+        }
+
+        public Var<Func<TResult>> AddFunction<TInput, TResult>(string functionName, Func<SyntaxBuilder, Var<TInput>, Var<TResult>> b)
+        {
+            return this.AddFunction<Func<TResult>>(b, functionName);
+        }
+
+        public Var<Func<TResult>> AddFunction<TInput1, TInput2, TResult>(string functionName, Func<SyntaxBuilder, Var<TInput1>, Var<TInput2>, Var<TResult>> b)
         {
             return this.AddFunction<Func<TResult>>(b, functionName);
         }

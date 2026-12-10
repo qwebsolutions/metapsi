@@ -128,6 +128,8 @@ public class Program
                         b.Alert("TEST!");
                     });
             })));
+        WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<TestSharedApp>());
+        WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<TestClientApp>());
 
         var webApp = builder.Build();
         webApp.Urls.Add("http://localhost:5000");

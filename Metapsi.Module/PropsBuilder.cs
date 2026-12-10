@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 namespace Metapsi.Syntax
 {
     public class PropsBuilder<TProps> :
-        Var<TProps>,
+        ClientVar<TProps>,
         IObjBuilder,
         IHtmlPropsBuilder,
         IHtmlPropsBuilder<TProps>,
@@ -23,13 +23,12 @@ namespace Metapsi.Syntax
             this.moduleBuilder = moduleBuilder;
             this.nodes = nodes;
             this.Props = var.As<TProps>();
-            (this as IClientVar).Name = (var as IClientVar).Name;
+            this.Name = (var as IClientVar).Name;
         }
 
         ModuleBuilder ISyntaxBuilder.ModuleBuilder => this.moduleBuilder;
 
         public Var<TProps> Props { get; set; }
-        string IClientVar.Name { get; set; }
 
         public string ResolvePath(IResource resource)
         {

@@ -49,9 +49,11 @@ internal static class RequiredDependenciesExtension
     }
 }
 
-public class ServerLayoutBuilder : ILayoutBuilder
+public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDependencyRequirements
 {
     public readonly HtmlBuilder HtmlBuilder;
+
+    public IReadOnlyList<IDependency> RequiredDependencies => HtmlBuilder.RequiredDependencies;
 
     public ServerLayoutBuilder(HtmlBuilder htmlBuilder)
     {
@@ -176,6 +178,11 @@ public class ServerLayoutBuilder : ILayoutBuilder
     Var<TResult> IIfExpressionBuilder<ILayoutBuilder>.If<TResult>(Var<bool> check, Func<ILayoutBuilder, Var<TResult>> ifTrue, Func<ILayoutBuilder, Var<TResult>> ifFalse)
     {
         return this.If(check, ifTrue, ifFalse);
+    }
+
+    public void Require(IDependency dependency)
+    {
+        this.HtmlBuilder.Require(dependency);
     }
 }
 

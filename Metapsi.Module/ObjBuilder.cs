@@ -22,7 +22,7 @@ namespace Metapsi.Syntax
     /// Wraps a specific object for property and method access. Does not allow creating new blocks (branching, loops)
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public class ObjBuilder<T> : Var<T>, IObjBuilder, IClientVar
+    public class ObjBuilder<T> : ClientVar<T>, IObjBuilder, IClientVar
     {
         private readonly ModuleBuilder moduleBuilder;
         private readonly List<SyntaxNode> nodes;
@@ -31,12 +31,11 @@ namespace Metapsi.Syntax
         {
             this.moduleBuilder = moduleBuilder;
             this.nodes = nodes;
-            (this as IClientVar).Name = (var as IClientVar).Name;
+            this.Name = (var as IClientVar).Name;
         }
 
         ModuleBuilder ISyntaxBuilder.ModuleBuilder => this.moduleBuilder;
 
-        string IClientVar.Name { get; set; }
 
         public ObjBuilder<TOut> Call<TOut>(string methodName, Var<CallArguments> args)
         {
