@@ -102,16 +102,16 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
         var serverPropertyVar = property as ServerVar<string>;
         if (serverPropertyVar == null)
         {
-            throw new Exception($"CssBuilder only works with {nameof(ServerVar<string>)}");
+            throw new Exception($"AttributesBuilder only works with {nameof(ServerVar<string>)}");
         }
 
         var serverValueVar = value as ServerVar<string>;
         if (serverValueVar == null)
         {
-            throw new Exception($"CssBuilder only works with {nameof(ServerVar<string>)}");
+            throw new Exception($"AttributesBuilder only works with {nameof(ServerVar<string>)}");
         }
 
-        this.AddStyle(property, value);
+        this.AddStyle(serverPropertyVar.ServerSideValue, serverValueVar.ServerSideValue);
     }
 
     //public void AddStyle(string property, Var<string> value)
