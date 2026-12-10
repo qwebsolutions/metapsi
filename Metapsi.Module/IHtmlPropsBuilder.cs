@@ -21,13 +21,16 @@ namespace Metapsi
         /// <param name="value">The value</param>
         void SetAttribute(Var<string> attribute, Var<string> value);
         void SetAttribute(Var<string> attribute, Var<bool> value);
+        void SetAttribute(Var<string> attribute, Var<int> value);
 
-        ///// <summary>
-        ///// Sets boolean attribute
-        ///// <para>Note that boolean attributes have no 'false' value. If they exist, they are true</para>
-        ///// </summary>
-        ///// <param name="attribute">The attribute to enable</param>
-        //void SetAttribute(string attribute);
+        void SetAttribute(string attribute, string value);
+        void SetAttribute(string attribute, bool value);
+        /// <summary>
+        /// Sets boolean attribute to true
+        /// </summary>
+        /// <param name="attribute"></param>
+        void SetAttribute(string attribute);
+        void SetAttribute(string attribute, int value);
 
         void AddClass(string className);
 

@@ -117,30 +117,12 @@ namespace Metapsi.Syntax
 
             currentStyle = this.GetProperty<object>(this.Props, "style");
             this.SetProperty(currentStyle, property, value);
-
-            //this.Call<ISyntaxBuilder, object, string, string>(AddStyle, this.Props.As<object>(), property, value);
         }
-
-        //private static void AddStyle(ISyntaxBuilder b, Var<object> props, Var<string> property, Var<string> value)
-        //{
-        //    var currentStyle = b.GetProperty<object>(props, "style");
-        //    b.If(
-        //        b.Not(b.HasObject(currentStyle)),
-        //        b =>
-        //        {
-        //            b.SetProperty(props, b.Const("style"), b.NewObj<object>());
-        //        });
-
-        //    currentStyle = b.GetProperty<object>(props, "style");
-        //    b.SetProperty(currentStyle, property, value);
-        //}
-
 
         public void SetProperty<T>(Var<string> propertyName, Var<T> value)
         {
             this.SetProperty(this.Props, propertyName, value);
         }
-
 
         void ISyntaxBuilder.AddSyntaxNode(SyntaxNode syntaxNode)
         {
@@ -212,9 +194,34 @@ namespace Metapsi.Syntax
             this.SetProperty(this.Props, attribute, value);
         }
 
+        public void SetAttribute(string attribute, string value)
+        {
+            this.SetAttribute(this.Const(attribute), this.Const(value));
+        }
+
         public void SetAttribute(Var<string> attribute, Var<bool> value)
         {
             this.SetProperty(this.Props, attribute, value);
+        }
+
+        public void SetAttribute(string attribute, bool value)
+        {
+            this.SetAttribute(this.Const(attribute), this.Const(value));
+        }
+
+        public void SetAttribute(string attribute)
+        {
+            this.SetAttribute(this.Const(attribute), this.Const(true));
+        }
+
+        public void SetAttribute(Var<string> attribute, Var<int> value)
+        {
+            this.SetProperty(this.Props, attribute, value);
+        }
+
+        public void SetAttribute(string attribute, int value)
+        {
+            this.SetAttribute(this.Const(attribute), this.Const(value));
         }
 
         public Var<T> Const<T>(T value)

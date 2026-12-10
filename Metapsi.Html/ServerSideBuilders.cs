@@ -88,13 +88,6 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
         this.AddStyle(property, (value as ServerVar<string>).ServerSideValue);
     }
 
-    //public IHtmlPropsBuilder<TElement> ForElement<TElement>()
-    //{
-    //    return new AttributesBuilder<TElement>(this.dependencies, this.resourceResolver)
-    //    {
-    //    };
-    //}
-
     /// <summary>
     /// Sets attribute to value
     /// </summary>
@@ -124,6 +117,19 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
         this.attributes[attributeName] = "";
     }
 
+    public void SetAttribute(string attributeName, int value)
+    {
+        if (!HtmlTag.IsValidAttributeName(attributeName))
+        {
+            throw new ArgumentException($"Invalid attribute name '{attributeName}'", nameof(attributeName));
+        }
+        this.attributes[attributeName] = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    public void SetAttribute(string attributeName, bool value)
+    {
+        this.SetAttribute(attributeName);
+    }
 
     private T GetValue<T>(Var<T> fromVariable)
     {
@@ -179,6 +185,12 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
     public void SetAttribute(Var<string> attribute, Var<string> value)
     {
         this.SetAttribute(GetValue(attribute), GetValue(value));
+    }
+
+    public void SetAttribute(Var<string> attribute, Var<int> value)
+    {
+        var intValue = GetValue(value);
+        this.SetAttribute(GetValue(attribute), intValue);
     }
 
     public void SetAttribute(Var<string> attribute, Var<bool> value)
