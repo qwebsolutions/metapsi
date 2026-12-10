@@ -1,6 +1,6 @@
-﻿using System;
+﻿using Metapsi.Syntax;
+using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 
 namespace Metapsi.Html;
@@ -93,6 +93,23 @@ public class CssBuilder : IStyleBuilder, ICanRequestResourcePath
         }
 
         Rule.Declarations[property] = value;
+    }
+
+    public void AddStyle(Var<string> property, Var<string> value)
+    {
+        var serverPropertyVar = property as ServerVar<string>;
+        if (serverPropertyVar == null)
+        {
+            throw new Exception($"CssBuilder only works with {nameof(ServerVar<string>)}");
+        }
+
+        var serverValueVar = value as ServerVar<string>;
+        if (serverValueVar == null)
+        {
+            throw new Exception($"CssBuilder only works with {nameof(ServerVar<string>)}");
+        }
+
+        this.AddStyle(serverPropertyVar, serverValueVar);
     }
 
     public void AddRule(string prelude, System.Action<CssBuilder> builder)

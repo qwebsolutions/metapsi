@@ -10,6 +10,7 @@ namespace Metapsi
         /// <param name="property"></param>
         /// <param name="value"></param>
         public void AddStyle(string property, string value);
+        public void AddStyle(Var<string> property, Var<string> value);
     }
 
     public interface IHtmlPropsBuilder : IStyleBuilder, ICanRequireDependency, IConstBuilder, ILambdaExpressionBuilder, INullCheckBuilder
@@ -33,8 +34,7 @@ namespace Metapsi
         void SetAttribute(string attribute, int value);
 
         void AddClass(string className);
-
-        void AddStyle(string property, Var<string> value);
+        void AddClass(Var<string> className);
     }
 
     public interface IHtmlPropsBuilder<T> : IHtmlPropsBuilder
@@ -49,18 +49,33 @@ namespace Metapsi
             b.SetAttribute(b.Const(attribute), value);
         }
 
-        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, string value)
+        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<bool> value)
         {
-            b.SetAttribute(attribute, b.Const(value));
+            b.SetAttribute(b.Const(attribute), value);
         }
 
-        /// <summary>
-        /// Sets boolean attribute
-        /// </summary>
-        /// <param name="name"></param>
-        public static void SetAttribute(this IHtmlPropsBuilder b, string name)
+        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<int> value)
         {
-            b.SetAttribute(b.Const(name), b.Const(true));
+            b.SetAttribute(b.Const(attribute), value);
         }
+
+        //public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<string> value)
+        //{
+        //    b.SetAttribute(b.Const(attribute), value);
+        //}
+
+        //public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, string value)
+        //{
+        //    b.SetAttribute(attribute, b.Const(value));
+        //}
+
+        ///// <summary>
+        ///// Sets boolean attribute
+        ///// </summary>
+        ///// <param name="name"></param>
+        //public static void SetAttribute(this IHtmlPropsBuilder b, string name)
+        //{
+        //    b.SetAttribute(b.Const(name), b.Const(true));
+        //}
     }
 }

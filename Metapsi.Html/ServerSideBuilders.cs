@@ -64,13 +64,27 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 
     public void AddClass(string className)
     {
-        string previousClass = "";
+        className = className.Trim();
         if (this.attributes.ContainsKey("class"))
         {
-            previousClass = this.attributes["class"];
+            var previousClass = this.attributes["class"];
+            this.attributes["class"] = previousClass + " " + className;
+        }
+        else
+        {
+            this.attributes["class"] = className;
+        }
+    }
+
+    public void AddClass(Var<string> className)
+    {
+        var serverClassVar = className as ServerVar<string>;
+        if (serverClassVar == null)
+        {
+            throw new Exception($"{nameof(AttributesBuilder)}.{nameof(AddClass)} only works with {nameof(ServerVar<string>)}");
         }
 
-        this.SetAttribute("class", previousClass + " " + className);
+        this.AddClass(serverClassVar.ServerSideValue);
     }
 
     public void AddStyle(string property, string value)
@@ -83,10 +97,27 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
         this.attributes["style"] = string.Join(";", this.styles.Select(x => $"{x.Key}:{x.Value}"));
     }
 
-    public void AddStyle(string property, Var<string> value)
+    public void AddStyle(Var<string> property, Var<string> value)
     {
-        this.AddStyle(property, (value as ServerVar<string>).ServerSideValue);
+        var serverPropertyVar = property as ServerVar<string>;
+        if (serverPropertyVar == null)
+        {
+            throw new Exception($"CssBuilder only works with {nameof(ServerVar<string>)}");
+        }
+
+        var serverValueVar = value as ServerVar<string>;
+        if (serverValueVar == null)
+        {
+            throw new Exception($"CssBuilder only works with {nameof(ServerVar<string>)}");
+        }
+
+        this.AddStyle(property, value);
     }
+
+    //public void AddStyle(string property, Var<string> value)
+    //{
+    //    this.AddStyle(property, (value as ServerVar<string>).ServerSideValue);
+    //}
 
     /// <summary>
     /// Sets attribute to value
@@ -123,6 +154,10 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
         if (value)
         {
             this.SetAttribute(attributeName);
+        }
+        else
+        {
+            this.attributes.Remove(attributeName);
         }
     }
 
