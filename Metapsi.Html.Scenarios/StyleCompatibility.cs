@@ -129,8 +129,8 @@ public static class StyleCompatibility
                     b => { },
                     b =>
                     {
-                        b.AddStyle("color", "red");
-                        b.AddStyle("font-weight", "700");
+                        //b.AddStyle("color", "red");
+                        //b.AddStyle("font-weight", "700");
                     }));
                 b.BodyAppend(
                     b.Hyperapp(

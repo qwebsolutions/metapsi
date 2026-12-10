@@ -158,7 +158,7 @@ public static class ClientSideOnlyArea
     //    return b.Get(value, x => !x);
     //}
 
-    public static string SkeletonClass(CssBuilder b)
+    public static string SkeletonClass(StylesheetBuilder b)
     {
         const string className = "skeleton";
 
@@ -216,13 +216,12 @@ public static class ClientSideOnlyArea
                                     },
                                     b.Either(
                                         b => b.HtmlDiv(
-                                                b=>
+                                                b =>
                                                 {
                                                     b.AddClass(SkeletonClass);
                                                 },
                                                 b.Text("This works!")),
-                                        b=> b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt)))
-                                        )),
+                                        b => b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt))))),
                                 b.HtmlSpan(b.Text(b.Get(message, x => x.Text))));
                         }))),
             b.Optional(

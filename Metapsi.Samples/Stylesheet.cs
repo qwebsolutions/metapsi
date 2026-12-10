@@ -7,7 +7,7 @@ namespace Metapsi.Samples;
 
 public class Stylesheet
 {
-    public static void DefaultText(CssBuilder b)
+    public static void DefaultText(StylesheetBuilder b)
     {
         b.AddRule("body", b =>
         {
@@ -25,7 +25,7 @@ public class Stylesheet
         });
     }
 
-    public static string Panel(CssBuilder b)
+    public static string Panel(StylesheetBuilder b)
     {
         var className = "metapsi-sample-panel";
 
@@ -40,7 +40,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string Explainer(CssBuilder b)
+    public static string Explainer(StylesheetBuilder b)
     {
         var className = "metapsi-sample-explainer";
 
@@ -52,7 +52,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string PageNote(CssBuilder b)
+    public static string PageNote(StylesheetBuilder b)
     {
         var className = "metapsi-sample-page-note";
 
@@ -64,7 +64,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string Link(CssBuilder b)
+    public static string Link(StylesheetBuilder b)
     {
         var className = "metapsi-sample-link";
 
@@ -87,7 +87,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string MessageBoard(CssBuilder b)
+    public static string MessageBoard(StylesheetBuilder b)
     {
         var className = "metapsi-sample-message-board";
 
@@ -100,7 +100,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string Messages(CssBuilder b)
+    public static string Messages(StylesheetBuilder b)
     {
         var className = "metapsi-sample-messages";
 
@@ -127,7 +127,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string EmptyState(CssBuilder b)
+    public static string EmptyState(StylesheetBuilder b)
     {
         var className = "metapsi-sample-empty-state";
 
@@ -142,7 +142,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string MessageTime(CssBuilder b)
+    public static string MessageTime(StylesheetBuilder b)
     {
         var className = "metapsi-sample-message-time";
 
@@ -154,7 +154,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string Input(CssBuilder b)
+    public static string Input(StylesheetBuilder b)
     {
         var className = "metapsi-sample-input";
 
@@ -179,7 +179,7 @@ public class Stylesheet
         return className;
     }
 
-    public static string Button(CssBuilder b)
+    public static string Button(StylesheetBuilder b)
     {
         var className = "metapsi-sample-button";
 

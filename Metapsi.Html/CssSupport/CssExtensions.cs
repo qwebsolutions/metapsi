@@ -1,24 +1,25 @@
 ﻿using System;
-using System.Linq;
 
 namespace Metapsi.Html;
 
 public static class CssExtensions
 {
-    //public static IHtmlNode CssFileReference(this HtmlBuilder b, CssFile cssFile)
-    //{
-    //    var tracker = CssTrackerNode.Get(b);
-    //    if (tracker != null)
-    //    {
-    //        tracker.ExternalFragmentIds.AddRange(cssFile.Fragments.Select(x => x.DependencyId));
-    //    }
+    public static IHtmlNode HtmlStyle(this HtmlBuilder b, Action<IHtmlPropsBuilder> setAttributes, Action<StylesheetBuilder> addCss)
+    {
+        var builder = new StylesheetBuilder(b.ResourceResolver);
+        addCss(builder);
+        return b.HtmlStyle(new CssNode { Rules = builder.Rule.NestedRules });
+    }
 
-    //    var path = b.ResolvePath(cssFile);
-    //    return b.HtmlLink(
-    //        b =>
-    //        {
-    //            b.SetRel("stylesheet");
-    //            b.SetHref(path);
-    //        });
-    //}
+    public static CssFile Add(this CssFile cssFile, System.Action<StylesheetBuilder> buildFragment)
+    {
+        cssFile.Add(new CssFragment(buildFragment));
+        return cssFile;
+    }
+
+    public static CssFile Add(this CssFile cssFile, System.Func<StylesheetBuilder, string> buildFragment)
+    {
+        cssFile.Add(new CssFragment(buildFragment));
+        return cssFile;
+    }
 }

@@ -42,7 +42,7 @@ public static class MetapsiResult
         return Js(build, Default.ToJavaScriptOptions);
     }
 
-    public static IResult Css(System.Action<CssBuilder> build, ToCssOptions toCssOptions)
+    public static IResult Css(System.Action<StylesheetBuilder> build, ToCssOptions toCssOptions)
     {
         if (toCssOptions == null)
         {
@@ -51,7 +51,7 @@ public static class MetapsiResult
         return new MetapsiCssBuilderResult(build, toCssOptions);
     }
 
-    public static IResult Css(System.Action<CssBuilder> build)
+    public static IResult Css(System.Action<StylesheetBuilder> build)
     {
         return Css(build, Default.ToCssOptions);
     }
@@ -99,10 +99,10 @@ internal class MetapsiJsBuilderResult: IResult
 
 internal class MetapsiCssBuilderResult : IResult
 {
-    private readonly Action<CssBuilder> build;
+    private readonly Action<StylesheetBuilder> build;
     private readonly ToCssOptions toCssOptions;
 
-    public MetapsiCssBuilderResult(System.Action<CssBuilder> build, ToCssOptions toCssOptions)
+    public MetapsiCssBuilderResult(System.Action<StylesheetBuilder> build, ToCssOptions toCssOptions)
     {
         this.build = build;
         this.toCssOptions = toCssOptions;
@@ -112,6 +112,6 @@ internal class MetapsiCssBuilderResult : IResult
     {
         var resolver = httpContext.GetResourceResolver();
         httpContext.Response.ContentType = "text/css; charset=UTF-8";
-        await httpContext.Response.WriteAsync(CssBuilder.GetCss(this.build, resolver, this.toCssOptions));
+        await httpContext.Response.WriteAsync(StylesheetBuilder.GetCss(this.build, resolver, this.toCssOptions));
     }
 }

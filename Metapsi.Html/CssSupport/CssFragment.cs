@@ -26,9 +26,9 @@ internal sealed class IdentityRepository : IResourceRepository
 public class CssFragment : IDependency, IInlineImport
 {
     public string DependencyId { get; }
-    public Action<CssBuilder> Builder { get; }
+    public Action<StylesheetBuilder> Builder { get; }
 
-    public CssFragment(string fragmentId, Action<CssBuilder> builder)
+    public CssFragment(string fragmentId, Action<StylesheetBuilder> builder)
     {
         if (string.IsNullOrEmpty(fragmentId))
             throw new ArgumentNullException(nameof(fragmentId));
@@ -40,21 +40,21 @@ public class CssFragment : IDependency, IInlineImport
         this.Builder = builder;
     }
 
-    public CssFragment(Func<CssBuilder, string> builder)
+    public CssFragment(Func<StylesheetBuilder, string> builder)
     {
         if (builder == null)
             throw new ArgumentNullException(nameof(builder));
-        this.DependencyId = builder(new CssBuilder(IdentityResolver.Instance));
-        this.Builder = (CssBuilder b) => builder(b);
+        this.DependencyId = builder(new StylesheetBuilder(IdentityResolver.Instance));
+        this.Builder = (StylesheetBuilder b) => builder(b);
     }
 
-    public CssFragment(Action<CssBuilder> builder)
+    public CssFragment(Action<StylesheetBuilder> builder)
     {
         if (builder == null)
             throw new ArgumentNullException(nameof(builder));
         this.Builder = builder;
 
-        CssBuilder cssBuilder = new CssBuilder(IdentityResolver.Instance);
+        StylesheetBuilder cssBuilder = new StylesheetBuilder(IdentityResolver.Instance);
         builder(cssBuilder);
         var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
         this.DependencyId = WebResourceBuilder.Hash(outRule);
@@ -64,44 +64,24 @@ public class CssFragment : IDependency, IInlineImport
     {
         b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
     }
-
-    //public void Import(HtmlBuilder b)
-    //{
-    //    b.HeadAppend()
-    //    var tracker = CssTrackerNode.Get(b);
-
-    //    // Already provided by a file linked earlier (or by an explicit CssFileReference): nothing to do.
-    //    if (tracker.ExternalFragmentIds.Contains(this.DependencyId))
-    //        return;
-
-    //    if (b.ResourceResolver.TryResolveDependencyResource(this.DependencyId, out var resource))
-    //    {
-    //        tracker.ExternalFragmentIds.AddRange(resource.ResolvesDependencyIds);
-    //        var path = b.ResolvePath(resource);
-    //        b.HeadAppend(b.HtmlLink(l => { l.SetRel("stylesheet"); l.SetHref(path); }));
-    //        return;
-    //    }
-
-    //    tracker.RequiredFragments.Add(this);
-    //}
 }
 
 public static class CssFragmentExtensions
 {
-    public static void Require(this ICanRequireDependency b, System.Action<CssBuilder> build)
+    public static void Require(this ICanRequireDependency b, System.Action<StylesheetBuilder> build)
     {
         var fragment = new CssFragment(build);
         b.Require(fragment);
     }
 
-    public static string Require(this ICanRequireDependency b, System.Func<CssBuilder, string> build)
+    public static string Require(this ICanRequireDependency b, System.Func<StylesheetBuilder, string> build)
     {
         var fragment = new CssFragment(build);
         b.Require(fragment);
         return fragment.DependencyId;
     }
 
-    public static void AddClass(this IHtmlPropsBuilder b, System.Func<CssBuilder, string> build)
+    public static void AddClass(this IHtmlPropsBuilder b, System.Func<StylesheetBuilder, string> build)
     {
         b.AddClass(b.Require(build));
     }

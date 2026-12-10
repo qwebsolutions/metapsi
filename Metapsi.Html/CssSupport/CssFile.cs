@@ -47,7 +47,7 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
 
     public string ToCss(IResourceResolver resourceResolver, ToCssOptions toCssOptions = null)
     {
-        CssBuilder cssBuilder = new CssBuilder(resourceResolver);
+        StylesheetBuilder cssBuilder = new StylesheetBuilder(resourceResolver);
         foreach (var cssFragment in Fragments)
         {
             cssFragment.Builder(cssBuilder);
@@ -59,15 +59,5 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
 
 public static class CssFileExtensions
 {
-    public static CssFile Add(this CssFile cssFile, System.Action<CssBuilder> buildFragment)
-    {
-        cssFile.Add(new CssFragment(buildFragment));
-        return cssFile;
-    }
 
-    public static CssFile Add(this CssFile cssFile, System.Func<CssBuilder, string> buildFragment)
-    {
-        cssFile.Add(new CssFragment(buildFragment));
-        return cssFile;
-    }
 }

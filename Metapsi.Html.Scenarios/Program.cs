@@ -133,7 +133,7 @@ public class TestCustomElement : CustomElement<DataModel>
 
 public static class Program
 {
-    public static string Style1(CssBuilder cssBuilder)
+    public static string Style1(StylesheetBuilder cssBuilder)
     {
         string className = "test-class";
         cssBuilder.AddRule(
@@ -145,7 +145,7 @@ public static class Program
         return className;
     }
 
-    public static void Style2(CssBuilder cssBuilder)
+    public static void Style2(StylesheetBuilder cssBuilder)
     {
         cssBuilder.AddRule(
             ".test-class",
