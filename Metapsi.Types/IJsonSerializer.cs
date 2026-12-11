@@ -36,3 +36,4 @@ public static class JsonSerializerExtensions
         return value == null ? default : (T)value;
     }
 }
+

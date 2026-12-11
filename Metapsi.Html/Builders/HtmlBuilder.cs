@@ -6,11 +6,6 @@ using System.Reflection;
 
 namespace Metapsi.Html;
 
-public class HtmlAttributes : Dictionary<string, string>
-{
-
-}
-
 public interface IInlineImport
 {
     void Import(HtmlBuilder b);
