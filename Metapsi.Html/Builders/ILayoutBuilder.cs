@@ -6,7 +6,7 @@ namespace Metapsi.Html;
 
 public interface IVNode { }
 
-public interface ILayoutBuilder : ITransformationsBuilder<ILayoutBuilder>
+public interface ILayoutBuilder : ITransformationsBuilder<ILayoutBuilder>, ICanRequireDependency
 {
     Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children);
     Var<IVNode> Text(Var<string> text);
