@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Xml.Linq;
 
 namespace Metapsi.Html;
 
@@ -55,12 +56,10 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     private HtmlBuilder(IResourceResolver resourceResolver)
     {
         this.Document = new HtmlDocument();
-        //this.DependencyResolver = new DependencyResolver(this);
         this.ResourceResolver = resourceResolver;
     }
 
     public IResourceResolver ResourceResolver { get; private set; }
-    //public IDependencyResolver DependencyResolver { get; private set; }
 
     public string ResolvePath(IResource resource)
     {
@@ -77,6 +76,35 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     }
 
     public IReadOnlyList<IDependency> RequiredDependencies => requiredDependenciesTracker.RequiredDependencies;
+
+    /// <summary>
+    /// Adds children to head tag if they don't already exist
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="nodes"></param>
+    public void HeadAppend(params IHtmlNode[] nodes)
+    {
+        foreach (var node in nodes)
+        {
+            if (!this.Document.Head.Children.Any(x => x.IsEquivalentTo(node)))
+            {
+                this.Document.Head.AddChild(node);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Adds children to the body tag
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="nodes"></param>
+    public void BodyAppend(params IHtmlNode[] nodes)
+    {
+        foreach (var node in nodes)
+        {
+            this.Document.Body.AddChild(node);
+        }
+    }
 
     public static HtmlDocument FromDefault(IResourceResolver resourceResolver, Action<HtmlBuilder> build)
     {
@@ -194,9 +222,24 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         }
     }
 
+    public IHtmlNode Tag<TTag>(string tagName, Action<AttributesBuilder<TTag>> buildAttributes, IEnumerable<IHtmlNode> children)
+    {
+        AttributesBuilder<TTag> attributesBuilder = new(this.ResourceResolver);
+        if (buildAttributes != null)
+        {
+            buildAttributes(attributesBuilder);
+        }
+        foreach (var dependency in attributesBuilder.RequiredDependencies)
+        {
+            this.Require(dependency);
+        }
+
+        return new HtmlTag(tagName, attributesBuilder.Attributes, children);
+    }
+
     public IHtmlNode Text(string text)
     {
-        return HtmlBuilderExtensions.Text(this, text);
+        return new HtmlText(text);
     }
 
     public IHtmlNode Layout(Func<ServerLayoutBuilder, Var<IVNode>> build)
@@ -226,60 +269,25 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
 
 public static class HtmlBuilderExtensions
 {
-    /// <summary>
-    /// Adds children to head tag if they don't already exist
-    /// </summary>
-    /// <param name="b"></param>
-    /// <param name="nodes"></param>
-    public static void HeadAppend(this HtmlBuilder b, params IHtmlNode[] nodes)
+    // 3 parameters
+
+    public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)
     {
-        foreach (var node in nodes)
-        {
-            if (!b.Document.Head.Children.Any(x => x.IsEquivalentTo(node)))
-            {
-                b.Document.Head.AddChild(node);
-            }
-        }
+        return b.Tag(tagName, buildAttributes, children.ToList());
     }
 
-    /// <summary>
-    /// Adds children to the body tag
-    /// </summary>
-    /// <param name="b"></param>
-    /// <param name="nodes"></param>
-    public static void BodyAppend(this HtmlBuilder b, params IHtmlNode[] nodes)
-    {
-        foreach (var node in nodes)
-        {
-            b.Document.Body.AddChild(node);
-        }
-    }
-
+    // 2 parameters
 
     /// <summary>
     /// Creates a tag
     /// </summary>
     /// <param name="b"></param>
     /// <param name="tagName"></param>
-    /// <param name="attributes"></param>
     /// <param name="children"></param>
     /// <returns></returns>
-    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, IReadOnlyDictionary<string, string> attributes, List<IHtmlNode> children)
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, List<IHtmlNode> children)
     {
-        return new HtmlTag(tagName, attributes, children);
-    }
-
-    /// <summary>
-    /// Creates a tag
-    /// </summary>
-    /// <param name="b"></param>
-    /// <param name="tagName"></param>
-    /// <param name="attributes"></param>
-    /// <param name="children"></param>
-    /// <returns></returns>
-    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, IReadOnlyDictionary<string, string> attributes, params IHtmlNode[] children)
-    {
-        return b.Tag(tagName, attributes, children.ToList());
+        return b.Tag<object>(tagName, b => { }, children);
     }
 
     /// <summary>
@@ -291,131 +299,46 @@ public static class HtmlBuilderExtensions
     /// <returns></returns>
     public static IHtmlNode Tag(this HtmlBuilder b, string tagName, params IHtmlNode[] children)
     {
-        return b.Tag(tagName, children.ToList());
-    }
-
-    /// <summary>
-    /// Creates a tag
-    /// </summary>
-    /// <param name="b"></param>
-    /// <param name="tagName"></param>
-    /// <param name="children"></param>
-    /// <returns></returns>
-    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, List<IHtmlNode> children)
-    {
-        return b.Tag(tagName, new Dictionary<string, string>(), children);
-    }
-
-    public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, List<IHtmlNode> children)
-    {
-        AttributesBuilder<TTag> builder = new(b.ResourceResolver);
-        if (buildAttributes != null)
-        {
-            buildAttributes(builder);
-        }
-        foreach (var dependency in builder.RequiredDependencies)
-        {
-            b.Require(dependency);
-        }
-        return b.Tag(tagName, builder.Attributes, children);
-    }
-
-    public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)
-    {
-        return b.Tag(tagName, buildAttributes, children.ToList());
-    }
-
-    public static IHtmlNode Tag<TTag>(this ServerLayoutBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)
-    {
-        return b.HtmlBuilder.Tag(tagName, buildAttributes, children.ToList());
-    }
-
-    public static Var<IVNode> Tag(this Metapsi.Html.ILayoutBuilder b, string tagName, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
-    {
-        return b.Tag<object>(b.Const(tagName), b => { }, children);
+        return b.Tag<object>(tagName, b => { }, children.ToList());
     }
 
 
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
-    {
-        return b.Tag<TTag>(b.Const(tagName), buildProps, b.List(children));
-    }
+    ///// <summary>
+    ///// Adds <paramref name="src"/> script to document head if it doesn't already exist
+    ///// </summary>
+    ///// <param name="b"></param>
+    ///// <param name="src"></param>
+    ///// <param name="type"></param>
+    //public static void AddScript(this HtmlBuilder b, string src, string type = null)
+    //{
+    //    b.HeadAppend(
+    //        b.HtmlScript(
+    //            b =>
+    //            {
+    //                b.SetSrc(src);
+    //                if (!string.IsNullOrEmpty(type))
+    //                {
+    //                    b.SetType(type);
+    //                }
+    //            }));
+    //}
 
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
-    {
-        return b.Tag<TTag>(tagName, buildProps, b.List(children));
-    }
+    //public static void AddScript(this HtmlBuilder b, Assembly assembly, string jsFile, string type = null)
+    //{
+    //    b.AddScript(jsFile, type);
+    //}
 
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
-    {
-        return b.Tag<TTag>(b.Const(tagName), buildProps, children);
-    }
+    //public static void AddScriptModule(this HtmlBuilder b, string src)
+    //{
+    //    b.AddScript(src, "module");
+    //}
 
-    public static Var<IVNode> Tag<TTag>(this ServerLayoutBuilder b,  string tagName, System.Action<AttributesBuilder<TTag>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
-    {
-        return b.Tag(b.Const(tagName), buildAttributes, b.List(children));
-    }
-
-    public static Var<IVNode> Tag<TTag>(this ServerLayoutBuilder b, string tagName, System.Action<AttributesBuilder<TTag>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
-    {
-        return b.Tag(b.Const(tagName), buildAttributes, children);
-    }
-
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ILayoutBuilder b, string tagName, System.Action<IHtmlPropsBuilder<TTag>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
-    {
-        return b.Tag(b.Const(tagName), setProps, b.List(children));
-    }
-
-    /// <summary>
-    /// Builds a "a" node in a shared (server or client) layout
-    /// </summary>
-    public static Var<IVNode> Tag(this ILayoutBuilder b, string tagName, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
-    {
-        return b.Tag<object>(b.Const(tagName), b => { }, b.List(children));
-    }
-
-    public static IHtmlNode Text(this HtmlBuilder b, string text)
-    {
-        return new HtmlText() { Text = text };
-    }
-
-    /// <summary>
-    /// Adds <paramref name="src"/> script to document head if it doesn't already exist
-    /// </summary>
-    /// <param name="b"></param>
-    /// <param name="src"></param>
-    /// <param name="type"></param>
-    public static void AddScript(this HtmlBuilder b, string src, string type = null)
-    {
-        b.HeadAppend(
-            b.HtmlScript(
-                b =>
-                {
-                    b.SetSrc(src);
-                    if (!string.IsNullOrEmpty(type))
-                    {
-                        b.SetType(type);
-                    }
-                }));
-    }
-
-    public static void AddScript(this HtmlBuilder b, Assembly assembly, string jsFile, string type = null)
-    {
-        b.AddScript(jsFile, type);
-    }
-
-    public static void AddScriptModule(this HtmlBuilder b, string src)
-    {
-        b.AddScript(src, "module");
-    }
-
-
-    public static IHtmlNode Optional(this HtmlBuilder b, bool variable, Func<HtmlBuilder, IHtmlNode> ifTrue)
-    {
-        if (variable)
-        {
-            return ifTrue(b);
-        }
-        else return b.Text("");
-    }
+    //public static IHtmlNode Optional(this HtmlBuilder b, bool variable, Func<HtmlBuilder, IHtmlNode> ifTrue)
+    //{
+    //    if (variable)
+    //    {
+    //        return ifTrue(b);
+    //    }
+    //    else return b.Text("");
+    //}
 }

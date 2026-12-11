@@ -2,26 +2,26 @@
 
 namespace Metapsi.Html;
 
-public class EmbeddedStylesheetDependency : IDependency, IInlineImport
-{
-    private readonly EmbeddedResource embeddedResource;
+//public class ExternalStylesheetDependency : IDependency, IInlineImport
+//{
+//    //private readonly EmbeddedResource embeddedResource;
 
-    public EmbeddedStylesheetDependency(EmbeddedResource embeddedResource)
-    {
-        this.embeddedResource = embeddedResource;
-    }
+//    public ExternalStylesheetDependency(string path)
+//    {
+//        this.embeddedResource = embeddedResource;
+//    }
 
-    public string DependencyId => embeddedResource.FileName;
+//    public string DependencyId => embeddedResource.FileName;
 
-    void IInlineImport.Import(HtmlBuilder b)
-    {
-        var path = b.ResolvePath(this.embeddedResource);
-        b.HeadAppend(
-            b.HtmlLink(
-                b =>
-                {
-                    b.SetRel("stylesheet");
-                    b.SetHref(path);
-                }));
-    }
-}
+//    void IInlineImport.Import(HtmlBuilder b)
+//    {
+//        var path = b.ResolvePath(this.embeddedResource);
+//        b.HeadAppend(
+//            b.HtmlLink(
+//                b =>
+//                {
+//                    b.SetRel("stylesheet");
+//                    b.SetHref(path);
+//                }));
+//    }
+//}

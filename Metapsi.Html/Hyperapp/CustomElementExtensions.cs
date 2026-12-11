@@ -35,8 +35,6 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
 
 public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements,  IProvidesDependencies
 {
-    private readonly RequiredDependenciesTracker dependenciesTracker = new RequiredDependenciesTracker();
-
     public JsModuleFile(string package, string moduleName)
     {
         this.Package = package;

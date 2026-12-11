@@ -82,10 +82,20 @@ public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDe
 
     public Var<IVNode> Text(Var<string> text)
     {
-        return new ServerVar<IVNode>(new HtmlText(GetValue(text)));
+        return this.Text(GetValue(text));
+    }
+
+    public Var<IVNode> Text(string text)
+    {
+        return new ServerVar<IVNode>(new HtmlText(text));
     }
 
     public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<AttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    {
+        return this.Tag(GetValue(tagName), setProps, children);
+    }
+
+    public Var<IVNode> Tag<TTag>(string tagName, Action<AttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(HtmlBuilder.ResourceResolver);
         if (setProps != null)
@@ -95,10 +105,15 @@ public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDe
 
         HtmlBuilder.RequireAll(attributesBuilder);
 
-        return new ServerVar<IVNode>(new HtmlTag(GetValue(tagName), attributesBuilder.Attributes, GetValue(children).Cast<IHtmlNode>()));
+        return new ServerVar<IVNode>(new HtmlTag(tagName, attributesBuilder.Attributes, GetValue(children).Cast<IHtmlNode>()));
     }
 
     Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    {
+        return this.Tag<TTag>(tagName, setProps, children);
+    }
+
+    Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         return this.Tag<TTag>(tagName, setProps, children);
     }
@@ -141,5 +156,18 @@ public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDe
     public void Require(IDependency dependency)
     {
         this.HtmlBuilder.Require(dependency);
+    }
+}
+
+public static class ServerLayoutBuilderExtensions
+{
+    public static Var<IVNode> Tag<TTag>(this ServerLayoutBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag(tagName, buildAttributes, b.List(children));
+    }
+
+    public static Var<IVNode> Tag<TTag>(this ServerLayoutBuilder b, Var<string> tagName, Action<AttributesBuilder<TTag>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag(tagName, buildAttributes, b.List(children));
     }
 }

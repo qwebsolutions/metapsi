@@ -21,9 +21,7 @@ public interface IHtmlNode : IVNode
 
 public class HtmlText : IHtmlNode, IVNode
 {
-    public string Text { get; set; } = string.Empty;
-
-    public HtmlText() { }
+    public string Text { get; } = string.Empty;
 
     public HtmlText(string text)
     {

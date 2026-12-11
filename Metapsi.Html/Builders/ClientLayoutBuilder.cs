@@ -14,6 +14,11 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
         return this.Tag<TTag>(tagName, (PropsBuilder<TTag> b) => setProps(b), children);
     }
 
+    Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    {
+        return this.Tag(this.Const(tagName), setProps, children);
+    }
+
     public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<PropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         var props = this.NewObj<object>().As<TTag>();
@@ -33,9 +38,19 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
         return vNode;
     }
 
+    public Var<IVNode> Tag<TTag>(string tagName, Action<PropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    {
+        return this.Tag(this.Const(tagName), setProps, children);
+    }
+
     public Var<IVNode> Text(Var<string> text)
     {
         return Hyperapp.ExternalFunctions.Text(this, text);
+    }
+
+    public Var<IVNode> Text(string text)
+    {
+        return this.Text(this.Const(text));
     }
 
     public Var<IVNode> Optional(Var<bool> ifValue, System.Func<ClientLayoutBuilder, Var<IVNode>> buildControl)
@@ -122,39 +137,21 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
     }
 }
 
-public static partial class LayoutBuilderExtensions
+public static partial class ClientLayoutBuilderExtensions
 {
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag(tagName, buildProps, b.List(children));
+    }
+
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    {
+        return b.Tag<TTag>(tagName, buildProps, b.List(children));
+    }
+
     public static Var<bool> Not(this ILambdaExpressionBuilder b, Var<bool> value)
     {
         return b.Get(value, x => !x);
     }
 
-    public static Var<IVNode> Text(this ILayoutBuilder b, string text)
-    {
-        return b.Text(b.Const(text));
-    }
-
-    //public static Var<IVNode> Text<TB>(this ILayoutBuilder<TB> b, string text)
-    //    where TB : ILayoutBuilder<TB>
-    //{
-    //    return b.Text(b.Const(text));
-    //}
-
-    public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
-    {
-        return b.Tag(b.Const(tagName), setProps, children);
-    }
-
-    //public static Var<IVNode> Optional(this LayoutBuilder b, Var<bool> ifValue, System.Func<LayoutBuilder, Var<IVNode>> buildControl)
-    //{
-    //    return b.If(
-    //        ifValue,
-    //        b => b.Call(buildControl),
-    //        b => b.H(ViewBuilder.VoidNodeTag));
-    //}
-
-    //public static Var<IVNode> Text(this ILayoutBuilder b, string text)
-    //{
-    //    return b.Text(b.Const(text));
-    //}
 }

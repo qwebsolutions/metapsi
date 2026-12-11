@@ -87,7 +87,7 @@ public static class WebComponentExtensions
         var tracker = WebComponentTracker.GetWebComponentTrackerNode(b);
         var webComponentTags = tracker.Tags;
         if (!webComponentTags.Any())
-            return new HtmlText();
+            return new HtmlText(string.Empty);
 
         b.HeadAppend(
             b.HtmlStyle(
