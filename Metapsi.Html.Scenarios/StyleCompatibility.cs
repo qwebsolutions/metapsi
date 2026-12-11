@@ -90,7 +90,7 @@ public static class StyleCompatibility
         b.SetAttribute("href", "#");
     }
 
-    private static Var<IVNode> ClientSideInlineStyle(LayoutBuilder b)
+    private static Var<IVNode> ClientSideInlineStyle(ClientLayoutBuilder b)
     {
         return b.HtmlDiv(
             b =>

@@ -5,15 +5,8 @@ using System.Linq.Expressions;
 
 namespace Metapsi.Html;
 
-public class LayoutBuilder : ClientLayoutBuilder
-{
-    public LayoutBuilder(ModuleBuilder b, List<SyntaxNode> nodes) : base(b, nodes) { }
-}
-
 public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
 {
-    public ClientLayoutBuilder(LayoutBuilder b) : base((b as ISyntaxBuilder).ModuleBuilder, (b as ISyntaxBuilder).GetNodes()) { }
-
     public ClientLayoutBuilder(ModuleBuilder b, List<SyntaxNode> nodes) : base(b, nodes) { }
 
     Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)

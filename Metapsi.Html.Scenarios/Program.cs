@@ -920,7 +920,7 @@ public static class Program
         return marketData;
     }
 
-    public static Var<IVNode> RenderClientSideApp(LayoutBuilder b, Var<MarketData> model)
+    public static Var<IVNode> RenderClientSideApp(ClientLayoutBuilder b, Var<MarketData> model)
     {
         var sampleVar = b.Const("Sample log message");
         b.Log(sampleVar);

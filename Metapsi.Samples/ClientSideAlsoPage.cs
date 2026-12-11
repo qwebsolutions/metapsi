@@ -111,7 +111,7 @@ public static class ClientSideAlsoPage
                     b =>
                     {
                         b.Set(x => x.init, b.Const(model).As<HyperType.Init>());
-                        b.Set(x => x.view, b.Def((LayoutBuilder b, Var<TModel> model) =>
+                        b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<TModel> model) =>
                         {
                             return view(b, model);
                         }));
@@ -122,40 +122,8 @@ public static class ClientSideAlsoPage
         }));
 
         return serverNode;
-        //return Hyperapp(
-        //    b, 
-        //    model,view, subscriptions);
     }
 }
-
-
-//public class TestSharedApp : SharedApp<ClientSideOnlyArea.Model>
-//{
-//    public override Var<IVNode> Layout(ILayoutBuilder b, Var<ClientSideOnlyArea.Model> model)
-//    {
-//        return ClientSideOnlyArea.SharedView(b, model);
-//        //return b.HtmlDiv(
-//        //    b.HtmlTextarea(
-//        //        b =>
-//        //        {
-//        //            b.Either(
-//        //                b =>
-//        //                {
-//        //                    b.SetAttribute("value", b.Get(model, x => x.Text));
-//        //                },
-//        //                b =>
-//        //                {
-//        //                    b.BindTo(model, x => x.Text);
-//        //                });
-//        //        }),
-//        //    b.Text(b.Get(model, x => x.Text)));
-//    }
-
-//    public class Model
-//    {
-//        public string Text { get; set; } = "Server set";
-//    }
-//}
 
 public class TestClientApp : ClientApp<TestClientApp.Model>
 {

@@ -56,7 +56,7 @@ public static class CommonLayout
                                 //{
                                 //    return b.HtmlDiv(b.Text(b.Get(model, x => x.Name)));
                                 //}));
-                                b.SetView(b.Def<LayoutBuilder, Model, IVNode>((b, model) =>
+                                b.SetView(b.Def<ClientLayoutBuilder, Model, IVNode>((b, model) =>
                                 {
                                     throw new NotImplementedException();
                                     //return b.RenderLayout(

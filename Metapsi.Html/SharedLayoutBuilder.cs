@@ -158,10 +158,6 @@ public static class SharedLayoutBuilderExtensions
         {
             return clientSide(b as ClientLayoutBuilder);
         }
-        else if (b is LayoutBuilder)
-        {
-            return clientSide(new ClientLayoutBuilder(b as LayoutBuilder));
-        }
         else throw new ArgumentException("Builder type is not supported");
     }
 

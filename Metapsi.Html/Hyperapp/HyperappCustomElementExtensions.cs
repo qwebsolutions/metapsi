@@ -64,7 +64,7 @@ public static partial class CustomElementExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="b"></param>
     /// <returns>Tag name</returns>
-    public static string GetCustomElementTagName<T>(this LayoutBuilder b)
+    public static string GetCustomElementTagName<T>(this ILayoutBuilder b)
     {
         return GetCustomElementTagName<T>();
     }
@@ -110,7 +110,7 @@ public static partial class CustomElementExtensions
                             {
                                 var appConfig = b.NewObj().As<HyperType.App<object>>();
 
-                                var view = b.Def((LayoutBuilder b, Var<object> model) =>
+                                var view = b.Def((ClientLayoutBuilder b, Var<object> model) =>
                                 {
                                     var outNode = b.Call(b.Get(definition, x => x.View), rootTag, model);
                                     return outNode;
@@ -140,7 +140,7 @@ public static partial class CustomElementExtensions
         this SyntaxBuilder b,
         string tagName,
         Func<SyntaxBuilder, Var<Element>, Var<HyperType.StateWithEffects>> init,
-        Func<LayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
+        Func<ClientLayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         b.DefineCustomElement(
@@ -167,7 +167,7 @@ public static partial class CustomElementExtensions
         this SyntaxBuilder b,
         string tagName,
         Func<SyntaxBuilder, Var<Element>, Var<HyperType.StateWithEffects>> init,
-        Func<LayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
+        Func<ClientLayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
         Func<SyntaxBuilder, Var<TModel>, Var<System.Collections.Generic.List<HyperType.Subscription>>> subscriptionFn)
     {
         b.DefineCustomElement(
@@ -193,7 +193,7 @@ public static partial class CustomElementExtensions
     public static string DefineCustomElement<TModel>(
         this SyntaxBuilder b,
         Func<SyntaxBuilder, Var<Element>, Var<HyperType.StateWithEffects>> init,
-        Func<LayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
+        Func<ClientLayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         var tagName = GetCustomElementTagName<TModel>();
@@ -214,7 +214,7 @@ public static partial class CustomElementExtensions
     public static IHtmlNode HtmlCustomElement<TModel>(
         this HtmlBuilder b,
         Func<SyntaxBuilder, Var<Element>, Var<HyperType.StateWithEffects>> init,
-        Func<LayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
+        Func<ClientLayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         var tagName = GetCustomElementTagName<TModel>();
@@ -228,7 +228,7 @@ public static partial class CustomElementExtensions
     public static string AddCustomElement<TModel>(
         this HtmlBuilder b,
         Func<SyntaxBuilder, Var<Element>, Var<HyperType.StateWithEffects>> init,
-        Func<LayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
+        Func<ClientLayoutBuilder, Var<string>, Var<TModel>, Var<IVNode>> render,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         var customElementScript = b.HtmlCustomElement(init, render, subscriptions);

@@ -91,7 +91,7 @@ public static partial class HyperappExtensions
         HtmlBuilder b,
         string mountNodeId,
         Func<SyntaxBuilder, Var<HyperType.Init>> init = null,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
         var jsFragment = new JsFragment($"hyperapp-{mountNodeId}", b =>
@@ -193,7 +193,7 @@ public static partial class HyperappExtensions
         HtmlBuilder b,
         string mountNodeId,
         Func<SyntaxBuilder, Var<HyperType.Init>> init = null,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
         return Hyperapp(b, mountNodeId, init, view, subscriptions);
@@ -211,7 +211,7 @@ public static partial class HyperappExtensions
     public static IHtmlNode Hyperapp<TModel>(
         HtmlBuilder b,
         Func<SyntaxBuilder, Var<HyperType.Init>> init = null,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
         string mountNodeId = HyperappCounterNode.GetCounterId(b);
@@ -221,7 +221,7 @@ public static partial class HyperappExtensions
     public static IHtmlNode ClientSide<TModel>(
         HtmlBuilder b,
         Func<SyntaxBuilder, Var<HyperType.Init>> init = null,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
         return Hyperapp(b, init, view, subscriptions);
@@ -230,7 +230,7 @@ public static partial class HyperappExtensions
     public static IHtmlNode Hyperapp<TModel>(
         this HtmlBuilder b,
         Func<SyntaxBuilder, Var<HyperType.Init>> init,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         return Hyperapp(b, init, view, b => b.MakeSubscriptions(subscriptions));
@@ -239,7 +239,7 @@ public static partial class HyperappExtensions
     public static IHtmlNode ClientSide<TModel>(
         this HtmlBuilder b,
         Func<SyntaxBuilder, Var<HyperType.Init>> init,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         return Hyperapp(b, init, view, subscriptions);
@@ -248,7 +248,7 @@ public static partial class HyperappExtensions
     public static IHtmlNode Hyperapp<TModel>(
         this HtmlBuilder b,
         TModel model,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         return b.Hyperapp(
@@ -260,7 +260,7 @@ public static partial class HyperappExtensions
     public static IHtmlNode ClientSide<TModel>(
         this HtmlBuilder b,
         TModel model,
-        Func<LayoutBuilder, Var<TModel>, Var<IVNode>> view,
+        Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view,
         params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
     {
         return Hyperapp(b, model, view, subscriptions);
@@ -298,7 +298,7 @@ public static partial class HyperappExtensions
                     b =>
                     {
                         b.Set(x => x.init, b.Const(model).As<HyperType.Init>());
-                        b.Set(x => x.view, b.Def((LayoutBuilder b, Var<TModel> model) =>
+                        b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<TModel> model) =>
                         {
                             return view(b, model);
                         }));
