@@ -9,7 +9,7 @@ internal sealed class IdentityResolver : IResourceResolver
 
     public IResourceRepository Repository => new IdentityRepository();
 
-    public string ResolvePath(IResource r) => $"{r.Package}/{r.FileName}";       // stable, distinct per resource, never served
+    public string ResolvePath(ResourceIdentifier r) => $"{r.Package}/{r.FileName}";       // stable, distinct per resource, never served
 }
 
 internal sealed class IdentityRepository : IResourceRepository
@@ -53,16 +53,23 @@ public class CssFragment : IDependency, IInlineImport
         if (builder == null)
             throw new ArgumentNullException(nameof(builder));
         this.Builder = builder;
-
-        StylesheetBuilder cssBuilder = new StylesheetBuilder(IdentityResolver.Instance);
-        builder(cssBuilder);
-        var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
-        this.DependencyId = WebResourceBuilder.Hash(outRule);
+        //this.DependencyId = WebResourceBuilder.Hash(outRule);
     }
 
     void IInlineImport.Import(HtmlBuilder b)
     {
         b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
+    }
+
+    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
+    {
+        if (!string.IsNullOrEmpty(this.DependencyId))
+            return this.DependencyId;
+
+        StylesheetBuilder cssBuilder = new StylesheetBuilder(IdentityResolver.Instance);
+        this.Builder(cssBuilder);
+        var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
+        return hasher.Hash(outRule);
     }
 }
 

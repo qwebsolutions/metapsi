@@ -37,7 +37,7 @@ namespace Metapsi.Syntax
             return this.nodes;
         }
 
-        public string ResolvePath(IResource resource)
+        public string ResolvePath(ResourceIdentifier resource)
         {
             return moduleBuilder.ResourcePathResolver.ResolvePath(resource);
         }

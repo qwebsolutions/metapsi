@@ -26,7 +26,7 @@ namespace Metapsi
         /// </summary>
         /// <param name="resource"></param>
         /// <returns></returns>
-        string ResolvePath(IResource resource);
+        string ResolvePath(ResourceIdentifier resource);
     }
 
     /// <summary>
@@ -35,7 +35,7 @@ namespace Metapsi
     public interface IResourceResolver
     {
         IResourceRepository Repository { get; }
-        string ResolvePath(IResource resource);
+        string ResolvePath(ResourceIdentifier resource);
 
         //bool TryResolveDependencyResource(string dependencyId, out IResource resource);
     }
@@ -57,13 +57,18 @@ namespace Metapsi
 
         public IReadOnlyList<IDependency> ResolvesDependencies => new List<IDependency>();
 
+        public static ResourceIdentifier Identifier(Assembly assembly, string version, string logicalName)
+        {
+            return new ResourceIdentifier(assembly.GetName().Name, version, logicalName);
+        }
+
         public static EmbeddedResource Versioned(Assembly assembly, string version, string logicalName)
         {
             var embeddedFile = new EmbeddedFileReference(assembly, logicalName);
             return new EmbeddedResource(embeddedFile, version);
         }
 
-        public static EmbeddedResource Hashed(Assembly assembly, string logicalName)
+        public static EmbeddedResource Hashed(Assembly assembly, string logicalName, IHasher hasher)
         {
             var embeddedFile = new EmbeddedFileReference(assembly, logicalName);
             using var sourceStream = assembly.GetManifestResourceStream(logicalName);
@@ -74,7 +79,7 @@ namespace Metapsi
             using var ms = new MemoryStream();
             sourceStream.CopyTo(ms);
             var content = ms.ToArray();
-            var hash = System.IO.Hashing.XxHash32.HashToUInt32(content).ToString();
+            var hash = hasher.Hash(content);
             return EmbeddedResource.Versioned(assembly, hash, logicalName);
         }
     }

@@ -3,6 +3,7 @@
 public static class Default
 {
     public static readonly IJsonSerializer JsonSerializer = new Metapsi.Serializer();
+    public static readonly IHasher Hasher = new Hasher();
     public static readonly ToJavaScriptOptions ToJavaScriptOptions = new ToJavaScriptOptions();
     public static readonly ToCssOptions ToCssOptions = new ToCssOptions();
 

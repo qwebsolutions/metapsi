@@ -16,7 +16,7 @@ public class VersionsRepository
 {
     private readonly ConcurrentDictionary<string, string> frozenVersions = new ConcurrentDictionary<string, string>();
 
-    public void FreezeVersion(IResource resource, string version)
+    public void FreezeVersion(ResourceIdentifier resource, string version)
     {
         this.frozenVersions[WebResourceBuilder.CreateId(resource.Package, resource.FileName)] = version;
     }
@@ -67,7 +67,7 @@ internal class FixedPathsResourceResolver : IResourceResolver
         return false;
     }
 
-    public string ResolvePath(IResource resource)
+    public string ResolvePath(ResourceIdentifier resource)
     {
         if (!this.versionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
         {
@@ -88,7 +88,7 @@ internal class FixedPathsResourceResolver : IResourceResolver
     }
 }
 
-public class WebResourceProvider : IResourceRepository
+public partial class WebResourceProvider : IResourceRepository
 {
     public class ResourceOptions
     {
@@ -115,14 +115,20 @@ public class WebResourceProvider : IResourceRepository
     // resourceId(package,fileName) => version
     private readonly Dictionary<string, IResource> byDependencyId = new Dictionary<string, IResource>();
 
-    internal WebResourceProvider()
+    public WebResourceProvider(
+        Metapsi.IJsonSerializer jsonSerializer,
+        Metapsi.IHasher hasher)
     {
+        JsonSerializer = jsonSerializer;
+        Hasher = hasher;
     }
 
     /// <summary>
     /// Used when the HTML resources are not resolved by the web server (for example, a console project that generates static files)
     /// </summary>
     public string FallbackResourcePathPrefix { get; set; } = "resource";
+    public IJsonSerializer JsonSerializer { get; }
+    public IHasher Hasher { get; }
 
     private readonly VersionsRepository FixedPathsVersionsRepository = new VersionsRepository();
 
@@ -158,7 +164,7 @@ public class WebResourceProvider : IResourceRepository
                 var dependencyProvider = resource as IProvidesDependencies;
                 foreach (var dependency in dependencyProvider.ProvidedDependencies)
                 {
-                    byDependencyId[dependency.DependencyId] = resource;
+                    byDependencyId[dependency.GetDependencyId(this.JsonSerializer, this.Hasher)] = resource;
                 }
             }
         }
@@ -178,8 +184,6 @@ public class WebResourceProvider : IResourceRepository
     {
         return byDependencyId.TryGetValue(dependencyId, out resource);
     }
-
-    public static readonly WebResourceProvider Default = new WebResourceProvider();
 
     public static void AutoRegisterModules(WebResourceProvider webResourceProvider)
     {

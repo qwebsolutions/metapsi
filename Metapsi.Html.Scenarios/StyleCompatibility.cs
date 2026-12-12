@@ -119,6 +119,8 @@ public static class StyleCompatibility
     {
         return HtmlBuilder.FromDefault(
             resolver,
+            Default.JsonSerializer,
+            Default.Hasher,
             b =>
             {
                 b.HeadAppend(b.AddParticularStyleSheet());

@@ -36,7 +36,7 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
 
     public void Import(HtmlBuilder b)
     {
-        var path = b.ResolvePath(this);
+        var path = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
         b.HeadAppend(b.HtmlLink(
             b =>
             {

@@ -30,7 +30,7 @@ namespace Metapsi.Syntax
 
         public Var<TProps> Props { get; set; }
 
-        public string ResolvePath(IResource resource)
+        public string ResolvePath(ResourceIdentifier resource)
         {
             return this.moduleBuilder.ResourcePathResolver.ResolvePath(resource);
         }

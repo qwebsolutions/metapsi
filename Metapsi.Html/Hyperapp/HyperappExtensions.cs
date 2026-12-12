@@ -47,7 +47,7 @@ public class HyperappCounterNode : IHtmlNode
 /// </summary>
 public static partial class HyperappExtensions
 {
-    public static readonly EmbeddedResource HyperappJs = EmbeddedResource.Hashed(typeof(HyperType).Assembly, "hyperapp.js");
+    public static readonly ResourceIdentifier HyperappJs = EmbeddedResource.Identifier(typeof(HyperType).Assembly, ResourceIdentifier.DynamicVersion, "hyperapp.js");
 
     /// <summary>
     /// Imports 'app' from hyperapp

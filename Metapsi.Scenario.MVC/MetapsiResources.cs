@@ -23,11 +23,11 @@ namespace Metapsi.Scenario.MVC
     {
         private static readonly Metapsi.IJsonSerializer JsonSerializer = new NewtonsoftJsonSerializer();
         private static readonly VersionsRepository VersionsRepository = new VersionsRepository();
-        internal static readonly IResourceWriter ResourceWriter = new InMemoryResourceWriter(WebResourceProvider.Default);
+        internal static readonly IResourceWriter ResourceWriter = new InMemoryResourceWriter(MvcApplication.webResources);
 
         private readonly UrlHelper url;
 
-        public IResourceRepository Repository => WebResourceProvider.Default;
+        public IResourceRepository Repository => MvcApplication.webResources;
 
         public MvcResourceResolver(UrlHelper url)
         {
@@ -39,11 +39,11 @@ namespace Metapsi.Scenario.MVC
         //    return WebResourceProvider.Default.TryGetByDependencyId(dependencyId, out resource);
         //}
 
-        public string ResolvePath(Metapsi.IResource resource)
+        public string ResolvePath(ResourceIdentifier resource)
         {
             if (!VersionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
             {
-                var webResourceBuilder = WebResourceProvider.Default.GetWebResourceBuilder(resource.Package, resource.FileName);
+                var webResourceBuilder = MvcApplication.webResources.GetWebResourceBuilder(resource.Package, resource.FileName);
                 if (webResourceBuilder == null)
                 {
                     throw new Exception($"{resource.FileName} cannot be resolved");

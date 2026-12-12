@@ -18,7 +18,7 @@ public abstract class CssBuilderBase : ICanRequestResourcePath
         this.Rule = rule;
     }
 
-    public string ResolvePath(IResource resource) => this.ResourceResolver.ResolvePath(resource);
+    public string ResolvePath(ResourceIdentifier resource) => this.ResourceResolver.ResolvePath(resource);
 
     internal static string ValidPrelude(string prelude, string paramName)
     {

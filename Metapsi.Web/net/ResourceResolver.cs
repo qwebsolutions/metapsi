@@ -39,7 +39,7 @@ namespace Metapsi
             return false;
         }
 
-        public string ResolvePath(IResource resource)
+        public string ResolvePath(ResourceIdentifier resource)
         {
             if (!this.versionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
             {

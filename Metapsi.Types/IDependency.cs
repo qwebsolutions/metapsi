@@ -10,7 +10,7 @@ public interface IDependency
     /// <summary>
     /// The ID of the dependency instance. Must be unique so we know if it's already resolved or not
     /// </summary>
-    string DependencyId { get; }
+    string GetDependencyId(IJsonSerializer serializer, IHasher hasher);
 }
 
 /// <summary>
@@ -45,6 +45,21 @@ public interface IResource
     string FileName { get; }
 }
 
+public class ResourceIdentifier
+{
+    public ResourceIdentifier(string package, string version, string fileName)
+    {
+        this.Package = package;
+        this.Version = version;
+        this.FileName = fileName;
+    }
+
+    public string Package { get; }
+    public string Version { get; }
+    public string FileName { get; }
+
+    public const string DynamicVersion = "@dynamic";
+}
 
 public interface IResourceRepository
 {

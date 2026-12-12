@@ -70,7 +70,7 @@ namespace Metapsi.Web
 
         public static HtmlDocument HtmlBuilder(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
-            return Metapsi.Html.HtmlBuilder.FromDefault(httpContext.GetResourceResolver(), buildHtml);
+            return Metapsi.Html.HtmlBuilder.FromDefault(httpContext.GetResourceResolver(), Default.JsonSerializer, Default.Hasher, buildHtml);
         }
 
         public static RouteHandlerBuilder UseResourceFiles(this IEndpointRouteBuilder endpoint)

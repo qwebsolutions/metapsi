@@ -350,6 +350,8 @@ public static class Program
             await httpContext.WriteHtmlDocumentResponse(
                 HtmlBuilder.FromDefault(
                     httpContext.GetResourceResolver(),
+                    null,
+                    null,
                     b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -390,6 +392,8 @@ public static class Program
         {
             var document = HtmlBuilder.FromDefault(
                 httpContext.GetResourceResolver(),
+                Default.JsonSerializer,
+                Default.Hasher,
                 b =>
                 {
                     b.BodyAppend(
@@ -429,6 +433,8 @@ public static class Program
         {
             var document = HtmlBuilder.FromDefault(
                 httpContext.GetResourceResolver(),
+                null,
+                null,
                 b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -644,6 +650,8 @@ public static class Program
         {
             await httpContext.WriteHtmlDocumentResponse(HtmlBuilder.FromDefault(
                 httpContext.GetResourceResolver(),
+                Default.JsonSerializer,
+                Default.Hasher,
                 b =>
                 {
                     b.BodyAppend(
@@ -710,6 +718,8 @@ public static class Program
             await httpContext.WriteHtmlDocumentResponse(
                 HtmlBuilder.FromDefault(
                     httpContext.GetResourceResolver(),
+                    Default.JsonSerializer,
+                    Default.Hasher,
                 b =>
                 {
                     var root = new RootCustomElement();

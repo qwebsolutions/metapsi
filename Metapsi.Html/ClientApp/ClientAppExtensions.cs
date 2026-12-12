@@ -75,7 +75,8 @@ public static class ClientAppExtensions
         if (b.HtmlBuilder.ResourceResolver.Repository.TryGetByDependencyId(clientAppDefinition.Name, out var module))
         {
             b.RequireAll(module as IHasDependencyRequirements);
-            var path = b.HtmlBuilder.ResourceResolver.ResolvePath(module);
+            var path = b.HtmlBuilder.ResourceResolver.ResolvePath(
+                new ResourceIdentifier(module.Package, ResourceIdentifier.DynamicVersion, module.FileName));
             b.Require(new JsFragment("external-" + fragmentId,
                 b =>
                 {

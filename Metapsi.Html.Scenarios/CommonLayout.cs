@@ -32,6 +32,8 @@ public static class CommonLayout
 
         return HtmlBuilder.FromDefault(
             resolver,
+            Default.JsonSerializer,
+            Default.Hasher,
             b =>
             {
                 b.BodyAppend(b.ServerSideLayout(model));

@@ -22,7 +22,7 @@ public static class WebResourceProviderExtensions
             (resourceOptions) =>
             {
                 var fileContent = cssFile.ToCss(resourceOptions.ResourceResolver, resourceOptions.ToCssOptions);
-                var hash = WebResourceBuilder.Hash(fileContent);
+                var hash = webResourceProvider.Hasher.Hash(fileContent);
 
                 return new WebResource(
                     cssFile.Package,
@@ -44,7 +44,7 @@ public static class WebResourceProviderExtensions
             (resourceOptions) =>
             {
                 var fileContent = jsModuleFile.ToJs(resourceOptions.ResourceResolver, resourceOptions.JsonSerializer, resourceOptions.ToJavaScriptOptions);
-                var hash = WebResourceBuilder.Hash(fileContent);
+                var hash = webResourceProvider.Hasher.Hash(fileContent);
 
                 return new WebResource(
                     jsModuleFile.Package,

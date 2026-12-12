@@ -118,7 +118,7 @@ namespace Metapsi.Syntax
             return this.Get<TOut>(property.PropertyName());
         }
 
-        public string ResolvePath(IResource resource)
+        public string ResolvePath(ResourceIdentifier resource)
         {
             return this.moduleBuilder.ResourcePathResolver.ResolvePath(resource);
         }

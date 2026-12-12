@@ -31,6 +31,11 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
     {
         b.HeadAppend(b.HtmlScriptModule(this.Builder));
     }
+
+    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
+    {
+        return this.DependencyId;
+    }
 }
 
 public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements,  IProvidesDependencies
@@ -74,7 +79,7 @@ public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements
 
     public void Import(HtmlBuilder b)
     {
-        var scriptPath = b.ResolvePath(this);
+        var scriptPath = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
         b.HeadAppend(
             b.HtmlScript(
                 b =>
@@ -112,7 +117,10 @@ public class CustomElement : ICustomElement
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    string IDependency.DependencyId => this.Tag;
+    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
+    {
+        return this.Tag;
+    }
 
     public CustomElement(string tag, Action<ModuleBuilder> buildModule)
     {
@@ -129,6 +137,8 @@ public class CustomElement : ICustomElement
                 },
                 BuildModule));
     }
+
+
 }
 
 public interface IHasInitProps<TProps>
@@ -167,7 +177,10 @@ public abstract class CustomElement<TModel> : ICustomElement
     /// </summary>
     internal Var<string> layoutRootTag { get; set; }
 
-    string IDependency.DependencyId => this.Tag;
+    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
+    {
+        return this.Tag;
+    }
 
     public abstract Var<HyperType.StateWithEffects> OnInit(SyntaxBuilder b, Var<Element> element);
 
@@ -259,7 +272,7 @@ public class ArcCustomElementDefinition
 
 public static partial class CustomElementExtensions
 {
-    public static readonly EmbeddedResource MetapsiCustomElementsJs = EmbeddedResource.Hashed(typeof(CustomElementExtensions).Assembly, "metapsi-custom-elements.js");
+    public static readonly ResourceIdentifier MetapsiCustomElementsJs = EmbeddedResource.Identifier(typeof(CustomElementExtensions).Assembly, ResourceIdentifier.DynamicVersion, "metapsi-custom-elements.js");
 
     /// <summary>
     /// Define a render/attach/cleanup custom element

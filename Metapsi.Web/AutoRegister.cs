@@ -14,7 +14,7 @@ public class AutoRegister : IAutoRegisterPackage
         var assembly = typeof(AutoRegister).Assembly;
         foreach (var rn in assembly.GetManifestResourceNames())
         {
-            webResourceProvider.RegisterEmbeddedResource(EmbeddedResource.Hashed(assembly, rn));
+            webResourceProvider.RegisterEmbeddedResource(EmbeddedResource.Hashed(assembly, rn, webResourceProvider.Hasher));
         }
     }
 }

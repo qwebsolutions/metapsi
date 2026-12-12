@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using System.Xml.Linq;
 
 namespace Metapsi.Html;
 
@@ -20,7 +18,7 @@ internal class RequiredDependenciesTracker
 
     public void Require(IDependency dependency)
     {
-        if (!requiredDependencies.Any(x => x.DependencyId == dependency.DependencyId))
+        if (!requiredDependencies.Contains(dependency))
         {
             this.requiredDependencies.Add(dependency);
         }
@@ -47,21 +45,28 @@ internal static class RequiredDependenciesExtension
 public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasDependencyRequirements
 {
     private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
+    private readonly IJsonSerializer jsonSerializer;
+    private readonly IHasher hasher;
 
     /// <summary>
     /// The HTML document
     /// </summary>
     public HtmlDocument Document { get; private set; }
 
-    private HtmlBuilder(IResourceResolver resourceResolver)
+    private HtmlBuilder(
+        IResourceResolver resourceResolver,
+        IJsonSerializer jsonSerializer,
+        IHasher hasher)
     {
         this.Document = new HtmlDocument();
         this.ResourceResolver = resourceResolver;
+        this.jsonSerializer = jsonSerializer;
+        this.hasher = hasher;
     }
 
     public IResourceResolver ResourceResolver { get; private set; }
 
-    public string ResolvePath(IResource resource)
+    public string ResolvePath(ResourceIdentifier resource)
     {
         return ResourceResolver.ResolvePath(resource);
     }
@@ -106,9 +111,13 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         }
     }
 
-    public static HtmlDocument FromDefault(IResourceResolver resourceResolver, Action<HtmlBuilder> build)
+    public static HtmlDocument FromDefault(
+        IResourceResolver resourceResolver, 
+        IJsonSerializer jsonSerializer,
+        IHasher hasher,
+        Action<HtmlBuilder> build)
     {
-        var b = new HtmlBuilder(resourceResolver);
+        var b = new HtmlBuilder(resourceResolver, jsonSerializer, hasher);
         b.HeadAppend(
             b.HtmlMeta(
                 b =>
@@ -136,12 +145,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         foreach (var dependency in requiredDependenciesSnapshot)
         {
             // Already handled
-            if (!resolvedDependencyIds.Add(dependency.DependencyId))
+            if (!resolvedDependencyIds.Add(dependency.GetDependencyId(b.jsonSerializer, b.hasher)))
             {
                 continue;
             }
 
-            if (resourceResolver.Repository.TryGetByDependencyId(dependency.DependencyId, out var resource))
+            if (resourceResolver.Repository.TryGetByDependencyId(dependency.GetDependencyId(b.jsonSerializer, b.hasher), out var resource))
             {
                 // dependency resolved by registered resource, so reference that
 
@@ -150,7 +159,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
                     var dependencyProvider = resource as IProvidesDependencies;
                     foreach (var resourceResolvedDependency in dependencyProvider.ProvidedDependencies)
                     {
-                        resolvedDependencyIds.Add(resourceResolvedDependency.DependencyId);
+                        resolvedDependencyIds.Add(resourceResolvedDependency.GetDependencyId(b.jsonSerializer, b.hasher));
                     }
                 }
 
@@ -191,22 +200,6 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         }
     }
 
-    /// <summary>
-    /// Adds the returned node to the body
-    /// Sets:
-    /// <para>&lt;html lang="en-US" dir="ltr"/&gt; </para>
-    /// <para>&lt;meta name="charset" content="UTF-8" /&gt;</para>
-    /// <para>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</para>
-    /// </summary>
-    /// <param name="build"></param>
-    /// <returns></returns>
-    public static HtmlDocument FromDefault(IResourceResolver resourceResolver, Func<HtmlBuilder, IHtmlNode> build)
-    {
-        return FromDefault(resourceResolver, b =>
-        {
-            b.BodyAppend(build(b));
-        });
-    }
 
     public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)
     {
@@ -302,43 +295,4 @@ public static class HtmlBuilderExtensions
         return b.Tag<object>(tagName, b => { }, children.ToList());
     }
 
-
-    ///// <summary>
-    ///// Adds <paramref name="src"/> script to document head if it doesn't already exist
-    ///// </summary>
-    ///// <param name="b"></param>
-    ///// <param name="src"></param>
-    ///// <param name="type"></param>
-    //public static void AddScript(this HtmlBuilder b, string src, string type = null)
-    //{
-    //    b.HeadAppend(
-    //        b.HtmlScript(
-    //            b =>
-    //            {
-    //                b.SetSrc(src);
-    //                if (!string.IsNullOrEmpty(type))
-    //                {
-    //                    b.SetType(type);
-    //                }
-    //            }));
-    //}
-
-    //public static void AddScript(this HtmlBuilder b, Assembly assembly, string jsFile, string type = null)
-    //{
-    //    b.AddScript(jsFile, type);
-    //}
-
-    //public static void AddScriptModule(this HtmlBuilder b, string src)
-    //{
-    //    b.AddScript(src, "module");
-    //}
-
-    //public static IHtmlNode Optional(this HtmlBuilder b, bool variable, Func<HtmlBuilder, IHtmlNode> ifTrue)
-    //{
-    //    if (variable)
-    //    {
-    //        return ifTrue(b);
-    //    }
-    //    else return b.Text("");
-    //}
 }

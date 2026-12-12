@@ -28,7 +28,7 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 
     public IReadOnlyList<IDependency> RequiredDependencies => requiredDependenciesTracker.RequiredDependencies;
 
-    public string ResolvePath(IResource resource)
+    public string ResolvePath(ResourceIdentifier resource)
     {
         return this.resourceResolver.ResolvePath(resource);
     }

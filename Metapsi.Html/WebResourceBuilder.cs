@@ -78,9 +78,9 @@ public class WebResourceBuilder
         return $"{package}|{fileName}";
     }
 
-    public static string Hash(string content)
-    {
-        var hash = System.IO.Hashing.XxHash32.HashToUInt32(System.Text.Encoding.UTF8.GetBytes(content)).ToString();
-        return hash;
-    }
+    //public static string Hash(string content)
+    //{
+    //    var hash = System.IO.Hashing.XxHash32.HashToUInt32(System.Text.Encoding.UTF8.GetBytes(content)).ToString();
+    //    return hash;
+    //}
 }

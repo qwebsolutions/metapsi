@@ -13,9 +13,6 @@
 		<EmbeddedResource Include="embedded\metapsi.core.js" LogicalName="metapsi.core.js" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<PackageReference Include="System.IO.Hashing" Version="8.0.0" />
-	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
 		<Compile Remove="netframework\**\*.cs" />

@@ -12,6 +12,8 @@
 	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
 		<Compile Remove="netframework\**\*.cs" />
 		<None Include="netframework\**\*.cs" />
+		<PackageReference Include="System.IO.Hashing" Version="8.0.0" />
+
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net47'))">

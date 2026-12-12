@@ -43,7 +43,7 @@ namespace Metapsi.Syntax
 
         public void Require(IDependency dependency)
         {
-            if (!requiredDependencies.Any(x => x.DependencyId == dependency.DependencyId))
+            if (!requiredDependencies.Contains(dependency))
             {
                 this.requiredDependencies.Add(dependency);
             }

@@ -2,25 +2,67 @@
 
 namespace Metapsi.Html;
 
-public class ExternalJavaScriptDependency : IDependency, IInlineImport
+//public class ExternalJavaScriptDependency : IDependency, IInlineImport
+//{
+//    public string JsPath { get; set; }
+//    public bool IsModule { get; set; }
+
+//    public string DependencyId => JsPath;
+
+//    void IInlineImport.Import(HtmlBuilder b)
+//    {
+//        b.HeadAppend(
+//            b.HtmlScript(
+//                b =>
+//                {
+//                    b.SetSrc(JsPath);
+//                    if (IsModule)
+//                    {
+//                        b.SetTypeModule();
+//                    }
+//                }));
+//    }
+//}
+
+public class ExternalStyleSheetDependency : IDependency
 {
-    public string JsPath { get; set; }
-    public bool IsModule { get; set; }
-
-    public string DependencyId => JsPath;
-
-    void IInlineImport.Import(HtmlBuilder b)
+    public ExternalStyleSheetDependency(string package, string version, string fileName)
     {
-        b.HeadAppend(
-            b.HtmlScript(
-                b =>
-                {
-                    b.SetSrc(JsPath);
-                    if (IsModule)
-                    {
-                        b.SetTypeModule();
-                    }
-                }));
+        Package = package;
+        Version = version;
+        FileName = fileName;
+        this.DependencyId = $"{Package}/{Version}/{FileName}";
+    }
+
+    public string Package { get; }
+    public string Version { get; }
+    public string FileName { get; }
+    public string DependencyId { get; }
+
+    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
+    {
+        return this.DependencyId;
+    }
+}
+
+public class ExternalScriptDependency : IDependency
+{
+    public ExternalScriptDependency(string package, string version, string fileName)
+    {
+        Package = package;
+        Version = version;
+        FileName = fileName;
+        this.DependencyId = $"{Package}/{Version}/{FileName}";
+    }
+
+    public string Package { get; }
+    public string Version { get; }
+    public string FileName { get; }
+    public string DependencyId { get; }
+
+    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
+    {
+        return this.DependencyId;
     }
 }
 

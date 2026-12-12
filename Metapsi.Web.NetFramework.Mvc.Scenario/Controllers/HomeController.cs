@@ -16,7 +16,10 @@ namespace Metapsi.Web.NetFramework.Mvc.Scenario.Controllers
         {
             await new Metapsi.Web.CfHttpContext(System.Web.HttpContext.Current).Response.WriteHtmlDocument(
                 HtmlBuilder.FromDefault(
-                    WebResourceProvider.Default.GetFixedPathsResourceResolver(null),
+                    null,
+                    null,
+                    null,
+                    //WebResourceProvider.Default.GetFixedPathsResourceResolver(null),
                     b =>
                     {
                         b.HeadAppend(b.HtmlTitle("Metapsi rendering server and client directly from the HTTP handler"));
@@ -57,6 +60,7 @@ namespace Metapsi.Web.NetFramework.Mvc.Scenario.Controllers
             var result = RenderViewToString(this.ControllerContext, "MvcViewInMetapsi", new object());
             var inView = HtmlBuilder.FromDefault(
                 resolver,
+                null,null,
                 b =>
                 {
                     b.HeadAppend(b.HtmlTitle("MVC view inside Metapsi"));
