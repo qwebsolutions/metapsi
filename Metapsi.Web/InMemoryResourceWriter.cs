@@ -62,6 +62,8 @@ public class DirectResourceWriter : IResourceWriter
         }
         else
         {
+            intoResponse.SetContentTypeHeader(HttpExtensions.GetMimeTypeForFileExtension(resourceIdentifier.FileName));
+            intoResponse.SetCacheControlHeader("public,max-age=31536000");
             await resourceContent.WriteAsync(intoResponse.BodyStream(), options);
         }
     }

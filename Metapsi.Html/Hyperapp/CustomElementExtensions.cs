@@ -17,7 +17,7 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
 
     public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
 
-    public IReadOnlyList<IDependency> ProvidedDependencies => throw new NotImplementedException();
+    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
 
     public JsFragment(string dependencyId, Action<ModuleBuilder> build)
     {

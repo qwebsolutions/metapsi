@@ -135,7 +135,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
                     b.SetAttribute("charset", "UTF-8");
                 }));
         build(b);
-        foreach(var topDependency in b.requiredDependenciesTracker.RequiredDependencies)
+        foreach (var topDependency in new List<IDependency>(b.requiredDependenciesTracker.RequiredDependencies))
         {
             ResolveDependency(b, dependencyResolver, topDependency, new HashSet<string>());
         }

@@ -71,29 +71,7 @@ public static class ClientAppExtensions
         string mountNodeId)
     {
         var fragmentId = $"{clientAppDefinition.Name}-{mountNodeId}";
-
-
-        b.HtmlBuilder.DependencyResolver.GetImport(clientAppDefinition.Name)
-
-        if (b.HtmlBuilder.ResourceResolver.Repository.TryGetByDependencyId(clientAppDefinition.Name, out var module))
-        {
-            b.RequireAll(module as IHasDependencyRequirements);
-            var path = b.HtmlBuilder.ResourceResolver.ResolvePath(
-                new ResourceIdentifier(module.Package, ResourceIdentifier.DynamicVersion, module.FileName));
-            b.Require(new JsFragment("external-" + fragmentId,
-                b =>
-                {
-                    b.Call(
-                        b =>
-                        {
-                            var main = b.ImportName<Action<Func<Element>, TModel>>(path, "main");
-                            b.Call(main, b.Def((SyntaxBuilder b) => b.GetElementById(mountNodeId)), b.Const(initModel));
-                        });
-                }));
-        }
-        else
-        {
-            b.Require(new JsFragment("inline-" + fragmentId,
+        b.Require(new JsFragment("inline-" + fragmentId,
                 b =>
                 {
                     b.Call(
@@ -117,7 +95,29 @@ public static class ClientAppExtensions
                                 }));
                         });
                 }));
-        }
+
+        //b.HtmlBuilder.DependencyResolver.GetImport(clientAppDefinition.Name)
+
+        //if (b.HtmlBuilder.ResourceResolver.Repository.TryGetByDependencyId(clientAppDefinition.Name, out var module))
+        //{
+        //    b.RequireAll(module as IHasDependencyRequirements);
+        //    var path = b.HtmlBuilder.ResourceResolver.ResolvePath(
+        //        new ResourceIdentifier(module.Package, ResourceIdentifier.DynamicVersion, module.FileName));
+        //    b.Require(new JsFragment("external-" + fragmentId,
+        //        b =>
+        //        {
+        //            b.Call(
+        //                b =>
+        //                {
+        //                    var main = b.ImportName<Action<Func<Element>, TModel>>(path, "main");
+        //                    b.Call(main, b.Def((SyntaxBuilder b) => b.GetElementById(mountNodeId)), b.Const(initModel));
+        //                });
+        //        }));
+        //}
+        //else
+        //{
+            
+        //}
     }
 
     public static JsModuleFile ClientAppJsModule<TApp>()
