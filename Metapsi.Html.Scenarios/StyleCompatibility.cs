@@ -115,7 +115,7 @@ public static class StyleCompatibility
             b.Text("Server side"));
     }
 
-    public static HtmlDocument CompatibilityScenario(IResourceResolver resolver)
+    public static HtmlDocument CompatibilityScenario(IResourcePathResolver resolver)
     {
         return HtmlBuilder.FromDefault(
             resolver,

@@ -55,7 +55,7 @@ namespace Metapsi.Web.NetFramework.Mvc.Scenario.Controllers
                 new ToHtmlOptions(null,new ToJavaScriptOptions(), new ToCssOptions()));
         }
 
-        public async Task MvcViewInMetapsi(IResourceResolver resolver)
+        public async Task MvcViewInMetapsi(IResourcePathResolver resolver)
         {
             var result = RenderViewToString(this.ControllerContext, "MvcViewInMetapsi", new object());
             var inView = HtmlBuilder.FromDefault(

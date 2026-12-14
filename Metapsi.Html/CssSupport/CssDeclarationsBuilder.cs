@@ -7,7 +7,7 @@ namespace Metapsi.Html;
 /// </summary>
 public class CssDeclarationsBuilder : CssBuilderBase, IStyleBuilder
 {
-    internal CssDeclarationsBuilder(IResourceResolver resolver, CssRule rule) : base(resolver, rule) { }
+    internal CssDeclarationsBuilder(IResourcePathResolver resolver, CssRule rule) : base(resolver, rule) { }
 
     public void AddStyle(string property, string value)
     {

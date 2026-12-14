@@ -9,9 +9,9 @@ namespace Metapsi.Html;
 public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 {
     private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
-    private readonly IResourceResolver resourceResolver;
+    private readonly IResourcePathResolver resourceResolver;
 
-    internal AttributesBuilder(IResourceResolver resolver)
+    internal AttributesBuilder(IResourcePathResolver resolver)
     {
         this.resourceResolver = resolver;
     }
@@ -208,7 +208,7 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 
 public class AttributesBuilder<TTag> : AttributesBuilder, IHtmlPropsBuilder<TTag>
 {
-    internal AttributesBuilder(IResourceResolver resourceResolver) : base(resourceResolver)
+    internal AttributesBuilder(IResourcePathResolver resourceResolver) : base(resourceResolver)
     {
 
     }

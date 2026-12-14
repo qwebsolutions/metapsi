@@ -208,7 +208,7 @@ public static class Program
                 options.PayloadSerializerOptions.PropertyNamingPolicy = null;
             });
         builder.Services.AddTransient<ITestService>(b => new TestService());
-        builder.Services.AddSingleton<IResourceWriter>(new FileSystemResourceWriter(WebResourceProvider.Default, "resources"));
+        builder.Services.AddSingleton<IResourceWriter>(new DirectResourceWriter(ResourceRepository.Default));
 
         //var repo = new ResourceRepository();
         //new Metapsi.Shoelace.ResourcesLoader().Register(WebResourceProvider.Default.Repository);
@@ -216,7 +216,7 @@ public static class Program
 
 
         var qwebMediaLoader = new MediaLoader();
-        WebResourceProvider.Default.RegisterJsModuleFile(new JsModuleFile("playground", qwebMediaLoader.Tag).Add(new JsFragment("build-qweb-media-loader", qwebMediaLoader.BuildModule)));
+        ResourceRepository.Default.Register(new JsModuleFile("playground", qwebMediaLoader.Tag).Add(new JsFragment("build-qweb-media-loader", qwebMediaLoader.BuildModule)));
         //WebResourceProvider.Default.AutoLoadCustomElementsFrom(typeof(Program).Assembly, new ToJavaScriptOptions()
         //{
         //    JsonSerializer = Serialize.Serializer

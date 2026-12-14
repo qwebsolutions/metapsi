@@ -10,24 +10,19 @@ namespace Metapsi.Scenario.MVC
     {
         public async Task Resource(string package, string version, string fileName)
         {
-            await MvcResourceResolver.ResourceWriter.WriteAsync(
-                package,
-                version,
-                fileName,
+            var resourceWriter = new DirectResourceWriter(MvcApplication.WebResources);
+            await resourceWriter.WriteAsync(
                 new CfHttpResponse(System.Web.HttpContext.Current.Response),
+                new ResourceIdentifier(package, version, fileName),
                 new MvcResourceResolver(Url).GetResourceOptions());
         }
     }
 
-    public class MvcResourceResolver : Metapsi.IResourceResolver
+    public class MvcResourceResolver : Metapsi.IResourcePathResolver
     {
         private static readonly Metapsi.IJsonSerializer JsonSerializer = new NewtonsoftJsonSerializer();
-        private static readonly VersionsRepository VersionsRepository = new VersionsRepository();
-        internal static readonly IResourceWriter ResourceWriter = new InMemoryResourceWriter(MvcApplication.webResources);
 
         private readonly UrlHelper url;
-
-        public IResourceRepository Repository => MvcApplication.webResources;
 
         public MvcResourceResolver(UrlHelper url)
         {
@@ -41,30 +36,30 @@ namespace Metapsi.Scenario.MVC
 
         public string ResolvePath(ResourceIdentifier resource)
         {
-            if (!VersionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
-            {
-                var webResourceBuilder = MvcApplication.webResources.GetWebResourceBuilder(resource.Package, resource.FileName);
-                if (webResourceBuilder == null)
-                {
-                    throw new Exception($"{resource.FileName} cannot be resolved");
-                }
+            //if (!VersionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
+            //{
+            //    var webResourceBuilder = MvcApplication.WebResources.GetWebResourceBuilder(resource.Package, resource.FileName);
+            //    if (webResourceBuilder == null)
+            //    {
+            //        throw new Exception($"{resource.FileName} cannot be resolved");
+            //    }
 
-                var webResource = webResourceBuilder.BuildResource(GetResourceOptions());
-                version = webResource.Version;
-                if (!webResourceBuilder.ReloadEnabled)
-                {
-                    VersionsRepository.FreezeVersion(resource, version);
-                }
-            }
+            //    var webResource = webResourceBuilder.BuildResource(GetResourceOptions());
+            //    version = webResource.Version;
+            //    if (!webResourceBuilder.ReloadEnabled)
+            //    {
+            //        VersionsRepository.FreezeVersion(resource, version);
+            //    }
+            //}
 
-            return url.Action("Resource", "MetapsiResource", new { package = resource.Package, version = version, fileName = resource.FileName });
+            return url.Action("Resource", "MetapsiResource", new { package = resource.Package, version = resource.Version, fileName = resource.FileName });
         }
 
-        public WebResourceProvider.ResourceOptions GetResourceOptions()
+        public ResourceBuilderOptions GetResourceOptions()
         {
-            return new WebResourceProvider.ResourceOptions(
-                this,
+            return new ResourceBuilderOptions(
                 JsonSerializer,
+                this,
                 Metapsi.Default.ToJavaScriptOptions,
                 Metapsi.Default.ToCssOptions);
         }

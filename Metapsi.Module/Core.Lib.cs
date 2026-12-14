@@ -7,7 +7,7 @@ namespace Metapsi.Syntax
 {
     public static partial class Core
     {
-        public static readonly ResourceIdentifier MetapsiCoreJs = EmbeddedResource.Identifier(typeof(Core).Assembly, ResourceIdentifier.DynamicVersion, "metapsi.core.js");
+        public static readonly ResourceIdentifier MetapsiCoreJs = ResourceIdentifier.Embedded(typeof(Core).Assembly, ResourceIdentifier.DynamicVersion, "metapsi.core.js");
 
         private static Var<T> ImportCore<T>(ISyntaxBuilder b, string symbol)
         {
@@ -214,7 +214,7 @@ namespace Metapsi.Syntax
             return b.CallDynamic<bool>(ImportFn(b, nameof(HasFunction)), v);
         }
 
-        public static readonly ResourceIdentifier UuidJs = EmbeddedResource.Identifier(typeof(Core).Assembly, ResourceIdentifier.DynamicVersion, "uuid.js");
+        public static readonly ResourceIdentifier UuidJs = ResourceIdentifier.Embedded(typeof(Core).Assembly, ResourceIdentifier.DynamicVersion, "uuid.js");
 
         public static Var<Guid> NewId(this SyntaxBuilder b)
         {

@@ -13,8 +13,8 @@ namespace Metapsi.Scenario.MVC.Controllers
             var model = await ServerSideOnlyPage.LoadModel(new UserService(User), GlobalServices.Messages, new RoutesService(Url));
             var document = HtmlBuilder.FromDefault(
                 new MvcResourceResolver(Url),
-                MvcApplication.webResources.JsonSerializer,
-                MvcApplication.webResources.Hasher,
+                MvcApplication.WebResources.JsonSerializer,
+                MvcApplication.WebResources.Hasher,
                 b => ServerSideOnlyPage.ServerSideOnly(b, model));
             return Content(document.ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }
@@ -24,8 +24,8 @@ namespace Metapsi.Scenario.MVC.Controllers
             var model = await ClientSideAlsoPage.LoadModel(new UserService(User), GlobalServices.Messages, new RoutesService(Url));
             var document = HtmlBuilder.FromDefault(
                 new MvcResourceResolver(Url),
-                MvcApplication.webResources.JsonSerializer,
-                MvcApplication.webResources.Hasher,
+                MvcApplication.WebResources.JsonSerializer,
+                MvcApplication.WebResources.Hasher,
                 b => ClientSideAlsoPage.ClientSideAlso(b, model));
             return Content(document.ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }

@@ -8,9 +8,9 @@ namespace Metapsi.Html;
 /// </summary>
 public class StylesheetBuilder : CssBuilderBase
 {
-    public StylesheetBuilder(IResourceResolver resolver) : this(resolver, new CssRule { Prelude = string.Empty }) { }
+    public StylesheetBuilder(IResourcePathResolver resolver) : this(resolver, new CssRule { Prelude = string.Empty }) { }
 
-    internal StylesheetBuilder(IResourceResolver resolver, CssRule rule) : base(resolver, rule) { }
+    internal StylesheetBuilder(IResourcePathResolver resolver, CssRule rule) : base(resolver, rule) { }
 
     /// <summary>@import, @charset, @namespace, "@layer a, b" - at-rules without a block.</summary>
     public void AddStatement(string atRule)
@@ -44,7 +44,7 @@ public class StylesheetBuilder : CssBuilderBase
 
     public string GetCss(ToCssOptions toCssOptions) => this.Rule.ToCss(toCssOptions);
 
-    public static string GetCss(Action<StylesheetBuilder> build, IResourceResolver resourceResolver, ToCssOptions toCssOptions)
+    public static string GetCss(Action<StylesheetBuilder> build, IResourcePathResolver resourceResolver, ToCssOptions toCssOptions)
     {
         var b = new StylesheetBuilder(resourceResolver);
         build(b);

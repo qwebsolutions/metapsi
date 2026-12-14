@@ -3,6 +3,8 @@ using Metapsi.Hyperapp;
 using Metapsi.Syntax;
 using System.Linq;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.IO;
 
 namespace Metapsi.Html;
 
@@ -38,7 +40,7 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
     }
 }
 
-public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements,  IProvidesDependencies
+public class JsModuleFile : IResourceContent, IInlineImport, IHasDependencyRequirements, IProvidesDependencies
 {
     public JsModuleFile(string package, string moduleName)
     {
@@ -77,6 +79,12 @@ public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements
         return this;
     }
 
+    public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)
+    {
+        var content = ToJs(resourceResolver, serializer, new ToJavaScriptOptions());
+        return hasher.Hash(content);
+    }
+
     public void Import(HtmlBuilder b)
     {
         var scriptPath = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
@@ -89,7 +97,7 @@ public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements
                 }));
     }
 
-    public string ToJs(IResourceResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
+    public string ToJs(IResourcePathResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
     {
         var module = ModuleBuilder.New(resourceResolver, b =>
         {
@@ -100,6 +108,12 @@ public class JsModuleFile : IResource, IInlineImport, IHasDependencyRequirements
         });
         var content = module.ToJs(jsonSerializer, options);
         return content;
+    }
+
+    public async Task WriteAsync(Stream stream, ResourceBuilderOptions options)
+    {
+        var content = this.ToJs(options.ResourceResolver, options.JsonSerializer, options.ToJavaScriptOptions);
+        await stream.WriteStringAsync(content);
     }
 }
 

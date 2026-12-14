@@ -7,55 +7,53 @@ using System;
 
 namespace Metapsi
 {
-    internal class ResourceResolver : IResourceResolver
+    internal class ResourceResolver : IResourcePathResolver
     {
         internal const string ResourceEndpointName = "metapsi-resource";
 
         private readonly HttpContext httpContext;
-        private readonly WebResourceProvider webResourceProvider;
-        private readonly VersionsRepository versionsRepository;
-
-        public IResourceRepository Repository => webResourceProvider;
+        private readonly ResourceRepository webResourceProvider;
 
         internal ResourceResolver(
             HttpContext httpContext,
-            WebResourceProvider webResourceProvider,
-            VersionsRepository webResourceCache)
+            ResourceRepository webResourceProvider)
         {
             this.httpContext = httpContext;
             this.webResourceProvider = webResourceProvider;
-            this.versionsRepository = webResourceCache;
         }
 
-        public bool TryResolveDependencyResource(string dependencyId, out IResource resource)
-        {
-            if (this.webResourceProvider.TryGetByDependencyId(dependencyId, out IResource local))
-            {
-                resource = local;
-                return true;
-            }
+        //public bool TryResolveDependencyResource(string dependencyId, out IResourceContent resource)
+        //{
+        //    if (this.webResourceProvider.TryGetByDependencyId(dependencyId, out IResourceContent local))
+        //    {
+        //        resource = local;
+        //        return true;
+        //    }
 
-            resource = null;
-            return false;
-        }
+        //    resource = null;
+        //    return false;
+        //}
 
         public string ResolvePath(ResourceIdentifier resource)
         {
-            if (!this.versionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
-            {
-                var webResourceBuilder = webResourceProvider.GetWebResourceBuilder(resource.Package, resource.FileName);
-                if (webResourceBuilder == null)
-                {
-                    throw new Exception($"{resource.FileName} cannot be resolved");
-                }
-                var resourceOptions = httpContext.GetResourceOptions();
-                var webResource = webResourceBuilder.BuildResource(resourceOptions);
-                version = webResource.Version;
-                if (!webResourceBuilder.ReloadEnabled)
-                {
-                    this.versionsRepository.FreezeVersion(resource, webResource.Version);
-                }
-            }
+            //if (!this.versionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
+            //{
+            //    var webResourceBuilder = webResourceProvider.GetWebResourceBuilder(resource.Package, resource.FileName);
+            //    if (webResourceBuilder == null)
+            //    {
+            //        throw new Exception($"{resource.FileName} cannot be resolved");
+            //    }
+            //    var resourceOptions = httpContext.GetResourceOptions();
+            //    var webResource = webResourceBuilder.BuildResource(resourceOptions);
+            //    version = webResource.Version;
+            //    if (!webResourceBuilder.ReloadEnabled)
+            //    {
+            //        this.versionsRepository.FreezeVersion(resource, webResource.Version);
+            //    }
+            //}
+
+            var content = this.webResourceProvider.GetResourceContent(resource);
+            var version = content.GetVersion(this, webResourceProvider.JsonSerializer, webResourceProvider.Hasher);
 
             var linkGenerator = httpContext.RequestServices.GetRequiredService<LinkGenerator>();
             var path = linkGenerator.GetPathByName(

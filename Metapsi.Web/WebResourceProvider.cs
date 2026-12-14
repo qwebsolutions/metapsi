@@ -14,10 +14,28 @@ namespace Metapsi.Web;
 
 public interface IResourceWriter
 {
+    //public class ResourceOptions
+    //{
+    //    public ResourceOptions(
+    //        Metapsi.IResourceResolver resourceResolver,
+    //        Metapsi.IJsonSerializer jsonSerializer,
+    //        ToJavaScriptOptions toJavaScriptOptions,
+    //        ToCssOptions toCssOptions)
+    //    {
+    //        this.ResourceResolver = resourceResolver;
+    //        this.JsonSerializer = jsonSerializer;
+    //        this.ToJavaScriptOptions = toJavaScriptOptions;
+    //        this.ToCssOptions = toCssOptions;
+    //    }
+
+    //    public IResourceResolver ResourceResolver { get; }
+    //    public Metapsi.IJsonSerializer JsonSerializer { get; }
+    //    public ToJavaScriptOptions ToJavaScriptOptions { get; }
+    //    public ToCssOptions ToCssOptions { get; }
+    //}
+
     Task WriteAsync(
-        string package,
-        string version,
-        string fileName,
-        CfHttpResponse response,
-        WebResourceProvider.ResourceOptions resourceResolver);
+        CfHttpResponse intoResponse,
+        ResourceIdentifier resourceIdentifier,
+        ResourceBuilderOptions options);
 }

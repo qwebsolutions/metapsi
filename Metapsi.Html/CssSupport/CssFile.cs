@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Metapsi;
 
 namespace Metapsi.Html;
 
-public class CssFile : IResource, IInlineImport, IProvidesDependencies
+public class CssFile : IResourceContent, IInlineImport, IProvidesDependencies
 {
     public CssFile(string package, string fileName)
     {
@@ -25,6 +26,8 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
 
     public IReadOnlyList<IDependency> ProvidedDependencies => Fragments;
 
+    public IReadOnlyList<IDependency> RequiredDependencies => new List<IDependency>();
+
     public CssFile Add(CssFragment cssFragment)
     {
         if (!Fragments.Any(x => x.DependencyId == cssFragment.DependencyId))
@@ -32,6 +35,12 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
             this.Fragments.Add(cssFragment);
         }
         return this;
+    }
+
+    public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)
+    {
+        var content = this.ToCss(resourceResolver);
+        return hasher.Hash(content);
     }
 
     public void Import(HtmlBuilder b)
@@ -45,7 +54,7 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
             }));
     }
 
-    public string ToCss(IResourceResolver resourceResolver, ToCssOptions toCssOptions = null)
+    public string ToCss(IResourcePathResolver resourceResolver, ToCssOptions toCssOptions = null)
     {
         StylesheetBuilder cssBuilder = new StylesheetBuilder(resourceResolver);
         foreach (var cssFragment in Fragments)
@@ -54,6 +63,12 @@ public class CssFile : IResource, IInlineImport, IProvidesDependencies
         }
 
         return cssBuilder.Rule.ToCss(toCssOptions);
+    }
+
+    public async Task WriteAsync(Stream stream, ResourceBuilderOptions options)
+    {
+        var content = this.ToCss(options.ResourceResolver, options.ToCssOptions);
+        await stream.WriteStringAsync(content);
     }
 }
 

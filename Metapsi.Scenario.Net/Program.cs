@@ -116,10 +116,10 @@ public class Program
             return new RequestServices(globalServices, httpContext);
         });
 
-        WebResourceProvider.Default.RegisterCssFile(
+        ResourceRepository.Default.Register(
             new CssFile("samples","styles")
             .Add(Stylesheet.DefaultText));
-        WebResourceProvider.Default.RegisterJsModuleFile(
+        ResourceRepository.Default.Register(
             new JsModuleFile("samples", "alert-test").Add(new JsFragment("alert-test", b =>
             {
                 b.Call(
@@ -128,8 +128,8 @@ public class Program
                         b.Alert("TEST!");
                     });
             })));
-        WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<SharedApp>());
-        WebResourceProvider.Default.RegisterJsModuleFile(Metapsi.ClientAppExtensions.ClientAppJsModule<TestClientApp>());
+        ResourceRepository.Default.Register(Metapsi.ClientAppExtensions.ClientAppJsModule<SharedApp>());
+        ResourceRepository.Default.Register(Metapsi.ClientAppExtensions.ClientAppJsModule<TestClientApp>());
 
         var webApp = builder.Build();
         webApp.Urls.Add("http://localhost:5000");

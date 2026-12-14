@@ -25,7 +25,7 @@ public static class CommonLayout
         public List<Item> Items { get; set; } = new List<Item>();
     }
 
-    public static HtmlDocument CommonDocument(IResourceResolver resolver)
+    public static HtmlDocument CommonDocument(IResourcePathResolver resolver)
     {
         var model = new Model();
         model.Items = Enumerable.Range(0, 15).Select(x => new Item()).ToList();

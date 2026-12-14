@@ -1,0 +1,18 @@
+﻿using System.IO;
+using System.Threading.Tasks;
+
+namespace Metapsi;
+
+/// <summary>
+/// The source of actual HTTP content
+/// </summary>
+public interface IResourceContent : IHasDependencyRequirements, IProvidesDependencies
+{
+    string Package { get; }
+    string FileName { get; }
+
+    string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher);
+
+    Task WriteAsync(Stream stream, ResourceBuilderOptions options);
+}
+

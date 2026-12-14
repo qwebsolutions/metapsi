@@ -54,7 +54,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     public HtmlDocument Document { get; private set; }
 
     private HtmlBuilder(
-        IResourceResolver resourceResolver,
+        IResourcePathResolver resourceResolver,
         IJsonSerializer jsonSerializer,
         IHasher hasher)
     {
@@ -64,7 +64,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         this.hasher = hasher;
     }
 
-    public IResourceResolver ResourceResolver { get; private set; }
+    public IResourcePathResolver ResourceResolver { get; private set; }
 
     public string ResolvePath(ResourceIdentifier resource)
     {
@@ -112,7 +112,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     }
 
     public static HtmlDocument FromDefault(
-        IResourceResolver resourceResolver, 
+        IResourcePathResolver resourceResolver, 
         IJsonSerializer jsonSerializer,
         IHasher hasher,
         Action<HtmlBuilder> build)
@@ -135,7 +135,7 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         return b.Document;
     }
 
-    private static void ResolveDependencies(HtmlBuilder b, IResourceResolver resourceResolver, IReadOnlyList<IDependency> requiredDependencies, HashSet<string> resolvedDependencyIds)
+    private static void ResolveDependencies(HtmlBuilder b, IResourcePathResolver resourceResolver, IReadOnlyList<IDependency> requiredDependencies, HashSet<string> resolvedDependencyIds)
     {
         // They're not compared to the ones that are already added
         // The're compared to the ones that are registered in the provider

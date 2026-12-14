@@ -9,7 +9,7 @@ namespace Metapsi.Html;
 /// </summary>
 public class CssRuleBuilder : CssDeclarationsBuilder
 {
-    internal CssRuleBuilder(IResourceResolver resolver, CssRule rule) : base(resolver, rule) { }
+    internal CssRuleBuilder(IResourcePathResolver resolver, CssRule rule) : base(resolver, rule) { }
 
     public void AddRule(string prelude, Action<CssRuleBuilder> build)
     {

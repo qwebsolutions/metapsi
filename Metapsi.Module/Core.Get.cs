@@ -6,7 +6,7 @@ namespace Metapsi.Syntax
 {
     public static partial class Core
     {
-        public static readonly ResourceIdentifier LinqJsResource = EmbeddedResource.Identifier(typeof(Metapsi.Syntax.ObjBuilder<>).Assembly, ResourceIdentifier.DynamicVersion, "linq.js");
+        public static readonly ResourceIdentifier LinqJsResource = ResourceIdentifier.Embedded(typeof(Metapsi.Syntax.ObjBuilder<>).Assembly, ResourceIdentifier.DynamicVersion, "linq.js");
 
         /// <summary>
         /// Dynamically runs any lambda expression. Used when the parameter and return types are not statically known

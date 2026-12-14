@@ -9,10 +9,10 @@ namespace Metapsi.Html;
 /// </summary>
 public abstract class CssBuilderBase : ICanRequestResourcePath
 {
-    public IResourceResolver ResourceResolver { get; }
+    public IResourcePathResolver ResourceResolver { get; }
     internal CssRule Rule { get; }
 
-    internal CssBuilderBase(IResourceResolver resolver, CssRule rule)
+    internal CssBuilderBase(IResourcePathResolver resolver, CssRule rule)
     {
         this.ResourceResolver = resolver ?? throw new ArgumentNullException(nameof(resolver));
         this.Rule = rule;

@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace Metapsi;
 
@@ -34,34 +36,4 @@ public interface IHasDependencyRequirements
 public interface IProvidesDependencies
 {
     IReadOnlyList<IDependency> ProvidedDependencies { get; }
-}
-
-/// <summary>
-/// A reference to a web asset
-/// </summary>
-public interface IResource
-{
-    string Package { get; }
-    string FileName { get; }
-}
-
-public class ResourceIdentifier
-{
-    public ResourceIdentifier(string package, string version, string fileName)
-    {
-        this.Package = package;
-        this.Version = version;
-        this.FileName = fileName;
-    }
-
-    public string Package { get; }
-    public string Version { get; }
-    public string FileName { get; }
-
-    public const string DynamicVersion = "@dynamic";
-}
-
-public interface IResourceRepository
-{
-    bool TryGetByDependencyId(string dependencyId, out IResource resource);
 }

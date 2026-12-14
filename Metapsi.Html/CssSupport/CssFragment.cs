@@ -2,26 +2,16 @@
 
 namespace Metapsi.Html;
 
+//internal sealed class IdentityRepository : IResourceRepository
+//{
+//    public static readonly IdentityRepository Instance = new();
 
-internal sealed class IdentityResolver : IResourceResolver
-{
-    public static readonly IdentityResolver Instance = new();
-
-    public IResourceRepository Repository => new IdentityRepository();
-
-    public string ResolvePath(ResourceIdentifier r) => $"{r.Package}/{r.FileName}";       // stable, distinct per resource, never served
-}
-
-internal sealed class IdentityRepository : IResourceRepository
-{
-    public static readonly IdentityRepository Instance = new();
-
-    public bool TryGetByDependencyId(string dependencyId, out IResource resource)
-    {
-        resource = null;
-        return false;
-    }
-}
+//    public bool TryGetByDependencyId(string dependencyId, out IResourceContent resource)
+//    {
+//        resource = null;
+//        return false;
+//    }
+//}
 
 public class CssFragment : IDependency, IInlineImport
 {
