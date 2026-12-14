@@ -121,6 +121,7 @@ public static class StyleCompatibility
             resolver,
             Default.JsonSerializer,
             Default.Hasher,
+            new DependencyResolver(ResourceRepository.Default),
             b =>
             {
                 b.HeadAppend(b.AddParticularStyleSheet());

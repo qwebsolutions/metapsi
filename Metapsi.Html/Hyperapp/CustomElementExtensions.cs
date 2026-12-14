@@ -17,6 +17,8 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
 
     public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
 
+    public IReadOnlyList<IDependency> ProvidedDependencies => throw new NotImplementedException();
+
     public JsFragment(string dependencyId, Action<ModuleBuilder> build)
     {
         this.DependencyId = dependencyId;
@@ -131,6 +133,10 @@ public class CustomElement : ICustomElement
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
+    public IReadOnlyList<IDependency> RequiredDependencies => throw new NotImplementedException();
+
+    public IReadOnlyList<IDependency> ProvidedDependencies => throw new NotImplementedException();
+
     public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
     {
         return this.Tag;
@@ -190,6 +196,10 @@ public abstract class CustomElement<TModel> : ICustomElement
     /// could be different in case we use shadowDom
     /// </summary>
     internal Var<string> layoutRootTag { get; set; }
+
+    public IReadOnlyList<IDependency> RequiredDependencies => throw new NotImplementedException();
+
+    public IReadOnlyList<IDependency> ProvidedDependencies => throw new NotImplementedException();
 
     public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
     {

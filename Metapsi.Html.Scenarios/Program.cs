@@ -352,6 +352,7 @@ public static class Program
                     httpContext.GetResourceResolver(),
                     null,
                     null,
+                    null,
                     b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -394,6 +395,7 @@ public static class Program
                 httpContext.GetResourceResolver(),
                 Default.JsonSerializer,
                 Default.Hasher,
+                new DependencyResolver(ResourceRepository.Default),
                 b =>
                 {
                     b.BodyAppend(
@@ -433,6 +435,7 @@ public static class Program
         {
             var document = HtmlBuilder.FromDefault(
                 httpContext.GetResourceResolver(),
+                null,
                 null,
                 null,
                 b =>
@@ -652,6 +655,7 @@ public static class Program
                 httpContext.GetResourceResolver(),
                 Default.JsonSerializer,
                 Default.Hasher,
+                null,
                 b =>
                 {
                     b.BodyAppend(
@@ -720,6 +724,7 @@ public static class Program
                     httpContext.GetResourceResolver(),
                     Default.JsonSerializer,
                     Default.Hasher,
+                    new DependencyResolver(ResourceRepository.Default),
                 b =>
                 {
                     var root = new RootCustomElement();

@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace Metapsi.Html;
 
-public interface IInlineImport
+public interface IInlineImport : IHasDependencyRequirements, IProvidesDependencies
 {
     void Import(HtmlBuilder b);
 }
@@ -56,15 +56,18 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     private HtmlBuilder(
         IResourcePathResolver resourceResolver,
         IJsonSerializer jsonSerializer,
-        IHasher hasher)
+        IHasher hasher,
+        IDependencyResolver dependencyResolver)
     {
         this.Document = new HtmlDocument();
         this.ResourceResolver = resourceResolver;
         this.jsonSerializer = jsonSerializer;
         this.hasher = hasher;
+        DependencyResolver = dependencyResolver;
     }
 
     public IResourcePathResolver ResourceResolver { get; private set; }
+    public IDependencyResolver DependencyResolver { get; }
 
     public string ResolvePath(ResourceIdentifier resource)
     {
@@ -112,12 +115,13 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     }
 
     public static HtmlDocument FromDefault(
-        IResourcePathResolver resourceResolver, 
+        IResourcePathResolver resourceResolver,
         IJsonSerializer jsonSerializer,
         IHasher hasher,
+        IDependencyResolver dependencyResolver,
         Action<HtmlBuilder> build)
     {
-        var b = new HtmlBuilder(resourceResolver, jsonSerializer, hasher);
+        var b = new HtmlBuilder(resourceResolver, jsonSerializer, hasher, dependencyResolver);
         b.HeadAppend(
             b.HtmlMeta(
                 b =>
@@ -131,74 +135,156 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
                     b.SetAttribute("charset", "UTF-8");
                 }));
         build(b);
-        ResolveDependencies(b, b.ResourceResolver, b.RequiredDependencies, new HashSet<string>());
+        foreach(var topDependency in b.requiredDependenciesTracker.RequiredDependencies)
+        {
+            ResolveDependency(b, dependencyResolver, topDependency, new HashSet<string>());
+        }
+        //ResolveDependencies(b, dependencyResolver, b.RequiredDependencies, new HashSet<string>());
         return b.Document;
     }
 
-    private static void ResolveDependencies(HtmlBuilder b, IResourcePathResolver resourceResolver, IReadOnlyList<IDependency> requiredDependencies, HashSet<string> resolvedDependencyIds)
+
+    private static void ResolveDependency(HtmlBuilder b, IDependencyResolver dependencyResolver, IDependency required, HashSet<string> resolvedDependencyIds)
     {
         // They're not compared to the ones that are already added
         // The're compared to the ones that are registered in the provider
 
-        IReadOnlyList<IDependency> requiredDependenciesSnapshot = new List<IDependency>(requiredDependencies);
-
-        foreach (var dependency in requiredDependenciesSnapshot)
+        var import = dependencyResolver.GetImport(required);
+        foreach(var transientResolved in import.ProvidedDependencies)
         {
-            // Already handled
-            if (!resolvedDependencyIds.Add(dependency.GetDependencyId(b.jsonSerializer, b.hasher)))
-            {
-                continue;
-            }
-
-            if (resourceResolver.Repository.TryGetByDependencyId(dependency.GetDependencyId(b.jsonSerializer, b.hasher), out var resource))
-            {
-                // dependency resolved by registered resource, so reference that
-
-                if (resource is IProvidesDependencies)
-                {
-                    var dependencyProvider = resource as IProvidesDependencies;
-                    foreach (var resourceResolvedDependency in dependencyProvider.ProvidedDependencies)
-                    {
-                        resolvedDependencyIds.Add(resourceResolvedDependency.GetDependencyId(b.jsonSerializer, b.hasher));
-                    }
-                }
-
-                if (resource is IHasDependencyRequirements)
-                {
-                    var requirements = resource as IHasDependencyRequirements;
-                    ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
-                }
-
-                if (resource is IInlineImport)
-                {
-                    var inlineImport = resource as IInlineImport;
-                    inlineImport.Import(b);
-                }
-                else
-                {
-                    throw new System.Exception($"Resource {resource.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
-                }
-            }
-            else
-            {
-                if (dependency is IHasDependencyRequirements)
-                {
-                    var requirements = dependency as IHasDependencyRequirements;
-                    ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
-                }
-
-                if (dependency is IInlineImport)
-                {
-                    var inlineImport = dependency as IInlineImport;
-                    inlineImport.Import(b);
-                }
-                else
-                {
-                    throw new System.Exception($"Dependency {dependency.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
-                }
-            }
+            resolvedDependencyIds.Add(transientResolved.GetDependencyId(b.jsonSerializer, b.hasher));
         }
+        foreach (var transientDependency in import.RequiredDependencies)
+        {
+            resolvedDependencyIds.Add(transientDependency.GetDependencyId(b.jsonSerializer, b.hasher));
+            ResolveDependency(b, dependencyResolver, transientDependency, resolvedDependencyIds);
+        }
+        import.Import(b);
+
+        //IReadOnlyList<IDependency> requiredDependenciesSnapshot = new List<IDependency>(requiredDependencies);
+
+        //foreach (var dependency in required.re)
+        //{
+        //    // Already handled
+        //    if (!resolvedDependencyIds.Add(dependency.GetDependencyId(b.jsonSerializer, b.hasher)))
+        //    {
+        //        continue;
+        //    }
+
+        //    if (resourceResolver.Repository.TryGetByDependencyId(dependency.GetDependencyId(b.jsonSerializer, b.hasher), out var resource))
+        //    {
+        //        // dependency resolved by registered resource, so reference that
+
+        //        if (resource is IProvidesDependencies)
+        //        {
+        //            var dependencyProvider = resource as IProvidesDependencies;
+        //            foreach (var resourceResolvedDependency in dependencyProvider.ProvidedDependencies)
+        //            {
+        //                resolvedDependencyIds.Add(resourceResolvedDependency.GetDependencyId(b.jsonSerializer, b.hasher));
+        //            }
+        //        }
+
+        //        if (resource is IHasDependencyRequirements)
+        //        {
+        //            var requirements = resource as IHasDependencyRequirements;
+        //            ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
+        //        }
+
+        //        if (resource is IInlineImport)
+        //        {
+        //            var inlineImport = resource as IInlineImport;
+        //            inlineImport.Import(b);
+        //        }
+        //        else
+        //        {
+        //            throw new System.Exception($"Resource {resource.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
+        //        }
+        //    }
+        //    else
+        //    {
+        //        if (dependency is IHasDependencyRequirements)
+        //        {
+        //            var requirements = dependency as IHasDependencyRequirements;
+        //            ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
+        //        }
+
+        //        if (dependency is IInlineImport)
+        //        {
+        //            var inlineImport = dependency as IInlineImport;
+        //            inlineImport.Import(b);
+        //        }
+        //        else
+        //        {
+        //            throw new System.Exception($"Dependency {dependency.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
+        //        }
+        //    }
+        //}
     }
+
+    //private static void ResolveDependencies(HtmlBuilder b, IDependencyResolver dependencyResolver, IReadOnlyList<IDependency> requiredDependencies, HashSet<string> resolvedDependencyIds)
+    //{
+    //    // They're not compared to the ones that are already added
+    //    // The're compared to the ones that are registered in the provider
+
+    //    IReadOnlyList<IDependency> requiredDependenciesSnapshot = new List<IDependency>(requiredDependencies);
+
+    //    foreach (var dependency in requiredDependenciesSnapshot)
+    //    {
+    //        // Already handled
+    //        if (!resolvedDependencyIds.Add(dependency.GetDependencyId(b.jsonSerializer, b.hasher)))
+    //        {
+    //            continue;
+    //        }
+
+    //        if (resourceResolver.Repository.TryGetByDependencyId(dependency.GetDependencyId(b.jsonSerializer, b.hasher), out var resource))
+    //        {
+    //            // dependency resolved by registered resource, so reference that
+
+    //            if (resource is IProvidesDependencies)
+    //            {
+    //                var dependencyProvider = resource as IProvidesDependencies;
+    //                foreach (var resourceResolvedDependency in dependencyProvider.ProvidedDependencies)
+    //                {
+    //                    resolvedDependencyIds.Add(resourceResolvedDependency.GetDependencyId(b.jsonSerializer, b.hasher));
+    //                }
+    //            }
+
+    //            if (resource is IHasDependencyRequirements)
+    //            {
+    //                var requirements = resource as IHasDependencyRequirements;
+    //                ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
+    //            }
+
+    //            if (resource is IInlineImport)
+    //            {
+    //                var inlineImport = resource as IInlineImport;
+    //                inlineImport.Import(b);
+    //            }
+    //            else
+    //            {
+    //                throw new System.Exception($"Resource {resource.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
+    //            }
+    //        }
+    //        else
+    //        {
+    //            if (dependency is IHasDependencyRequirements)
+    //            {
+    //                var requirements = dependency as IHasDependencyRequirements;
+    //                ResolveDependencies(b, resourceResolver, requirements.RequiredDependencies, resolvedDependencyIds);
+    //            }
+
+    //            if (dependency is IInlineImport)
+    //            {
+    //                var inlineImport = dependency as IInlineImport;
+    //                inlineImport.Import(b);
+    //            }
+    //            else
+    //            {
+    //                throw new System.Exception($"Dependency {dependency.GetType().Name} must implement {nameof(IInlineImport)} to be imported in the HtmlDocument");
+    //            }
+    //        }
+    //    }
+    //}
 
 
     public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)

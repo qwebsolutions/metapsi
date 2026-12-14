@@ -19,6 +19,7 @@ namespace Metapsi.Web.NetFramework.Mvc.Scenario.Controllers
                     null,
                     null,
                     null,
+                    null,
                     //WebResourceProvider.Default.GetFixedPathsResourceResolver(null),
                     b =>
                     {
@@ -60,7 +61,7 @@ namespace Metapsi.Web.NetFramework.Mvc.Scenario.Controllers
             var result = RenderViewToString(this.ControllerContext, "MvcViewInMetapsi", new object());
             var inView = HtmlBuilder.FromDefault(
                 resolver,
-                null,null,
+                null,null,null,
                 b =>
                 {
                     b.HeadAppend(b.HtmlTitle("MVC view inside Metapsi"));

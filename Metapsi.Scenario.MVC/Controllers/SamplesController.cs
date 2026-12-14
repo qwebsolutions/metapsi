@@ -15,6 +15,7 @@ namespace Metapsi.Scenario.MVC.Controllers
                 new MvcResourceResolver(Url),
                 MvcApplication.WebResources.JsonSerializer,
                 MvcApplication.WebResources.Hasher,
+                new Metapsi.Html.DependencyResolver(MvcApplication.WebResources),
                 b => ServerSideOnlyPage.ServerSideOnly(b, model));
             return Content(document.ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }
@@ -26,6 +27,7 @@ namespace Metapsi.Scenario.MVC.Controllers
                 new MvcResourceResolver(Url),
                 MvcApplication.WebResources.JsonSerializer,
                 MvcApplication.WebResources.Hasher,
+                new Metapsi.Html.DependencyResolver(MvcApplication.WebResources),
                 b => ClientSideAlsoPage.ClientSideAlso(b, model));
             return Content(document.ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }

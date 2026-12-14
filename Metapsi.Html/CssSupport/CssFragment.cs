@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Metapsi.Html;
 
@@ -17,6 +18,10 @@ public class CssFragment : IDependency, IInlineImport
 {
     public string DependencyId { get; }
     public Action<StylesheetBuilder> Builder { get; }
+
+    public IReadOnlyList<IDependency> RequiredDependencies => new List<IDependency>();
+
+    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
 
     public CssFragment(string fragmentId, Action<StylesheetBuilder> builder)
     {

@@ -34,6 +34,7 @@ public static class CommonLayout
             resolver,
             Default.JsonSerializer,
             Default.Hasher,
+            null,
             b =>
             {
                 b.BodyAppend(b.ServerSideLayout(model));
