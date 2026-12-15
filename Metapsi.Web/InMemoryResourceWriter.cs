@@ -1,4 +1,5 @@
 ﻿using Metapsi.Html;
+using System;
 using System.Collections.Concurrent;
 using System.IO;
 using System.Threading.Tasks;
@@ -54,6 +55,10 @@ public class DirectResourceWriter : IResourceWriter
 
     public async Task WriteAsync(CfHttpResponse intoResponse, ResourceIdentifier resourceIdentifier, ResourceBuilderOptions options)
     {
+        if(resourceIdentifier.Version == ResourceIdentifier.DynamicVersion)
+        {
+            throw new System.ArgumentOutOfRangeException($"Resource identifier {resourceIdentifier.Package}/{resourceIdentifier.FileName} does not have a valid version: {resourceIdentifier.Version}");
+        }
         var resourceContent = resourceRepository.GetResourceContent(resourceIdentifier);
         if(resourceContent == null)
         {
