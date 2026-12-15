@@ -46,7 +46,7 @@ public class DependencyResolver : IDependencyResolver
 
     public IInlineImport GetImport(IDependency dependency)
     {
-        var dependencyId = dependency.GetDependencyId(resourceRepository.JsonSerializer, resourceRepository.Hasher);
+        var dependencyId = dependency.DependencyId;
         if (resourceRepository.TryGetByDependencyId(dependencyId, out IResourceContent resourceContent))
         {
             if (resourceContent is IInlineImport inlineImport)

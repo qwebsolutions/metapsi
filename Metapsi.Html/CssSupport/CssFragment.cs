@@ -43,13 +43,13 @@ public class CssFragment : IDependency, IInlineImport
         this.Builder = (StylesheetBuilder b) => builder(b);
     }
 
-    public CssFragment(Action<StylesheetBuilder> builder)
-    {
-        if (builder == null)
-            throw new ArgumentNullException(nameof(builder));
-        this.Builder = builder;
-        //this.DependencyId = WebResourceBuilder.Hash(outRule);
-    }
+    //public CssFragment(Action<StylesheetBuilder> builder)
+    //{
+    //    if (builder == null)
+    //        throw new ArgumentNullException(nameof(builder));
+    //    this.Builder = builder;
+    //    //this.DependencyId = WebResourceBuilder.Hash(outRule);
+    //}
 
     void IInlineImport.Import(HtmlBuilder b)
     {
@@ -70,12 +70,6 @@ public class CssFragment : IDependency, IInlineImport
 
 public static class CssFragmentExtensions
 {
-    public static void Require(this ICanRequireDependency b, System.Action<StylesheetBuilder> build)
-    {
-        var fragment = new CssFragment(build);
-        b.Require(fragment);
-    }
-
     public static string Require(this ICanRequireDependency b, System.Func<StylesheetBuilder, string> build)
     {
         var fragment = new CssFragment(build);

@@ -31,9 +31,12 @@ public class WebComponentTracker: IDependency
     public WebComponentTracker(string tag)
     {
         this.Tag = tag;
+        this.DependencyId = $"web-component-tracker-{this.Tag}";
     }
 
     public string Tag { get; set; }
+
+    public string DependencyId { get; }
 
     public void Import(HtmlBuilder b)
     {
@@ -51,11 +54,6 @@ public class WebComponentTracker: IDependency
         }
 
         return trackerNode as WebComponentTrackerNode;
-    }
-
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        return $"web-component-tracker-{this.Tag}";
     }
 }
 

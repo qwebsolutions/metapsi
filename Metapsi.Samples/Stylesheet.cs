@@ -7,22 +7,27 @@ namespace Metapsi.Samples;
 
 public class Stylesheet
 {
-    public static void DefaultText(StylesheetBuilder b)
+    public static CssFragment DefaultText()
     {
-        b.AddRule("body", b =>
-        {
-            b.AddStyle("max-width", "40rem");
-            b.AddStyle("margin", "0 auto");
-            b.AddStyle("padding", "3rem 1.5rem");
-            b.AddStyle("display", "flex");
-            b.AddStyle("flex-direction", "column");
-            b.AddStyle("gap", "1.25rem");
-            b.AddStyle("font-family", "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif");
-            b.AddStyle("font-size", "16px");
-            b.AddStyle("line-height", "1.6");
-            b.AddStyle("color", "#1f2328");
-            b.AddStyle("background-color", "#f5f6f8");
-        });
+        return new CssFragment(
+            nameof(DefaultText),
+            b =>
+            {
+                b.AddRule("body", b =>
+                {
+                    b.AddStyle("max-width", "40rem");
+                    b.AddStyle("margin", "0 auto");
+                    b.AddStyle("padding", "3rem 1.5rem");
+                    b.AddStyle("display", "flex");
+                    b.AddStyle("flex-direction", "column");
+                    b.AddStyle("gap", "1.25rem");
+                    b.AddStyle("font-family", "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif");
+                    b.AddStyle("font-size", "16px");
+                    b.AddStyle("line-height", "1.6");
+                    b.AddStyle("color", "#1f2328");
+                    b.AddStyle("background-color", "#f5f6f8");
+                });
+            });
     }
 
     public static string Panel(StylesheetBuilder b)

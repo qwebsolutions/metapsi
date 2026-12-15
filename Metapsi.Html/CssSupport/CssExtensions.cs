@@ -11,9 +11,9 @@ public static class CssExtensions
         return b.HtmlStyle(new CssNode { Rules = builder.Rule.NestedRules });
     }
 
-    public static CssFile Add(this CssFile cssFile, System.Action<StylesheetBuilder> buildFragment)
+    public static CssFile Add(this CssFile cssFile, string fragmentId, System.Action<StylesheetBuilder> buildFragment)
     {
-        cssFile.Add(new CssFragment(buildFragment));
+        cssFile.Add(new CssFragment(fragmentId, buildFragment));
         return cssFile;
     }
 

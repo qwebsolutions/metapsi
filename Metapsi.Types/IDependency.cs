@@ -12,7 +12,7 @@ public interface IDependency
     /// <summary>
     /// The ID of the dependency instance. Must be unique so we know if it's already resolved or not
     /// </summary>
-    string GetDependencyId(IJsonSerializer serializer, IHasher hasher);
+    string DependencyId { get; }
 }
 
 /// <summary>

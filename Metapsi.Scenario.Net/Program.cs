@@ -118,7 +118,7 @@ public class Program
 
         ResourceRepository.Default.Register(
             new CssFile("samples","styles")
-            .Add(Stylesheet.DefaultText));
+            .Add(Stylesheet.DefaultText()));
         ResourceRepository.Default.Register(
             new JsModuleFile("samples", "alert-test").Add(new JsFragment("alert-test", b =>
             {

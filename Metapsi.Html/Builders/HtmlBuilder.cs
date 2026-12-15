@@ -152,11 +152,11 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         var import = dependencyResolver.GetImport(required);
         foreach(var transientResolved in import.ProvidedDependencies)
         {
-            resolvedDependencyIds.Add(transientResolved.GetDependencyId(b.jsonSerializer, b.hasher));
+            resolvedDependencyIds.Add(transientResolved.DependencyId);
         }
         foreach (var transientDependency in import.RequiredDependencies)
         {
-            resolvedDependencyIds.Add(transientDependency.GetDependencyId(b.jsonSerializer, b.hasher));
+            resolvedDependencyIds.Add(transientDependency.DependencyId);
             ResolveDependency(b, dependencyResolver, transientDependency, resolvedDependencyIds);
         }
         import.Import(b);

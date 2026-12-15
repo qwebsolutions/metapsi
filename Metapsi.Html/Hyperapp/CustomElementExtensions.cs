@@ -128,35 +128,25 @@ public interface ICustomElement : IDependency, IInlineImport
 /// <summary>
 /// Keeps on-the-spot custom element definitions 
 /// </summary>
-public class CustomElement : ICustomElement
+public class CustomElement : JsFragment, ICustomElement
 {
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    public IReadOnlyList<IDependency> RequiredDependencies => throw new NotImplementedException();
-
-    public IReadOnlyList<IDependency> ProvidedDependencies => throw new NotImplementedException();
-
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        return this.Tag;
-    }
-
-    public CustomElement(string tag, Action<ModuleBuilder> buildModule)
+    public CustomElement(string tag, Action<ModuleBuilder> buildModule): base($"custom-element-{tag}", buildModule)
     {
         this.Tag = tag;
-        BuildModule = buildModule;
     }
 
-    void IInlineImport.Import(HtmlBuilder b)
-    {
-        b.HeadAppend(
-            b.HtmlScriptModule(
-                b =>
-                {
-                },
-                BuildModule));
-    }
+    //void IInlineImport.Import(HtmlBuilder b)
+    //{
+    //    b.HeadAppend(
+    //        b.HtmlScriptModule(
+    //            b =>
+    //            {
+    //            },
+    //            BuildModule));
+    //}
 
 
 }
@@ -183,12 +173,23 @@ public abstract class CustomElement<TModel> : ICustomElement
     public string Tag { get; protected set; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    //public string ModulePath => this.Tag + ".js";
+    private readonly Lazy<IReadOnlyList<IDependency>> requiredDependencies;
+
+    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
+
+    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
 
     public CustomElement()
     {
         this.BuildModule = this.BuildCustomElement;
         this.Tag = CustomElementExtensions.GetCustomElementTagName(this.GetType());
+        this.DependencyId = $"custom-element-{this.Tag}";
+        this.requiredDependencies = new Lazy<IReadOnlyList<IDependency>>(() =>
+        {
+            var moduleBuilder = new ModuleBuilder(IdentityResolver.Instance);
+            this.BuildModule(moduleBuilder);
+            return moduleBuilder.RequiredDependencies;
+        });
     }
 
     internal ClientLayoutBuilder rootLayoutBuilder { get; set; }
@@ -197,14 +198,7 @@ public abstract class CustomElement<TModel> : ICustomElement
     /// </summary>
     internal Var<string> layoutRootTag { get; set; }
 
-    public IReadOnlyList<IDependency> RequiredDependencies => throw new NotImplementedException();
-
-    public IReadOnlyList<IDependency> ProvidedDependencies => throw new NotImplementedException();
-
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        return this.Tag;
-    }
+    public string DependencyId { get; }
 
     public abstract Var<HyperType.StateWithEffects> OnInit(SyntaxBuilder b, Var<Element> element);
 

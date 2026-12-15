@@ -22,7 +22,7 @@ public partial class ResourceRepository
     {
         foreach (var resourceContent in this.registeredResources)
         {
-            if (resourceContent.ProvidedDependencies.Any(x => x.GetDependencyId(this.JsonSerializer, this.Hasher) == dependencyId))
+            if (resourceContent.ProvidedDependencies.Any(x => x.DependencyId == dependencyId))
             {
                 resource = resourceContent;
                 return true;

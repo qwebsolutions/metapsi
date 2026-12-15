@@ -145,13 +145,17 @@ public static class Program
         return className;
     }
 
-    public static void Style2(StylesheetBuilder cssBuilder)
+    public static CssFragment Style2()
     {
-        cssBuilder.AddRule(
-            ".test-class",
+        return new CssFragment("test-class-color-blue",
             b =>
             {
-                b.AddStyle("color", "blue");
+                b.AddRule(
+                    ".test-class",
+                    b =>
+                    {
+                        b.AddStyle("color", "blue");
+                    });
             });
     }
 
@@ -306,7 +310,7 @@ public static class Program
                 {
                     //b.HeadAppend(b.CssFileReference(CssFile));
                     b.Require(Style1);
-                    b.Require(Style2);
+                    b.Require(Style2());
 
                     //var myClassName = b.Require(b =>
                     //{
