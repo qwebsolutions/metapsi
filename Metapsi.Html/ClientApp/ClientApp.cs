@@ -2,68 +2,154 @@
 using Metapsi.Hyperapp;
 using Metapsi.Syntax;
 using System;
+using static Metapsi.Hyperapp.HyperType;
 
 namespace Metapsi;
 
 public abstract class ClientApp<TModel> : IClientApp
 {
+    public ClientApp()
+    {
+        var packageName = ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name);
+        var appName = ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName());
+        var reuseFileConvensions = new JsModuleFile(packageName, appName);
+        this.ResourceIdentifier = new ResourceIdentifier(reuseFileConvensions.Package, ResourceIdentifier.DynamicVersion, reuseFileConvensions.FileName);
+    }
+    
+    Func<ClientLayoutBuilder, Var<object>, Var<IVNode>> IClientApp.View => (b, model) => this.Layout(b, model.As<TModel>());
+
+    public ResourceIdentifier ResourceIdentifier { get; }
+
     public abstract Var<IVNode> Layout(ClientLayoutBuilder b, Var<TModel> model);
 
-    public ClientAppDefinition GetDefinition()
-    {
-        return new ClientAppDefinition(
-            ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName()),
-            (ClientLayoutBuilder b, Var<object> model) => this.Layout(b, model.As<TModel>()));
-    }
+
+
+    //public JsModuleFile GetDefinition()
+    //{
+    //    return new ClientAppDefinition(
+    //        ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name),
+    //        ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName()),
+    //        (ClientLayoutBuilder b, Var<object> model) => this.Layout(b, model.As<TModel>()));
+    //}
+
+    //public JsModuleFile GetModule()
+    //{
+    //    var packageName = ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name);
+        
+
+    //    return ClientAppExtensions.GetClientAppModuleFile(
+    //        packageName,
+    //        appName,
+    //        (ClientLayoutBuilder b, Var<object> model) =>
+    //        {
+    //            return this.Layout(b, model.As<TModel>());
+    //        });
+    //}
+
+    //public ClientAppDefinition GetDefinition()
+    //{
+    //    var packageName = ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name);
+    //    var appName = ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName());
+    //    return ClientAppExtensions.GetClientAppDefinition(
+    //        packageName,
+    //        appName,
+    //        (ClientLayoutBuilder b, Var<object> model) => Layout(b, model.As<TModel>()));
+    //}
 }
 
-public class ClientAppDefinition : JsFragment
+//public class ClientAppDefinition
+//{
+//    public ClientAppDefinition(
+//        string packageName,
+//        string appName,
+//        Action<SyntaxBuilder, Var<object>, Var<Func<Element>>> mainFn)
+//    {
+//        this.PackageName = packageName;
+//        AppName = appName;
+//        MainFn = mainFn;
+//    }
+
+//    public string PackageName { get; }
+//    public string AppName { get; }
+//    public System.Action<SyntaxBuilder, Var<object>, Var<Func<Element>>> MainFn { get; }
+//}
+
+public static partial class ClientAppExtensions
 {
-    public ClientAppDefinition(
-        string appName,
-        Func<ClientLayoutBuilder, Var<object>, Var<IVNode>> view,
-        Func<SyntaxBuilder, Var<object>, Var<System.Collections.Generic.List<HyperType.Subscription>>> subscriptions = null) : base(
-            appName,
-            b =>
-            {
-                b.AddFunction(
-                    $"run_{ModuleBuilder.SanitizeName(appName)}",
-                    (SyntaxBuilder b, Var<object> model, Var<string> mountNodeId) =>
-                    {
-                        var node = b.Call((SyntaxBuilder b) => b.GetElementById(mountNodeId));
 
-                        b.Hyperapp(b.NewObj<HyperType.App<object>>(
-                            b =>
-                            {
-                                b.Set(x => x.init, model.As<HyperType.Init>());
-                                b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<object> model) =>
-                                {
-                                    return view(b, model);
-                                }));
-                                b.Set(x => x.node, node);
-                                if (subscriptions != null)
-                                {
-                                    b.Set(x => x.subscriptions, b.Def(subscriptions));
-                                }
-                            }));
-                    });
-                
-            })
-    {
-        this.Name = appName;
-        //this.Init = init;
-        this.View = view;
-        this.Subscriptions = subscriptions;
-    }
 
-    public string Name { get; set; }
+    //public static ClientAppDefinition GetClientAppDefinition(
+    //    string packageName,
+    //    string appName,
+    //    System.Func<ClientLayoutBuilder, Var<object>, Var<IVNode>> view)
+    //{
+    //    return new ClientAppDefinition(
+    //        packageName,
+    //        appName,
+    //        (SyntaxBuilder b, Var<object> model, Var<Func<Element>> getMountNode) =>
+    //        {
+    //            var node = b.Call(getMountNode);
+    //            //b.Log("running" + mainFnName);
+    //            b.Log("model", model);
+    //            b.Log("mountNode", node);
+    //            b.Hyperapp(b.NewObj<HyperType.App<object>>(
+    //                b =>
+    //                {
+    //                    b.Set(x => x.init, model.As<HyperType.Init>());
+    //                    b.Set(x => x.view, b.Def(view));
+    //                    b.Set(x => x.node, node);
+    //                    //if (subscriptions != null)
+    //                    //{
+    //                    //    b.Set(x => x.subscriptions, b.Def(subscriptions));
+    //                    //}
+    //                }));
+    //        });
+    //}
 
-    //public Func<SyntaxBuilder, Var<HyperType.Init>> Init { get; set; }
-    public Func<ClientLayoutBuilder, Var<object>, Var<IVNode>> View { get; set; }
-    public Func<SyntaxBuilder, Var<object>, Var<System.Collections.Generic.List<HyperType.Subscription>>> Subscriptions { get; }
+    //public static JsModuleFile GetClientAppModuleFile(
+    //    string packageName,
+    //    string appName,
+    //    Func<ClientLayoutBuilder, Var<object>, Var<IVNode>> view)
+    //{
+    //    var mainFnName = $"run_{appName}";
+
+    //    var module = new JsModuleFile(packageName, appName)
+    //        .Add(
+    //        new JsFragment(mainFnName,
+    //        b =>
+    //        {
+    //            b.AddFunction(
+    //                mainFnName,
+    //                (SyntaxBuilder b, Var<object> model, Var<Func<Element>> getMountNode) =>
+    //                {
+    //                    var node = b.Call(getMountNode);
+    //                    b.Log("running" + mainFnName);
+    //                    b.Log("model", model);
+    //                    b.Log("mountNode", node);
+    //                    b.Hyperapp(b.NewObj<HyperType.App<object>>(
+    //                        b =>
+    //                        {
+    //                            b.Set(x => x.init, model.As<HyperType.Init>());
+    //                            b.Set(x => x.view, b.Def(view));
+    //                            b.Set(x => x.node, node);
+    //                            //if (subscriptions != null)
+    //                            //{
+    //                            //    b.Set(x => x.subscriptions, b.Def(subscriptions));
+    //                            //}
+    //                        }));
+    //                });
+    //            b.Module.Nodes.Add(new SyntaxNode() { Identifier = new IdentifierNode() { Name = $"export {{ {mainFnName} }}" } });
+    //        }));
+
+    //    return module;
+    //}
 }
 
 public interface IClientApp
 {
-    ClientAppDefinition GetDefinition();
+    Func<ClientLayoutBuilder,Var<object>, Var<IVNode>> View { get; }
+    ResourceIdentifier ResourceIdentifier { get; }
+    //Action<SyntaxBuilder, Var<object>, Var<Func<Element>>> Main { get; }
+    //JsModuleFile GetModule();
+    //ClientAppDefinition GetDefinition();
 }

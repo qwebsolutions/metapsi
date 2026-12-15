@@ -56,6 +56,11 @@ namespace Metapsi.Scenario.MVC
 
             var version = MvcApplication.WebResources.ResolveVersion(resource);
 
+            if (string.IsNullOrWhiteSpace(version))
+            {
+                return string.Empty;
+            }
+
             return url.Action("Resource", "MetapsiResource", new { package = resource.Package, version, fileName = resource.FileName });
         }
 

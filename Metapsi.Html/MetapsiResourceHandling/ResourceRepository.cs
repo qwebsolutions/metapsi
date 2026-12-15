@@ -42,6 +42,10 @@ public partial class ResourceRepository
         if (resourceIdentifier.Version == ResourceIdentifier.DynamicVersion)
         {
             var resourceContent = GetResourceContent(resourceIdentifier);
+            if(resourceContent == null)
+            {
+                return string.Empty;
+            }
             var version = resourceContent.GetVersion(IdentityResolver.Instance , this.JsonSerializer, this.Hasher);
             return version;
             //return new ResourceIdentifier(resourceIdentifier.Package, version, resourceIdentifier.FileName);

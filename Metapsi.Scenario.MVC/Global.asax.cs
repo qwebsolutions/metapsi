@@ -24,8 +24,8 @@ namespace Metapsi.Scenario.MVC
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             Metapsi.Html.AutoRegister.All(WebResources);
-            WebResources.Register(Metapsi.ClientAppExtensions.ClientAppJsModule<SharedApp>());
-            WebResources.Register(Metapsi.ClientAppExtensions.ClientAppJsModule<TestClientApp>());
+            WebResources.Register(new SharedApp().GetModule());
+            WebResources.Register(new TestClientApp().GetModule());
         }
     }
 }

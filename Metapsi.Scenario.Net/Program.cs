@@ -1,4 +1,5 @@
-﻿using Metapsi.Html;
+﻿using Metapsi;
+using Metapsi.Html;
 using Metapsi.Samples;
 using Metapsi.Web;
 using Microsoft.AspNetCore.Builder;
@@ -128,8 +129,8 @@ public class Program
                         b.Alert("TEST!");
                     });
             })));
-        ResourceRepository.Default.Register(Metapsi.ClientAppExtensions.ClientAppJsModule<SharedApp>());
-        ResourceRepository.Default.Register(Metapsi.ClientAppExtensions.ClientAppJsModule<TestClientApp>());
+        ResourceRepository.Default.Register(new SharedApp().GetModule());
+        ResourceRepository.Default.Register(new TestClientApp().GetModule());
 
         var webApp = builder.Build();
         webApp.Urls.Add("http://localhost:5000");
