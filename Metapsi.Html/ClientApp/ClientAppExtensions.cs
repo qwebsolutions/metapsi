@@ -12,7 +12,7 @@ public static class ClientAppExtensions
     {
         var app = new TApp();
         var sharedAppDefinition = app.GetDefinition();
-        var mountNode = sharedAppDefinition.RenderMountNode(b, model.As<object>()) as ServerVar<IVNode>;
+        var mountNode = app.RenderMountNode(b, model.As<object>()) as ServerVar<IVNode>;
         if (mountNode == null)
         {
             throw new Exception("Shared layouts must return a root tag node");

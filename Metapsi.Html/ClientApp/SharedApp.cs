@@ -5,33 +5,27 @@ using System;
 
 namespace Metapsi;
 
-public class SharedAppDefinition : ClientAppDefinition
-{
-    public Func<ServerLayoutBuilder, Var<object>, Var<IVNode>> RenderMountNode { get; set; }
-}
+//public class SharedAppDefinition : ClientAppDefinition
+//{
+    
+//}
 
 
-public interface ISharedApp
+public interface ISharedApp : IClientApp
 {
-    SharedAppDefinition GetDefinition();
+    Func<ServerLayoutBuilder, Var<object>, Var<IVNode>> RenderMountNode { get; }
 }
 
 public abstract class SharedApp<TModel> : ISharedApp, IClientApp
 {
+    public Func<ServerLayoutBuilder, Var<object>, Var<IVNode>> RenderMountNode => (ServerLayoutBuilder b, Var<object> model) => Layout(b, model.As<TModel>());
+
     public abstract Var<IVNode> Layout(ILayoutBuilder b, Var<TModel> model);
 
-    public SharedAppDefinition GetDefinition()
+    public ClientAppDefinition GetDefinition()
     {
-        return new SharedAppDefinition()
-        {
-            RenderMountNode = (ServerLayoutBuilder b, Var<object> model) => Layout(b, model.As<TModel>()),
-            Name = ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName()),
-            View = (ClientLayoutBuilder b, Var<object> model) => this.Layout(b, model.As<TModel>())
-        };
-    }
-
-    ClientAppDefinition IClientApp.GetDefinition()
-    {
-        return this.GetDefinition();
+        return new ClientAppDefinition(
+            ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName()),
+            (ClientLayoutBuilder b, Var<object> model) => this.Layout(b, model.As<TModel>()));
     }
 }
