@@ -55,7 +55,7 @@ namespace Metapsi.Web
 
         public static IResourcePathResolver GetResourceResolver(this HttpContext httpContext)
         {
-            return new ResourceResolver(httpContext, ResourceRepository.Default);
+            return new ResourcePathResolver(httpContext, ResourceRepository.Default);
         }
 
         public static IResourceWriter GetResourceWriter(this HttpContext httpContext)
@@ -85,7 +85,7 @@ namespace Metapsi.Web
                     resourceIdentifier,
                     httpContext.GetResourceOptions());
 
-            }).WithName(ResourceResolver.ResourceEndpointName);
+            }).WithName(ResourcePathResolver.ResourceEndpointName);
         }
 
 

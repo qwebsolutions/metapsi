@@ -51,10 +51,12 @@ namespace Metapsi.Scenario.MVC
             //        VersionsRepository.FreezeVersion(resource, version);
             //    }
             //}
-            var resourceContent = MvcApplication.WebResources.GetResourceContent(resource);
-            var version = resourceContent.GetVersion(this, MvcApplication.WebResources.JsonSerializer, MvcApplication.WebResources.Hasher);
+            //var resourceContent = MvcApplication.WebResources.GetResourceContent(resource);
+            //var version = resourceContent.GetVersion(this, MvcApplication.WebResources.JsonSerializer, MvcApplication.WebResources.Hasher);
 
-            return url.Action("Resource", "MetapsiResource", new { package = resource.Package, version = version, fileName = resource.FileName });
+            var version = MvcApplication.WebResources.ResolveVersion(resource);
+
+            return url.Action("Resource", "MetapsiResource", new { package = resource.Package, version, fileName = resource.FileName });
         }
 
         public ResourceBuilderOptions GetResourceOptions()

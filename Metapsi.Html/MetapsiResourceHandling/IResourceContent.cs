@@ -11,7 +11,7 @@ public interface IResourceContent : IHasDependencyRequirements, IProvidesDepende
     string Package { get; }
     string FileName { get; }
 
-    string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher);
+    string GetVersion(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher);
 
     Task WriteAsync(Stream stream, ResourceBuilderOptions options);
 }

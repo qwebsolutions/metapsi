@@ -37,6 +37,18 @@ public partial class ResourceRepository
         this.registeredResources.Add(resourceContent);
     }
 
+    public string ResolveVersion(ResourceIdentifier resourceIdentifier)
+    {
+        if (resourceIdentifier.Version == ResourceIdentifier.DynamicVersion)
+        {
+            var resourceContent = GetResourceContent(resourceIdentifier);
+            var version = resourceContent.GetVersion(IdentityResolver.Instance , this.JsonSerializer, this.Hasher);
+            return version;
+            //return new ResourceIdentifier(resourceIdentifier.Package, version, resourceIdentifier.FileName);
+        }
+        else return resourceIdentifier.Version;
+    }
+
     public IResourceContent GetResourceContent(ResourceIdentifier resourceIdentifier)
     {
         return this.registeredResources.SingleOrDefault(x => x.Package == resourceIdentifier.Package && x.FileName == resourceIdentifier.FileName);

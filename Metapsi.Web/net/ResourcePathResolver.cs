@@ -7,14 +7,14 @@ using System;
 
 namespace Metapsi
 {
-    internal class ResourceResolver : IResourcePathResolver
+    internal class ResourcePathResolver : IResourcePathResolver
     {
         internal const string ResourceEndpointName = "metapsi-resource";
 
         private readonly HttpContext httpContext;
         private readonly ResourceRepository webResourceProvider;
 
-        internal ResourceResolver(
+        internal ResourcePathResolver(
             HttpContext httpContext,
             ResourceRepository webResourceProvider)
         {
@@ -52,8 +52,10 @@ namespace Metapsi
             //    }
             //}
 
-            var content = this.webResourceProvider.GetResourceContent(resource);
-            var version = content.GetVersion(this, webResourceProvider.JsonSerializer, webResourceProvider.Hasher);
+            //var content = this.webResourceProvider.GetResourceContent(resource);
+            //var version = content.GetVersion(this, webResourceProvider.JsonSerializer, webResourceProvider.Hasher);
+
+            var version = this.webResourceProvider.ResolveVersion(resource);
 
             var linkGenerator = httpContext.RequestServices.GetRequiredService<LinkGenerator>();
             var path = linkGenerator.GetPathByName(
@@ -61,7 +63,7 @@ namespace Metapsi
                 new
                 {
                     package = resource.Package,
-                    version = version,
+                    version,
                     fileName = resource.FileName
                 });
 
