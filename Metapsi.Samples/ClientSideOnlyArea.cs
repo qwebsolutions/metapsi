@@ -9,6 +9,50 @@ using System.Threading.Tasks;
 
 namespace Metapsi.Samples;
 
+public static class Controls
+{
+    public static Var<IVNode> MessageList(
+        this ILayoutBuilder b,
+        Var<List<SharedApp.Message>> messages,
+        string noMessage)
+    {
+        return b.If(
+                b.Get(messages, x => x.Any()),
+                b => b.HtmlUl(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.Messages);
+                    },
+                    b.Map(
+                        messages,
+                        (b, message) =>
+                        {
+                            //b.Log(b.Get(message, x => x.PostedAt));
+                            return b.HtmlLi(
+                                b.HtmlSpan(
+                                    b =>
+                                    {
+                                        b.AddClass(Stylesheet.MessageTime);
+                                    },
+                                    b.Either(
+                                        b => b.HtmlDiv(
+                                                b =>
+                                                {
+                                                    b.AddClass(Stylesheet.SkeletonClass);
+                                                },
+                                                b.Text("---")),
+                                        b => b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt))))),
+                                b.HtmlSpan(b.Text(b.Get(message, x => x.Text))));
+                        })),
+                b => b.HtmlDiv(
+                    b =>
+                    {
+                        b.AddClass(Stylesheet.EmptyState);
+                    },
+                    b.Text(noMessage)));
+    }
+}
+
 public class SharedApp : SharedApp<SharedApp.Model>
 {
     public class Model
@@ -73,40 +117,6 @@ public class SharedApp : SharedApp<SharedApp.Model>
         public List<Message> Messages { get; set; } = new List<Message>();
     }
 
-    //public static Var<IVNode> ClientSideView(this LayoutBuilder b, Var<Model> model)
-    //{
-    //    b.Log(b.Get(model, x => x.Messages));
-    //    return SharedView(b, model);
-    //}
-
-    public static string SkeletonClass(StylesheetBuilder b)
-    {
-        const string className = "skeleton";
-
-        b.AddRule($".{className}", b =>
-        {
-            b.AddStyle("color", "transparent");
-            b.AddStyle("border-radius", "0.25em");
-            b.AddStyle("background", "linear-gradient(90deg, rgba(0,0,0,.08) 25%, rgba(0,0,0,.16) 37%, rgba(0,0,0,.08) 63%)");
-            b.AddStyle("background-size", "400% 100%");
-            b.AddStyle("animation", "skeleton-shimmer 1.4s ease infinite");
-            b.AddStyle("user-select", "none");
-        });
-
-        b.AddGroup("@keyframes skeleton-shimmer", b =>
-        {
-            b.AddRule("from", b => b.AddStyle("background-position", "100% 50%"));
-            b.AddRule("to", b => b.AddStyle("background-position", "0 50%"));
-        });
-
-        b.AddGroup("@media (prefers-reduced-motion: reduce)", b =>
-        {
-            b.AddRule($".{className}", b => b.AddStyle("animation", "none"));
-        });
-
-        return className;
-    }
-
     public override Var<IVNode> Layout(
         ILayoutBuilder b,
         Var<Model> model)
@@ -139,9 +149,9 @@ public class SharedApp : SharedApp<SharedApp.Model>
                                         b => b.HtmlDiv(
                                                 b =>
                                                 {
-                                                    b.AddClass(SkeletonClass);
+                                                    b.AddClass(Stylesheet.SkeletonClass);
                                                 },
-                                                b.Text("This works!")),
+                                                b.Text("---")),
                                         b => b.Text(b.FormatTimestamp(b.Get(message, x => x.PostedAt))))),
                                 b.HtmlSpan(b.Text(b.Get(message, x => x.Text))));
                         }))),

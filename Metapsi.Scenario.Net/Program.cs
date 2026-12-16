@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Tasks;
+using static IUserService;
 
 public interface IGlobalServices
 {
@@ -55,6 +56,8 @@ public class RoutesService : IRoutesService
 {
     public const string ServerSidePage = "server-side";
     public const string ClientSidePage = "client-side";
+    public const string CustomElementPage = "custom-element";
+    public const string GetMessagesApi = "get-messages-api";
     public const string PostMessageApi = "post-message-api";
 
     private readonly HttpContext httpContext;
@@ -67,6 +70,16 @@ public class RoutesService : IRoutesService
     public async Task<string> GetClientPageUrl()
     {
         return GetUrl(ClientSidePage);
+    }
+
+    public async Task<string> GetCustomElementPageUrl()
+    {
+        return GetUrl(CustomElementPage);
+    }
+
+    public async Task<string> GetLoadMessagesApi()
+    {
+        return GetUrl(GetMessagesApi);
     }
 
     public async Task<string> GetPostMessageApiUrl()
@@ -154,7 +167,21 @@ public class Program
 
         }).WithName(RoutesService.ClientSidePage);
 
-        webApp.MapPost("/perfectly-normal-api", async (SharedApp.PostMessageRequest message, IRequestServices services, HttpContext httpContext) =>
+        webApp.MapGet("/custom-element-page", async (IRequestServices services) =>
+        {
+            var model = await CustomElementPage.LoadModel(services.User, services.Messages, services.Routes);
+
+            return MetapsiResult.Html(Metapsi.Samples.CustomElementPage.ContainsCustomElement, model);
+
+        }).WithName(RoutesService.CustomElementPage);
+
+        webApp.MapGet("/get-messages", async (IRequestServices services) =>
+        {
+            return await CustomElementPage.LoadMessages(services.User, services.Messages);
+
+        }).WithName(RoutesService.GetMessagesApi);
+
+        webApp.MapPost("/perfectly-normal-post-api", async (SharedApp.PostMessageRequest message, IRequestServices services, HttpContext httpContext) =>
         {
             await SharedApp.PostMessage(
                 message,

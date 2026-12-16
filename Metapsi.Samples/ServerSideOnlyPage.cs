@@ -10,14 +10,16 @@ public static class ServerSideOnlyPage
 {
     public class Model
     {
-        public Model(string clientSideUrl)
+        public Model(string clientSideUrl, string customElementUrl)
         {
             this.ClientSideRoute = clientSideUrl;
+            CustomElementRoute = customElementUrl;
         }
 
         public string Title { get; set; } = "Server-side only page";
         public string Explainer { get; set; } = "This page is served as plain HTML. It doesn't need any JavaScript, so none is included.";
         public string ClientSideRoute { get; }
+        public string CustomElementRoute { get; }
         public List<Message> Messages { get; set; } = new List<Message>();
     }
 
@@ -30,7 +32,7 @@ public static class ServerSideOnlyPage
 
     public static async Task<Model> LoadModel(IUserService userService, IMessagesRepository messagesRepository, IRoutesService routesService)
     {
-        var model = new Model(await routesService.GetClientPageUrl());
+        var model = new Model(await routesService.GetClientPageUrl(), await routesService.GetCustomElementPageUrl());
         var user = await userService.GetUser();
         var messages = await messagesRepository.LoadMessages(user.UserId);
         model.Messages = messages.Select(x => new Message()
@@ -84,6 +86,13 @@ public static class ServerSideOnlyPage
                     b.AddClass(Stylesheet.Link);
                     b.SetHref(model.ClientSideRoute);
                 },
-                b.Text("Go to client-rendered sample")));
+                b.Text("Shared layout sample")),
+            b.HtmlA(
+                b =>
+                {
+                    b.AddClass(Stylesheet.Link);
+                    b.SetHref(model.CustomElementRoute);
+                },
+                b.Text("Custom element sample")));
     }
 }

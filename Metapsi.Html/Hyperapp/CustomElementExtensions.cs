@@ -398,6 +398,7 @@ public static partial class CustomElementExtensions
         where T : ICustomElement, new()
     {
         var customElement = new T();
+        b.TrackWebComponent(customElement.Tag);
         b.Require(new JsFragment(customElement.Tag, customElement.BuildModule));
         return customElement;
     }

@@ -339,24 +339,20 @@ public static class Program
                 });
         });
 
-        app.MapGet("/common",async (HttpContext httpContext) =>
-        {
-            await httpContext.WriteHtmlDocumentResponse(CommonLayout.CommonDocument(httpContext.GetResourceResolver()));
-        });
+        //app.MapGet("/common",async (HttpContext httpContext) =>
+        //{
+        //    await httpContext.WriteHtmlDocumentResponse(httpContext.BuildHtmlDocument(CommonLayout.CommonDocument));
+        //});
 
-        app.MapGet("style-compat", async (HttpContext httpContext) =>
-        {
-            await httpContext.WriteHtmlDocumentResponse(StyleCompatibility.CompatibilityScenario(httpContext.GetResourceResolver()));
-        });
+        //app.MapGet("style-compat", async (HttpContext httpContext) =>
+        //{
+        //    await httpContext.WriteHtmlDocumentResponse(StyleCompatibility.CompatibilityScenario(httpContext.GetResourceResolver()));
+        //});
 
         app.MapGet("/sl-textarea-binding", async (HttpContext httpContext) =>
         {
             await httpContext.WriteHtmlDocumentResponse(
-                HtmlBuilder.FromDefault(
-                    httpContext.GetResourceResolver(),
-                    null,
-                    null,
-                    null,
+                httpContext.BuildHtmlDocument(
                     b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -395,11 +391,7 @@ public static class Program
 
         app.MapGet("/leaks", async (HttpContext httpContext) =>
         {
-            var document = HtmlBuilder.FromDefault(
-                httpContext.GetResourceResolver(),
-                Default.JsonSerializer,
-                Default.Hasher,
-                new DependencyResolver(ResourceRepository.Default),
+            var document = httpContext.BuildHtmlDocument(
                 b =>
                 {
                     b.BodyAppend(
@@ -437,11 +429,7 @@ public static class Program
 
         app.MapGet("/textarea-binding", async (HttpContext httpContext) =>
         {
-            var document = HtmlBuilder.FromDefault(
-                httpContext.GetResourceResolver(),
-                null,
-                null,
-                null,
+            var document =httpContext.BuildHtmlDocument(
                 b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -655,11 +643,7 @@ public static class Program
 
         app.MapGet("ionic", async (HttpContext httpContext) =>
         {
-            await httpContext.WriteHtmlDocumentResponse(HtmlBuilder.FromDefault(
-                httpContext.GetResourceResolver(),
-                Default.JsonSerializer,
-                Default.Hasher,
-                null,
+            await httpContext.WriteHtmlDocumentResponse(httpContext.BuildHtmlDocument(
                 b =>
                 {
                     b.BodyAppend(
@@ -724,11 +708,7 @@ public static class Program
         app.MapGet("/import", async (HttpContext httpContext) =>
         {
             await httpContext.WriteHtmlDocumentResponse(
-                HtmlBuilder.FromDefault(
-                    httpContext.GetResourceResolver(),
-                    Default.JsonSerializer,
-                    Default.Hasher,
-                    new DependencyResolver(ResourceRepository.Default),
+                httpContext.BuildHtmlDocument(
                 b =>
                 {
                     var root = new RootCustomElement();

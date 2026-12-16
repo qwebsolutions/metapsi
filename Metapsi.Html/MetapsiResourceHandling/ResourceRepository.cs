@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Metapsi.Html;
@@ -56,6 +57,17 @@ public partial class ResourceRepository
     public IResourceContent GetResourceContent(ResourceIdentifier resourceIdentifier)
     {
         return this.registeredResources.SingleOrDefault(x => x.Package == resourceIdentifier.Package && x.FileName == resourceIdentifier.FileName);
+    }
+
+    public HtmlBuilder GetHtmlBuilder(IResourcePathResolver resourcePathResolver)
+    {
+        var htmlBuilder = new HtmlBuilder(
+            resourcePathResolver,
+            this.JsonSerializer,
+            this.Hasher,
+            new Metapsi.Html.DependencyResolver(this));
+
+        return htmlBuilder;
     }
 }
 

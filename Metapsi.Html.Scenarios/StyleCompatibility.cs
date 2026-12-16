@@ -115,33 +115,33 @@ public static class StyleCompatibility
             b.Text("Server side"));
     }
 
-    public static HtmlDocument CompatibilityScenario(IResourcePathResolver resolver)
-    {
-        return HtmlBuilder.FromDefault(
-            resolver,
-            Default.JsonSerializer,
-            Default.Hasher,
-            new DependencyResolver(ResourceRepository.Default),
-            b =>
-            {
-                b.HeadAppend(b.AddParticularStyleSheet());
-                b.BodyAppend(b.Text("WORKS!"));
-                b.BodyAppend(
-                    ServerSideInlineStyle(b));
-                b.HeadAppend(b.HtmlStyle(
-                    b => { },
-                    b =>
-                    {
-                        //b.AddStyle("color", "red");
-                        //b.AddStyle("font-weight", "700");
-                    }));
-                b.BodyAppend(
-                    b.Hyperapp(
-                        new object(),
-                        (b, model) =>
-                        {
-                            return ClientSideInlineStyle(b);
-                        }));
-            });
-    }
+    //public static HtmlDocument CompatibilityScenario(IResourcePathResolver resolver)
+    //{
+    //    return HtmlBuilder.FromDefault(
+    //        resolver,
+    //        Default.JsonSerializer,
+    //        Default.Hasher,
+    //        new DependencyResolver(ResourceRepository.Default),
+    //        b =>
+    //        {
+    //            b.HeadAppend(b.AddParticularStyleSheet());
+    //            b.BodyAppend(b.Text("WORKS!"));
+    //            b.BodyAppend(
+    //                ServerSideInlineStyle(b));
+    //            b.HeadAppend(b.HtmlStyle(
+    //                b => { },
+    //                b =>
+    //                {
+    //                    //b.AddStyle("color", "red");
+    //                    //b.AddStyle("font-weight", "700");
+    //                }));
+    //            b.BodyAppend(
+    //                b.Hyperapp(
+    //                    new object(),
+    //                    (b, model) =>
+    //                    {
+    //                        return ClientSideInlineStyle(b);
+    //                    }));
+    //        });
+    //}
 }

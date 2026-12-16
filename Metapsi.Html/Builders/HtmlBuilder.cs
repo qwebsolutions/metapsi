@@ -51,15 +51,17 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     /// <summary>
     /// The HTML document
     /// </summary>
-    public HtmlDocument Document { get; private set; }
 
-    private HtmlBuilder(
+    public HtmlTag Head { get; } = new HtmlTag("head");
+    public HtmlTag Body { get; } = new HtmlTag("body");
+
+    public HtmlBuilder(
         IResourcePathResolver resourceResolver,
         IJsonSerializer jsonSerializer,
         IHasher hasher,
         IDependencyResolver dependencyResolver)
     {
-        this.Document = new HtmlDocument();
+        this.AddDefaultHead();
         this.ResourceResolver = resourceResolver;
         this.jsonSerializer = jsonSerializer;
         this.hasher = hasher;
@@ -94,9 +96,9 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     {
         foreach (var node in nodes)
         {
-            if (!this.Document.Head.Children.Any(x => x.IsEquivalentTo(node)))
+            if (!this.Head.Children.Any(x => x.IsEquivalentTo(node)))
             {
-                this.Document.Head.AddChild(node);
+                this.Head.AddChild(node);
             }
         }
     }
@@ -110,18 +112,13 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     {
         foreach (var node in nodes)
         {
-            this.Document.Body.AddChild(node);
+            this.Body.AddChild(node);
         }
     }
 
-    public static HtmlDocument FromDefault(
-        IResourcePathResolver resourceResolver,
-        IJsonSerializer jsonSerializer,
-        IHasher hasher,
-        IDependencyResolver dependencyResolver,
-        Action<HtmlBuilder> build)
+    private void AddDefaultHead()
     {
-        var b = new HtmlBuilder(resourceResolver, jsonSerializer, hasher, dependencyResolver);
+        var b = this;
         b.HeadAppend(
             b.HtmlMeta(
                 b =>
@@ -134,15 +131,40 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
                 {
                     b.SetAttribute("charset", "UTF-8");
                 }));
-        build(b);
-        foreach (var topDependency in new List<IDependency>(b.requiredDependenciesTracker.RequiredDependencies))
-        {
-            ResolveDependency(b, dependencyResolver, topDependency, new HashSet<string>());
-        }
-        //ResolveDependencies(b, dependencyResolver, b.RequiredDependencies, new HashSet<string>());
-        return b.Document;
     }
 
+    //public static HtmlDocument FromDefault(
+    //    IResourcePathResolver resourceResolver,
+    //    IJsonSerializer jsonSerializer,
+    //    IHasher hasher,
+    //    IDependencyResolver dependencyResolver,
+    //    Action<HtmlBuilder> build)
+    //{
+    //    var b = new HtmlBuilder(resourceResolver, jsonSerializer, hasher, dependencyResolver);
+        
+    //    build(b);
+    //    b.ResolveDependencies();
+    //    //foreach (var topDependency in new List<IDependency>(b.requiredDependenciesTracker.RequiredDependencies))
+    //    //{
+    //    //    ResolveDependency(b, dependencyResolver, topDependency, new HashSet<string>());
+    //    //}
+    //    //ResolveDependencies(b, dependencyResolver, b.RequiredDependencies, new HashSet<string>());
+    //    return b.Document;
+    //}
+
+    private void ResolveDependencies()
+    {
+        foreach (var topDependency in new List<IDependency>(this.requiredDependenciesTracker.RequiredDependencies))
+        {
+            ResolveDependency(this, this.DependencyResolver, topDependency, new HashSet<string>());
+        }
+    }
+
+    public HtmlDocument GetHtmlDocument()
+    {
+        this.ResolveDependencies();
+        return new HtmlDocument(this.Head, this.Body);
+    }
 
     private static void ResolveDependency(HtmlBuilder b, IDependencyResolver dependencyResolver, IDependency required, HashSet<string> resolvedDependencyIds)
     {
@@ -191,6 +213,21 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         return new HtmlTag(tagName, attributesBuilder.Attributes, children);
     }
 
+    public IHtmlNode Tag(string tagName, Action<AttributesBuilder> buildAttributes, IEnumerable<IHtmlNode> children)
+    {
+        AttributesBuilder attributesBuilder = new(this.ResourceResolver);
+        if (buildAttributes != null)
+        {
+            buildAttributes(attributesBuilder);
+        }
+        foreach (var dependency in attributesBuilder.RequiredDependencies)
+        {
+            this.Require(dependency);
+        }
+
+        return new HtmlTag(tagName, attributesBuilder.Attributes, children);
+    }
+
     public IHtmlNode Text(string text)
     {
         return new HtmlText(text);
@@ -224,6 +261,11 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
 public static class HtmlBuilderExtensions
 {
     // 3 parameters
+
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, Action<AttributesBuilder> buildAttributes, params IHtmlNode[] children)
+    {
+        return b.Tag(tagName, buildAttributes, children.ToList());
+    }
 
     public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)
     {

@@ -25,12 +25,13 @@ public class HyperappCounterNode : IHtmlNode
 
     public static string GetCounterId(HtmlBuilder b)
     {
+        
         HyperappCounterNode hCounter = null;
-        var existing = b.Document.Children.SingleOrDefault(x => x is HyperappCounterNode);
+        var existing = b.Head.Children.SingleOrDefault(x => x is HyperappCounterNode);
         if (existing == null)
         {
             hCounter = new HyperappCounterNode();
-            b.Document.AddChild(hCounter);
+            b.Head.AddChild(hCounter);
         }
         else
         {

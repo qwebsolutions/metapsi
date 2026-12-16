@@ -26,7 +26,7 @@ public class WebComponentTrackerNode : IHtmlNode
     }
 }
 
-public class WebComponentTracker: IDependency
+public class WebComponentTracker: IDependency, IInlineImport
 {
     public WebComponentTracker(string tag)
     {
@@ -38,6 +38,10 @@ public class WebComponentTracker: IDependency
 
     public string DependencyId { get; }
 
+    public IReadOnlyList<IDependency> RequiredDependencies => new List<IDependency>();
+
+    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>();
+
     public void Import(HtmlBuilder b)
     {
         var trackerNode = GetWebComponentTrackerNode(b);
@@ -46,7 +50,7 @@ public class WebComponentTracker: IDependency
 
     public static WebComponentTrackerNode GetWebComponentTrackerNode(HtmlBuilder b)
     {
-        var trackerNode = b.Document.Head.Children.SingleOrDefault(x => x is WebComponentTrackerNode);
+        var trackerNode = b.Head.Children.SingleOrDefault(x => x is WebComponentTrackerNode);
         if (trackerNode == null)
         {
             trackerNode = new WebComponentTrackerNode();

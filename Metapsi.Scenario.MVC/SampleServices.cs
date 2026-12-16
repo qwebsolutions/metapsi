@@ -64,5 +64,15 @@ namespace Metapsi.Scenario.MVC
         {
             return Task.FromResult(url.Action("PostMessage", "Samples"));
         }
+
+        public Task<string> GetCustomElementPageUrl()
+        {
+            return Task.FromResult(url.Action("CustomElement", "Samples"));
+        }
+
+        public Task<string> GetLoadMessagesApi()
+        {
+            return Task.FromResult(url.Action("GetMessages", "Samples"));
+        }
     }
 }

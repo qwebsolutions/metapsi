@@ -9,14 +9,14 @@ namespace Metapsi.Html;
 
 public class HtmlDocument : HtmlTag
 {
-    public HtmlDocument() : base("html")
+    public HtmlDocument(HtmlTag head, HtmlTag body) : base("html")
     {
-        this.AddChild(this.Head);
-        this.AddChild(this.Body);
+        this.AddChild(head);
+        this.AddChild(body);
     }
 
-    public HtmlTag Head { get; } = new HtmlTag("head");
-    public HtmlTag Body { get; } = new HtmlTag("body");
+    //public HtmlTag Head { get; } = new HtmlTag("head");
+    //public HtmlTag Body { get; } = new HtmlTag("body");
 
     public override string ToHtml(ToHtmlOptions options)
     {

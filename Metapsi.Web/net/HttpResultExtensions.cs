@@ -71,8 +71,9 @@ internal class MetapsiHtmlBuilderResult : IResult
     public async Task ExecuteAsync(HttpContext httpContext)
     {
         var resolver = httpContext.GetResourceResolver();
-        var document = HtmlBuilder.FromDefault(resolver, Default.JsonSerializer, Default.Hasher, new DependencyResolver(ResourceRepository.Default), build);
-        await httpContext.WriteHtmlDocumentResponse(document, toHtmlOptions);
+        var htmlBuilder = new HtmlBuilder(resolver, Default.JsonSerializer, Default.Hasher, new DependencyResolver(ResourceRepository.Default));
+        build(htmlBuilder);
+        await httpContext.WriteHtmlDocumentResponse(htmlBuilder.GetHtmlDocument(), toHtmlOptions);
     }
 }
 

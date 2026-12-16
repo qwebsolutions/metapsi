@@ -68,9 +68,11 @@ namespace Metapsi.Web
         //    return httpContext.RequestServices.GetRequiredService<VersionsRepository>();
         //}
 
-        public static HtmlDocument HtmlBuilder(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
+        public static HtmlDocument BuildHtmlDocument(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
-            return Metapsi.Html.HtmlBuilder.FromDefault(httpContext.GetResourceResolver(), Default.JsonSerializer, Default.Hasher, new DependencyResolver(ResourceRepository.Default), buildHtml);
+            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), Default.JsonSerializer, Default.Hasher, new DependencyResolver(ResourceRepository.Default));
+            buildHtml(htmlBuilder);
+            return htmlBuilder.GetHtmlDocument();
         }
 
         public static RouteHandlerBuilder UseResourceFiles(this IEndpointRouteBuilder endpoint)

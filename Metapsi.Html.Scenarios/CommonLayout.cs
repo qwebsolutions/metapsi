@@ -25,21 +25,21 @@ public static class CommonLayout
         public List<Item> Items { get; set; } = new List<Item>();
     }
 
-    public static HtmlDocument CommonDocument(IResourcePathResolver resolver)
-    {
-        var model = new Model();
-        model.Items = Enumerable.Range(0, 15).Select(x => new Item()).ToList();
+    //public static HtmlDocument CommonDocument(IResourcePathResolver resolver)
+    //{
+    //    var model = new Model();
+    //    model.Items = Enumerable.Range(0, 15).Select(x => new Item()).ToList();
 
-        return HtmlBuilder.FromDefault(
-            resolver,
-            Default.JsonSerializer,
-            Default.Hasher,
-            null,
-            b =>
-            {
-                b.BodyAppend(b.ServerSideLayout(model));
-            });
-    }
+    //    return HtmlBuilder.FromDefault(
+    //        resolver,
+    //        Default.JsonSerializer,
+    //        Default.Hasher,
+    //        null,
+    //        b =>
+    //        {
+    //            b.BodyAppend(b.ServerSideLayout(model));
+    //        });
+    //}
 
     public static IHtmlNode ServerSideLayout(this HtmlBuilder b, Model model)
     {

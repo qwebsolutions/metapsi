@@ -57,6 +57,34 @@ public class Stylesheet
         return className;
     }
 
+    public static string SkeletonClass(StylesheetBuilder b)
+    {
+        const string className = "skeleton";
+
+        b.AddRule($".{className}", b =>
+        {
+            b.AddStyle("color", "transparent");
+            b.AddStyle("border-radius", "0.25em");
+            b.AddStyle("background", "linear-gradient(90deg, rgba(0,0,0,.08) 25%, rgba(0,0,0,.16) 37%, rgba(0,0,0,.08) 63%)");
+            b.AddStyle("background-size", "400% 100%");
+            b.AddStyle("animation", "skeleton-shimmer 1.4s ease infinite");
+            b.AddStyle("user-select", "none");
+        });
+
+        b.AddGroup("@keyframes skeleton-shimmer", b =>
+        {
+            b.AddRule("from", b => b.AddStyle("background-position", "100% 50%"));
+            b.AddRule("to", b => b.AddStyle("background-position", "0 50%"));
+        });
+
+        b.AddGroup("@media (prefers-reduced-motion: reduce)", b =>
+        {
+            b.AddRule($".{className}", b => b.AddStyle("animation", "none"));
+        });
+
+        return className;
+    }
+
     public static string PageNote(StylesheetBuilder b)
     {
         var className = "metapsi-sample-page-note";
@@ -104,6 +132,7 @@ public class Stylesheet
         });
         return className;
     }
+
 
     public static string Messages(StylesheetBuilder b)
     {
