@@ -16,10 +16,8 @@ namespace Metapsi.Web
         public static WebApplicationBuilder AddMetapsi(
            this WebApplicationBuilder builder)
         {
-            //builder.Services.TryAddSingleton<IWebResourceCache>(InMemoryWebResourceCache.Default);
-            //builder.Services.TryAddSingleton<VersionsRepository>();
-            //builder.Services.TryAddSingleton<IResourceWriter>(new InMemoryResourceWriter(WebResourceProvider.Default));
             builder.Services.TryAddSingleton<IResourceWriter>(new DirectResourceWriter(ResourceRepository.Default));
+            builder.Services.TryAddSingleton<IDependencyResolver>(new DependencyResolver(ResourceRepository.Default));
             builder.Services.AddHttpContextAccessor();
             builder.Services.ConfigureHttpJsonOptions(options =>
             {
@@ -62,15 +60,15 @@ namespace Metapsi.Web
         {
             return httpContext.RequestServices.GetService<IResourceWriter>();
         }
-
-        //internal static VersionsRepository GetVersionsRepository(this HttpContext httpContext)
-        //{
-        //    return httpContext.RequestServices.GetRequiredService<VersionsRepository>();
-        //}
+        public static IDependencyResolver GetDependencyResolver(this HttpContext httpContext)
+        {
+            return httpContext.RequestServices.GetService<IDependencyResolver>();
+        }
 
         public static HtmlDocument BuildHtmlDocument(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
-            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), Default.JsonSerializer, Default.Hasher, new DependencyResolver(ResourceRepository.Default));
+            var dependencyResolver = httpContext.GetDependencyResolver();
+            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), Default.JsonSerializer, Default.Hasher, dependencyResolver);
             buildHtml(htmlBuilder);
             return htmlBuilder.GetHtmlDocument();
         }

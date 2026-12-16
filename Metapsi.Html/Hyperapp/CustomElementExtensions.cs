@@ -8,121 +8,12 @@ using System.IO;
 
 namespace Metapsi.Html;
 
-public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
-{
-    public string DependencyId { get; }
-    public Action<ModuleBuilder> Builder { get; }
-
-    private readonly Lazy<IReadOnlyList<IDependency>> requiredDependencies;
-
-    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
-
-    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
-
-    public JsFragment(string dependencyId, Action<ModuleBuilder> build)
-    {
-        this.DependencyId = dependencyId;
-        this.Builder = build;
-        this.requiredDependencies = new Lazy<IReadOnlyList<IDependency>>(() =>
-        {
-            var moduleBuilder = new ModuleBuilder(IdentityResolver.Instance);
-            this.Builder(moduleBuilder);
-            return moduleBuilder.RequiredDependencies;
-        });
-    }
-
-    void IInlineImport.Import(HtmlBuilder b)
-    {
-        b.HeadAppend(b.HtmlScriptModule(this.Builder));
-    }
-
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        return this.DependencyId;
-    }
-}
-
-public class JsModuleFile : IResourceContent, IInlineImport, IHasDependencyRequirements, IProvidesDependencies
-{
-    public JsModuleFile(string package, string moduleName)
-    {
-        this.Package = package;
-        this.ModuleName = moduleName;
-        //this.BuildModule = buildModule;
-        var lowercaseName = this.ModuleName.ToLowerInvariant();
-        if (!lowercaseName.EndsWith(".js"))
-        {
-            lowercaseName += ".js";
-        }
-        this.FileName = lowercaseName;
-    }
-
-    public string ModuleName { get; }
-
-    public List<JsFragment> Fragments { get; } = new List<JsFragment>();
-
-    public string FileName { get; }
-
-    public string ResourceId => FileName;
-
-    public IReadOnlyList<IDependency> RequiredDependencies => this.Fragments.SelectMany(x => x.RequiredDependencies).ToList();
-    public IReadOnlyList<IDependency> ProvidedDependencies => Fragments;
-
-    public string Package { get; }
-
-
-    public JsModuleFile Add(JsFragment jsFragment)
-    {
-        if (!Fragments.Any(x => x.DependencyId == jsFragment.DependencyId))
-        {
-            this.Fragments.Add(jsFragment);
-        }
-
-        return this;
-    }
-
-    public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)
-    {
-        var content = ToJs(resourceResolver, serializer, new ToJavaScriptOptions());
-        return hasher.Hash(content);
-    }
-
-    public void Import(HtmlBuilder b)
-    {
-        var scriptPath = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
-        b.HeadAppend(
-            b.HtmlScript(
-                b =>
-                {
-                    b.SetTypeModule();
-                    b.SetSrc(scriptPath);
-                }));
-    }
-
-    public string ToJs(IResourcePathResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
-    {
-        var module = ModuleBuilder.New(resourceResolver, b =>
-        {
-            foreach (var fragment in Fragments)
-            {
-                fragment.Builder(b);
-            }
-        });
-        var content = module.ToJs(jsonSerializer, options);
-        return content;
-    }
-
-    public async Task WriteAsync(Stream stream, ResourceBuilderOptions options)
-    {
-        var content = this.ToJs(options.ResourceResolver, options.JsonSerializer, options.ToJavaScriptOptions);
-        await stream.WriteStringAsync(content);
-    }
-}
-
 public interface ICustomElement : IDependency, IInlineImport
 {
     string Tag { get; }
     Action<ModuleBuilder> BuildModule { get; }
+
+    public JsModuleFile GetModule();
 }
 
 /// <summary>
@@ -133,22 +24,21 @@ public class CustomElement : JsFragment, ICustomElement
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    public CustomElement(string tag, Action<ModuleBuilder> buildModule): base($"custom-element-{tag}", buildModule)
+    public CustomElement(string tag, Action<ModuleBuilder> buildModule) : base($"custom-element-{tag}", buildModule)
     {
         this.Tag = tag;
     }
 
-    //void IInlineImport.Import(HtmlBuilder b)
-    //{
-    //    b.HeadAppend(
-    //        b.HtmlScriptModule(
-    //            b =>
-    //            {
-    //            },
-    //            BuildModule));
-    //}
-
-
+    public JsModuleFile GetModule()
+    {
+        var mainFnName = $"run_{ModuleBuilder.SanitizeName(Tag)}";
+        return new JsModuleFile(
+            ModuleBuilder.SanitizeName(Tag),
+            ModuleBuilder.SanitizeName(Tag))
+            .Add(new JsFragment(
+                mainFnName,
+                BuildModule));
+    }
 }
 
 public interface IHasInitProps<TProps>
@@ -221,7 +111,7 @@ public abstract class CustomElement<TModel> : ICustomElement
     // style cannot be set on shadow root, so hide this one until I figure out how to do it better
     private IRootControl Root(Action<PropsBuilder<object>> setProps, params Var<IVNode>[] children)
     {
-        return new RootControl() { RootVirtualNode = rootLayoutBuilder.Tag(this.layoutRootTag, setProps,  children) };
+        return new RootControl() { RootVirtualNode = rootLayoutBuilder.Tag(this.layoutRootTag, setProps, children) };
     }
 
     public IRootControl Root(params Var<IVNode>[] children)
@@ -259,12 +149,23 @@ public abstract class CustomElement<TModel> : ICustomElement
 
     void IInlineImport.Import(HtmlBuilder b)
     {
-
         b.HeadAppend(
             b.HtmlScriptModule(
                 b =>
                 {
                 },
+                BuildModule));
+    }
+
+    public JsModuleFile GetModule()
+    {
+        //var tag = ModuleBuilder.SanitizeName(Tag);
+        //var mainFnName = $"run_{ModuleBuilder.SanitizeName(Tag)}";
+        return new JsModuleFile(
+            ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name),
+            ModuleBuilder.SanitizeName(Tag))
+            .Add(new JsFragment(
+                this.DependencyId,
                 BuildModule));
     }
 }
@@ -399,7 +300,8 @@ public static partial class CustomElementExtensions
     {
         var customElement = new T();
         b.TrackWebComponent(customElement.Tag);
-        b.Require(new JsFragment(customElement.Tag, customElement.BuildModule));
+        b.Require(customElement);
+        //b.Require(new JsFragment(customElement.DependencyId, customElement.BuildModule));
         return customElement;
     }
 }

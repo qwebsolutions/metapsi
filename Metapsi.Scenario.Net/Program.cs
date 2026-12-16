@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Tasks;
-using static IUserService;
 
 public interface IGlobalServices
 {
@@ -115,13 +114,32 @@ public class RequestServices : IRequestServices
     public IRoutesService Routes { get; }
 }
 
+public class OverrideDependencies : IDependencyResolver
+{
+    public OverrideDependencies()
+    {
+
+    }
+    public IInlineImport GetImport(IDependency dependency)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public IResourceContent GetResolvingResource(IDependency dependency)
+    {
+        throw new System.NotImplementedException();
+    }
+}
+
 public class Program
 {
     public static async Task Main()
     {
         var globalServices = new GlobalServices(new MessagesRepository());
 
-        var builder = WebApplication.CreateBuilder().AddMetapsi();
+        var builder = WebApplication.CreateBuilder();
+        builder.Services.AddSingleton<IDependencyResolver>(new OverrideDependencies());
+        builder.AddMetapsi();
 
         builder.Services.AddSingleton<IGlobalServices>(globalServices);
         builder.Services.AddTransient<IRequestServices>(services =>
@@ -130,18 +148,18 @@ public class Program
             return new RequestServices(globalServices, httpContext);
         });
 
-        ResourceRepository.Default.Register(
-            new CssFile("samples","styles")
-            .Add(Stylesheet.DefaultText()));
-        ResourceRepository.Default.Register(
-            new JsModuleFile("samples", "alert-test").Add(new JsFragment("alert-test", b =>
-            {
-                b.Call(
-                    b =>
-                    {
-                        b.Alert("TEST!");
-                    });
-            })));
+        //ResourceRepository.Default.Register(
+        //    new CssFile("samples","styles")
+        //    .Add(Stylesheet.DefaultText()));
+        //ResourceRepository.Default.Register(
+        //    new JsModuleFile("samples", "alert-test").Add(new JsFragment("alert-test", b =>
+        //    {
+        //        b.Call(
+        //            b =>
+        //            {
+        //                b.Alert("TEST!");
+        //            });
+        //    })));
         ResourceRepository.Default.Register(new SharedApp().GetModule());
         ResourceRepository.Default.Register(new TestClientApp().GetModule());
 
