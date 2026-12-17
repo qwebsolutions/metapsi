@@ -25,7 +25,7 @@ internal class RequiredDependenciesTracker
     }
 }
 
-internal static class RequiredDependenciesExtension
+public static class RequiredDependenciesExtension
 {
     public static void RequireAll(this ICanRequireDependency canRequireDependency, IHasDependencyRequirements hasDependencyRequirements)
     {
@@ -118,13 +118,15 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     {
         var b = this;
         b.HeadAppend(
-            b.HtmlMeta(
+            b.Tag(
+                "meta",
                 b =>
                 {
                     b.SetAttribute("name", "viewport");
                     b.SetAttribute("content", "width=device-width, initial-scale=1");
                 }),
-            b.HtmlMeta(
+            b.Tag(
+                "meta",
                 b =>
                 {
                     b.SetAttribute("charset", "UTF-8");
