@@ -96,7 +96,7 @@ public static partial class HtmlFormControl
     /// <summary>
     /// Builds a virtual "form" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlForm(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlForm>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlForm(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlForm>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("form", buildProps, children);
     }
@@ -104,7 +104,7 @@ public static partial class HtmlFormControl
     /// <summary>
     /// Builds a virtual "form" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlForm(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlForm>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlForm(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlForm>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("form", buildProps, children);
     }

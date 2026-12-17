@@ -96,7 +96,7 @@ public static partial class HtmlFieldsetControl
     /// <summary>
     /// Builds a virtual "fieldset" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlFieldset(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlFieldset>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlFieldset(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlFieldset>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("fieldset", buildProps, children);
     }
@@ -104,7 +104,7 @@ public static partial class HtmlFieldsetControl
     /// <summary>
     /// Builds a virtual "fieldset" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlFieldset(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlFieldset>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlFieldset(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlFieldset>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("fieldset", buildProps, children);
     }

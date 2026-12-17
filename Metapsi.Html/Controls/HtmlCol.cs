@@ -96,7 +96,7 @@ public static partial class HtmlColControl
     /// <summary>
     /// Builds a virtual "col" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlCol>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlCol>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("col", buildProps, children);
     }
@@ -104,7 +104,7 @@ public static partial class HtmlColControl
     /// <summary>
     /// Builds a virtual "col" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlCol>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCol(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlCol>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("col", buildProps, children);
     }

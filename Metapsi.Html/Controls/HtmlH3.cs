@@ -96,7 +96,7 @@ public static partial class HtmlH3Control
     /// <summary>
     /// Builds a virtual "h3" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH3(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlH3>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH3(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlH3>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("h3", buildProps, children);
     }
@@ -104,7 +104,7 @@ public static partial class HtmlH3Control
     /// <summary>
     /// Builds a virtual "h3" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH3(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.PropsBuilder<HtmlH3>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH3(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlH3>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("h3", buildProps, children);
     }
