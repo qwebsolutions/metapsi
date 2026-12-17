@@ -43,7 +43,7 @@ public class WebApplicationBuilder
         {
             resourceWriter = new Metapsi.Web.DirectResourceWriter(this.ResourceRepository);
         }
-        this.DependencyResolver = new Metapsi.Html.DependencyResolver(this.ResourceRepository);
+        //this.DependencyResolver = new Metapsi.Html.DependencyResolver(this.ResourceRepository);
         this.ResourceWriter = resourceWriter;
     }
     

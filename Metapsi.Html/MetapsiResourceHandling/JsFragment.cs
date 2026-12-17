@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Metapsi.Html;
 
-public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
+public class JsFragment : IDependency, IHasDependencyRequirements
 {
     public string DependencyId { get; }
     public Action<ModuleBuilder> Builder { get; }
@@ -27,27 +27,50 @@ public class JsFragment : IDependency, IInlineImport, IHasDependencyRequirements
         });
     }
 
-    void IInlineImport.Import(HtmlBuilder b)
-    {
-        var resource = b.DependencyResolver.GetResolvingResource(this);
-        if (resource == null)
-        {
-            b.HeadAppend(b.HtmlScriptModule(this.Builder));
-        }
-        else
-        {
-            var path = b.ResolvePath(new ResourceIdentifier(resource.Package, ResourceIdentifier.DynamicVersion, resource.FileName));
-            b.HeadAppend(b.HtmlScript(
-                b =>
-                {
-                    b.SetTypeModule();
-                    b.SetSrc(path);
-                }));
-        }
-    }
+    //void IInlineImport.Import(HtmlBuilder b)
+    //{
+    //    var resource = b.DependencyResolver.GetResolvingResource(this);
+    //    if (resource == null)
+    //    {
+    //        b.HeadAppend(b.HtmlScriptModule(this.Builder));
+    //    }
+    //    else
+    //    {
+    //        var path = b.ResolvePath(new ResourceIdentifier(resource.Package, ResourceIdentifier.DynamicVersion, resource.FileName));
+    //        b.HeadAppend(b.HtmlScript(
+    //            b =>
+    //            {
+    //                b.SetTypeModule();
+    //                b.SetSrc(path);
+    //            }));
+    //    }
+    //}
 
     public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
     {
         return this.DependencyId;
+    }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var resolvingResource = dependencyResolver.GetResolvingResource(this);
+        if (resolvingResource != null)
+        {
+            var path = b.ResolvePath(new ResourceIdentifier(resolvingResource.Package, ResourceIdentifier.DynamicVersion, resolvingResource.FileName));
+            var tag = b.HtmlScript(
+                b =>
+                {
+                    b.SetTypeModule();
+                    b.SetSrc(path);
+                });
+            return new Metapsi.DependencyImport(tag, resolvingResource.RequiredDependencies, resolvingResource.ProvidedDependencies);
+        }
+        else
+        {
+            return new Metapsi.DependencyImport(
+                b.HtmlScriptModule(this.Builder),
+                this.RequiredDependencies,
+                new List<IDependency>() { this });
+        }
     }
 }

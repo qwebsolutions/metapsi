@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Metapsi.Html;
 
-public class DependencyImport : IInlineImport, IHasDependencyRequirements, IProvidesDependencies
+public class DependencyImport : IHasDependencyRequirements, IProvidesDependencies
 {
     public DependencyImport(IEnumerable<IDependency> requiredDependencies, IEnumerable<IDependency> providedDependencies, System.Action<HtmlBuilder> import)
     {

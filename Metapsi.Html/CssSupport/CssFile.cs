@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Metapsi;
 
 namespace Metapsi.Html;
 
-public class CssFile : IResourceContent, IInlineImport, IProvidesDependencies
+public class CssFile : IResourceContent, IProvidesDependencies
 {
     public CssFile(string package, string fileName)
     {
@@ -43,16 +41,16 @@ public class CssFile : IResourceContent, IInlineImport, IProvidesDependencies
         return hasher.Hash(content);
     }
 
-    public void Import(HtmlBuilder b)
-    {
-        var path = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
-        b.HeadAppend(b.HtmlLink(
-            b =>
-            {
-                b.SetRel("stylesheet");
-                b.SetHref(path);
-            }));
-    }
+    //public void Import(HtmlBuilder b)
+    //{
+    //    var path = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
+    //    b.HeadAppend(b.HtmlLink(
+    //        b =>
+    //        {
+    //            b.SetRel("stylesheet");
+    //            b.SetHref(path);
+    //        }));
+    //}
 
     public string ToCss(IResourcePathResolver resourceResolver, ToCssOptions toCssOptions = null)
     {

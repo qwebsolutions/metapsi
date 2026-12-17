@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Metapsi.Html;
 
-public partial class ResourceRepository
+public partial class ResourceRepository : IDependencyResolver
 {
     public IJsonSerializer JsonSerializer { get; }
     public IHasher Hasher { get; }
@@ -61,11 +61,18 @@ public partial class ResourceRepository
 
     public HtmlBuilder GetHtmlBuilder(IResourcePathResolver resourcePathResolver)
     {
-        var htmlBuilder = new HtmlBuilder(
-            resourcePathResolver,
-            new Metapsi.Html.DependencyResolver(this));
+        var htmlBuilder = new HtmlBuilder(resourcePathResolver);
 
         return htmlBuilder;
+    }
+
+    public IResourceContent GetResolvingResource(IDependency dependency)
+    {
+        if(this.TryGetByDependencyId(dependency.DependencyId, out IResourceContent resource))
+        {
+            return resource;
+        }
+        return null;
     }
 }
 

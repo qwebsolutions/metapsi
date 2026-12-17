@@ -14,7 +14,7 @@ namespace Metapsi.Html;
 //    }
 //}
 
-public class CssFragment : IDependency, IInlineImport
+public class CssFragment : IDependency
 {
     public string DependencyId { get; }
     public Action<StylesheetBuilder> Builder { get; }
@@ -51,10 +51,10 @@ public class CssFragment : IDependency, IInlineImport
     //    //this.DependencyId = WebResourceBuilder.Hash(outRule);
     //}
 
-    void IInlineImport.Import(HtmlBuilder b)
-    {
-        b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
-    }
+    //void IInlineImport.Import(HtmlBuilder b)
+    //{
+    //    b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
+    //}
 
     public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
     {
@@ -65,6 +65,30 @@ public class CssFragment : IDependency, IInlineImport
         this.Builder(cssBuilder);
         var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
         return hasher.Hash(outRule);
+    }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var resolvingResource = dependencyResolver.GetResolvingResource(this);
+        if (resolvingResource != null)
+        {
+            var path = b.ResolvePath(new ResourceIdentifier(resolvingResource.Package, ResourceIdentifier.DynamicVersion, resolvingResource.FileName));
+            var tag = b.HtmlLink(
+                    b =>
+                    {
+                        b.SetRel("stylesheet");
+                        b.SetHref(path);
+                    });
+            return new Metapsi.DependencyImport(
+                tag,
+                resolvingResource.RequiredDependencies,
+                resolvingResource.ProvidedDependencies);
+        }
+        else
+        {
+            var tag = b.HtmlStyle(b => { }, b => Builder(b));
+            return new Metapsi.DependencyImport(tag, this.RequiredDependencies, this.ProvidedDependencies);
+        }
     }
 }
 

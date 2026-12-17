@@ -8,7 +8,7 @@ using System.IO;
 
 namespace Metapsi.Html;
 
-public interface ICustomElement : IDependency, IInlineImport
+public interface ICustomElement : IDependency
 {
     string Tag { get; }
     Action<ModuleBuilder> BuildModule { get; }
@@ -147,15 +147,15 @@ public abstract class CustomElement<TModel> : ICustomElement
         });
     }
 
-    void IInlineImport.Import(HtmlBuilder b)
-    {
-        b.HeadAppend(
-            b.HtmlScriptModule(
-                b =>
-                {
-                },
-                BuildModule));
-    }
+    //void IInlineImport.Import(HtmlBuilder b)
+    //{
+    //    b.HeadAppend(
+    //        b.HtmlScriptModule(
+    //            b =>
+    //            {
+    //            },
+    //            BuildModule));
+    //}
 
     public JsModuleFile GetModule()
     {
@@ -167,6 +167,32 @@ public abstract class CustomElement<TModel> : ICustomElement
             .Add(new JsFragment(
                 this.DependencyId,
                 BuildModule));
+    }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var resolvingResource = dependencyResolver.GetResolvingResource(this);
+        if (resolvingResource != null)
+        {
+            var path = b.ResolvePath(new ResourceIdentifier(resolvingResource.Package, ResourceIdentifier.DynamicVersion, resolvingResource.FileName));
+            var tag = b.HtmlScript(
+                b =>
+                {
+                    b.SetSrc(path);
+                });
+            return new Metapsi.DependencyImport(tag, resolvingResource.RequiredDependencies, resolvingResource.ProvidedDependencies);
+        }
+        else
+        {
+            return new Metapsi.DependencyImport(
+                b.HtmlScriptModule(
+                    b =>
+                    {
+                    },
+                    BuildModule),
+                this.RequiredDependencies,
+                this.ProvidedDependencies);
+        }
     }
 }
 

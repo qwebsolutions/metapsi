@@ -17,7 +17,7 @@ namespace Metapsi.Web
            this WebApplicationBuilder builder)
         {
             builder.Services.TryAddSingleton<IResourceWriter>(new DirectResourceWriter(ResourceRepository.Default));
-            builder.Services.TryAddSingleton<IDependencyResolver>(new DependencyResolver(ResourceRepository.Default));
+            //builder.Services.TryAddSingleton<IDependencyResolver>(new DependencyResolver(ResourceRepository.Default));
             builder.Services.AddHttpContextAccessor();
             builder.Services.ConfigureHttpJsonOptions(options =>
             {
@@ -67,10 +67,9 @@ namespace Metapsi.Web
 
         public static HtmlDocument BuildHtmlDocument(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
-            var dependencyResolver = httpContext.GetDependencyResolver();
-            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), dependencyResolver);
+            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver());
             buildHtml(htmlBuilder);
-            return htmlBuilder.GetHtmlDocument();
+            return htmlBuilder.GetHtmlDocument(httpContext.GetDependencyResolver());
         }
 
         public static RouteHandlerBuilder UseResourceFiles(this IEndpointRouteBuilder endpoint)

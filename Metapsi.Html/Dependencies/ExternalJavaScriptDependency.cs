@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Metapsi.Html;
 
@@ -24,9 +25,9 @@ namespace Metapsi.Html;
 //    }
 //}
 
-public class ExternalStyleSheetDependency : IDependency
+public class EmbeddedStyleSheetDependency : IDependency
 {
-    public ExternalStyleSheetDependency(string package, string version, string fileName)
+    public EmbeddedStyleSheetDependency(string package, string version, string fileName)
     {
         Package = package;
         Version = version;
@@ -43,11 +44,30 @@ public class ExternalStyleSheetDependency : IDependency
     {
         return this.DependencyId;
     }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var path = b.ResolvePath(new ResourceIdentifier(this.Package, this.Version, this.FileName));
+        if (string.IsNullOrEmpty(path))
+        {
+            throw new Exception($"Stylesheet cannot be resolved: {FileName}");
+        }
+
+        return new Metapsi.DependencyImport(
+            b.HtmlLink(
+                b =>
+                {
+                    b.SetRel("stylesheet");
+                    b.SetHref(path);
+                }),
+            new List<IDependency>(),
+            new List<IDependency>());
+    }
 }
 
-public class ExternalScriptDependency : IDependency
+public class EmbeddedScriptDependency : IDependency
 {
-    public ExternalScriptDependency(string package, string version, string fileName)
+    public EmbeddedScriptDependency(string package, string version, string fileName)
     {
         Package = package;
         Version = version;
@@ -64,13 +84,23 @@ public class ExternalScriptDependency : IDependency
     {
         return this.DependencyId;
     }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var path = b.ResolvePath(new ResourceIdentifier(this.Package, this.Version, this.FileName));
+        if (string.IsNullOrEmpty(path))
+        {
+            throw new Exception($"Script cannot be resolved: {FileName}");
+        }
+
+        return new Metapsi.DependencyImport(
+            b.HtmlScript(
+                b =>
+                {
+                    b.SetTypeModule();
+                    b.SetSrc(path);
+                }),
+            new List<IDependency>(),
+            new List<IDependency>());
+    }
 }
-
-//public class CustomElementDependency : IDependency
-//{
-//    public string Package { get; set; }
-//    public string Version { get; set; }
-//    public string Tag { get; set; }
-
-//    public string DependencyId => $"custom-element/{Package}/version/{Tag}";
-//}

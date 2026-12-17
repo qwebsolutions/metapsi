@@ -5,10 +5,10 @@ using System.Linq;
 
 namespace Metapsi.Html;
 
-public interface IInlineImport : IHasDependencyRequirements, IProvidesDependencies
-{
-    void Import(HtmlBuilder b);
-}
+//public interface IInlineImport : IHasDependencyRequirements, IProvidesDependencies
+//{
+//    void Import(HtmlBuilder b);
+//}
 
 internal class RequiredDependenciesTracker
 {
@@ -56,18 +56,17 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     public HtmlTag Body { get; } = new HtmlTag("body");
 
     public HtmlBuilder(
-        IResourcePathResolver resourceResolver,
-        IDependencyResolver dependencyResolver)
+        IResourcePathResolver resourceResolver)
     {
         this.AddDefaultHead();
         this.ResourceResolver = resourceResolver;
         //this.jsonSerializer = jsonSerializer;
         //this.hasher = hasher;
-        DependencyResolver = dependencyResolver;
+        //DependencyResolver = dependencyResolver;
     }
 
     public IResourcePathResolver ResourceResolver { get; private set; }
-    public IDependencyResolver DependencyResolver { get; }
+    //public IDependencyResolver DependencyResolver { get; }
 
     public string ResolvePath(ResourceIdentifier resource)
     {
@@ -152,17 +151,17 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
     //    return b.Document;
     //}
 
-    private void ResolveDependencies()
+    private void ResolveDependencies(IDependencyResolver dependencyResolver)
     {
         foreach (var topDependency in new List<IDependency>(this.requiredDependenciesTracker.RequiredDependencies))
         {
-            ResolveDependency(this, this.DependencyResolver, topDependency, new HashSet<string>());
+            ResolveDependency(this, dependencyResolver, topDependency, new HashSet<string>());
         }
     }
 
-    public HtmlDocument GetHtmlDocument()
+    public HtmlDocument GetHtmlDocument(IDependencyResolver dependencyResolver)
     {
-        this.ResolveDependencies();
+        this.ResolveDependencies(dependencyResolver);
         return new HtmlDocument(this.Head, this.Body);
     }
 
@@ -171,8 +170,10 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
         // They're not compared to the ones that are already added
         // The're compared to the ones that are registered in the provider
 
-        var import = dependencyResolver.GetImport(required);
-        foreach(var transientResolved in import.ProvidedDependencies)
+        var import = required.GetImport(new HtmlBuilder(b.ResourceResolver), dependencyResolver);
+
+        //var import = dependencyResolver.GetImport(required);
+        foreach (var transientResolved in import.ProvidedDependencies)
         {
             resolvedDependencyIds.Add(transientResolved.DependencyId);
         }
@@ -181,7 +182,10 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
             resolvedDependencyIds.Add(transientDependency.DependencyId);
             ResolveDependency(b, dependencyResolver, transientDependency, resolvedDependencyIds);
         }
-        import.Import(b);
+        if (import.ImportTag != null)
+        {
+            b.HeadAppend(import.ImportTag);
+        }
     }
 
     public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)

@@ -6,7 +6,7 @@ using System.IO;
 
 namespace Metapsi.Html;
 
-public class JsModuleFile : IResourceContent, IInlineImport
+public class JsModuleFile : IResourceContent
 {
     public JsModuleFile(string package, string moduleName)
     {

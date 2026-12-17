@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Metapsi.Html;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -13,6 +14,22 @@ public interface IDependency
     /// The ID of the dependency instance. Must be unique so we know if it's already resolved or not
     /// </summary>
     string DependencyId { get; }
+
+    DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver);
+}
+
+public class DependencyImport: IHasDependencyRequirements, IProvidesDependencies
+{
+    public DependencyImport(IHtmlNode importTag, IReadOnlyList<IDependency> requiredDependencies, IReadOnlyList<IDependency> providedDependencies)
+    {
+        ImportTag = importTag;
+        RequiredDependencies = requiredDependencies;
+        ProvidedDependencies = providedDependencies;
+    }
+
+    public IHtmlNode ImportTag { get; set; }
+    public IReadOnlyList<IDependency> RequiredDependencies { get; }
+    public IReadOnlyList<IDependency> ProvidedDependencies { get; }
 }
 
 /// <summary>

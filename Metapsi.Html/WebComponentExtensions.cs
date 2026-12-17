@@ -12,12 +12,10 @@ public class WebComponentTrackerNode : IHtmlNode
 
     public bool IsEquivalentTo(IHtmlNode other)
     {
-        if (other == null) return false;
-        WebComponentTracker webComponentTracker = other as WebComponentTracker;
-        if (webComponentTracker == null) return false;
-
         // It should be just one tracker per document
-        return true;
+
+        if (other == null) return false;
+        return other is WebComponentTrackerNode;
     }
 
     public string ToHtml(ToHtmlOptions options)
@@ -26,7 +24,7 @@ public class WebComponentTrackerNode : IHtmlNode
     }
 }
 
-public class WebComponentTracker: IDependency, IInlineImport
+public class WebComponentTracker : IDependency
 {
     public WebComponentTracker(string tag)
     {
@@ -58,6 +56,13 @@ public class WebComponentTracker: IDependency, IInlineImport
         }
 
         return trackerNode as WebComponentTrackerNode;
+    }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var trackerNode = GetWebComponentTrackerNode(b);
+        trackerNode.Tags.Add(this.Tag);
+        return new Metapsi.DependencyImport(null, new List<IDependency>(), new List<IDependency>());
     }
 }
 
