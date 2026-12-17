@@ -8,21 +8,21 @@ public static partial class EventExtensionsClick
     // Click with no payload
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         Var<HyperType.Action<TState>> onClick)
     {
         b.OnEventAction("click", onClick);
     }
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         System.Func<SyntaxBuilder, Var<TState>, Var<TState>> onClick)
     {
         b.OnClickAction(b.MakeAction(onClick));
     }
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         System.Func<SyntaxBuilder, Var<TState>, Var<HyperType.StateWithEffects>> onClick)
     {
         b.OnClickAction(b.MakeAction(onClick));
@@ -31,28 +31,28 @@ public static partial class EventExtensionsClick
     // Click with event
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         Var<HyperType.Action<TState, PointerEvent>> onClick)
     {
         b.OnClickAction(onClick.As<HyperType.Action<TState>>());
     }
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         System.Func<SyntaxBuilder, Var<TState>, Var<PointerEvent>, Var<TState>> onClick)
     {
         b.OnClickAction(b.MakeAction(onClick));
     }
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         Var<HyperType.Action<TState, Html.Event>> onClick)
     {
         b.OnClickAction(onClick.As<HyperType.Action<TState, PointerEvent>>());
     }
 
     public static void OnClickAction<TState, TControl>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         System.Func<SyntaxBuilder, Var<TState>, Var<Html.Event>, Var<TState>> onClick)
     {
         b.OnClickAction(b.MakeAction(onClick));

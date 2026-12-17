@@ -44,12 +44,12 @@ public static partial class HtmlSelectControl
 
 public static partial class HtmlButtonControl
 {
-    public static void SetValue(this PropsBuilder<HtmlButton> b, Var<string> value)
+    public static void SetValue(this HtmlPropsBuilder<HtmlButton> b, Var<string> value)
     {
-        b.SetAttribute("value", value);
+        b.SetAttribute(b.Const("value"), value);
     }
 
-    public static void SetValue(this PropsBuilder<HtmlButton> b, string value)
+    public static void SetValue(this HtmlPropsBuilder<HtmlButton> b, string value)
     {
         b.SetValue(b.Const(value));
     }

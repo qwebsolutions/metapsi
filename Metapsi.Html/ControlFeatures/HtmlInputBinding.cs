@@ -25,13 +25,13 @@ public partial class HtmlInput
 
 public static partial class HtmlInputControl
 {
-    public static void SetChecked(this PropsBuilder<HtmlInput> b, Var<bool> @checked)
+    public static void SetChecked(this HtmlPropsBuilder<HtmlInput> b, Var<bool> @checked)
     {
         b.Set(x => x.@checked, @checked);
     }
 
     public static void BindTo<TEntity>(
-        this PropsBuilder<HtmlInput> b,
+        this HtmlPropsBuilder<HtmlInput> b,
         Var<TEntity> entityRef,
         System.Linq.Expressions.Expression<System.Func<TEntity, string>> onProperty)
     {
@@ -83,7 +83,7 @@ public static partial class HtmlInputControl
     }
 
     public static void BindTo<TEntity>(
-        this PropsBuilder<HtmlInput> b,
+        this HtmlPropsBuilder<HtmlInput> b,
         Var<TEntity> entityRef,
         System.Linq.Expressions.Expression<System.Func<TEntity, bool>> onProperty)
     {

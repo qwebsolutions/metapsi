@@ -24,11 +24,11 @@ public static class HtmlDisabledAttributeExtensions
         b.SetAttribute("disabled");
     }
 
-    public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, Var<bool> value)
-        where TControl : IHasDisabledAttribute, new()
-    {
-        b.SetAttribute("disabled", value);
-    }
+    //public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, Var<bool> value)
+    //    where TControl : IHasDisabledAttribute, new()
+    //{
+    //    b.SetAttribute("disabled", value);
+    //}
 
     public static void SetDisabled<TControl>(this IAttributesBuilder<TControl> b, Var<bool> value)
         where TControl : IHasDisabledAttribute, new()
@@ -36,9 +36,9 @@ public static class HtmlDisabledAttributeExtensions
         b.SetAttribute(b.Const("disabled"), value);
     }
 
-    public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, bool value)
-        where TControl : IHasDisabledAttribute, new()
-    {
-        b.SetDisabled(b.Const(value));
-    }
+    //public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, bool value)
+    //    where TControl : IHasDisabledAttribute, new()
+    //{
+    //    b.SetDisabled(b.Const(value));
+    //}
 }

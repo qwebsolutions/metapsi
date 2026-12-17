@@ -25,7 +25,7 @@ public static partial class EventExtensions
     //}
 
     public static void OnEventAction<TControl, TState, TEvent>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         string eventName,
         Var<HyperType.Action<TState, TEvent>> action)
         where TEvent: Event
@@ -37,7 +37,7 @@ public static partial class EventExtensions
     }
 
     public static void OnEventAction<TControl, TState>(
-        this PropsBuilder<TControl> b,
+        this HtmlPropsBuilder<TControl> b,
         string eventName,
         Var<HyperType.Action<TState>> action)
     {

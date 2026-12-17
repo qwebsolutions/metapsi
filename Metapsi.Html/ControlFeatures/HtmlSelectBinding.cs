@@ -12,7 +12,7 @@ public partial class HtmlSelect
 public static partial class HtmlSelectControl
 {
     public static void BindTo<TEntity>(
-        this PropsBuilder<HtmlSelect> b,
+        this HtmlPropsBuilder<HtmlSelect> b,
         Var<TEntity> entityRef,
         System.Linq.Expressions.Expression<System.Func<TEntity, string>> onProperty)
     {

@@ -11,7 +11,7 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
 
     Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
-        return this.Tag<TTag>(tagName, (PropsBuilder<TTag> b) => setProps(b), children);
+        return this.Tag<TTag>(tagName, (HtmlPropsBuilder<TTag> b) => setProps(b), children);
     }
 
     Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
@@ -19,11 +19,11 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
         return this.Tag(this.Const(tagName), setProps, children);
     }
 
-    public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<PropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    public Var<IVNode> Tag<TTag>(Var<string> tagName, Action<HtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         var props = this.NewObj<object>().As<TTag>();
         var thisSyntaxBuilder = this as ISyntaxBuilder;
-        var propsBuilder = new PropsBuilder<TTag>(thisSyntaxBuilder.ModuleBuilder, thisSyntaxBuilder.GetNodes(), props);
+        var propsBuilder = new HtmlPropsBuilder<TTag>(thisSyntaxBuilder.ModuleBuilder, thisSyntaxBuilder.GetNodes(), props);
         if (setProps != null)
         {
             setProps(propsBuilder);
@@ -38,7 +38,7 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
         return vNode;
     }
 
-    public Var<IVNode> Tag<TTag>(string tagName, Action<PropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    public Var<IVNode> Tag<TTag>(string tagName, Action<HtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         return this.Tag(this.Const(tagName), setProps, children);
     }
@@ -139,12 +139,12 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
 
 public static partial class ClientLayoutBuilderExtensions
 {
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.HtmlPropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag(tagName, buildProps, b.List(children));
     }
 
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<Metapsi.Syntax.PropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<Metapsi.Syntax.HtmlPropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag<TTag>(tagName, buildProps, b.List(children));
     }
