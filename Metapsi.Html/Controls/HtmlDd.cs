@@ -64,7 +64,7 @@ public static partial class HtmlDdControl
     /// <summary>
     /// Builds a "dd" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDd>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlDd>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("dd", setProps, children);
     }
@@ -80,7 +80,7 @@ public static partial class HtmlDdControl
     /// <summary>
     /// Builds a "dd" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlDd>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlDd(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlDd>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("dd", setProps, children);
     }

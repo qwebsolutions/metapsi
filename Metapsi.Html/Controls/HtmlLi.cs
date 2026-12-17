@@ -64,7 +64,7 @@ public static partial class HtmlLiControl
     /// <summary>
     /// Builds a "li" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLi(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlLi>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLi(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlLi>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("li", setProps, children);
     }
@@ -80,7 +80,7 @@ public static partial class HtmlLiControl
     /// <summary>
     /// Builds a "li" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLi(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlLi>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLi(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlLi>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("li", setProps, children);
     }

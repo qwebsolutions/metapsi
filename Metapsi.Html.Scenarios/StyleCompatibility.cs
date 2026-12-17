@@ -81,7 +81,7 @@ public static class StyleCompatibility
     }
 
 
-    public static void SetStickyHeaderStyle(this IHtmlPropsBuilder b)
+    public static void SetStickyHeaderStyle(this IAttributesBuilder b)
     {
         b.AddStyle("position", "sticky");
         b.AddStyle("top", "0");

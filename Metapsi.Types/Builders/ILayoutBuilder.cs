@@ -13,8 +13,8 @@ public interface IVNode { }
 /// These are oposites based on the runtime environment (server or browser) </remarks>
 public interface ILayoutBuilder : ITransformationsBuilder<ILayoutBuilder>, ICanRequireDependency
 {
-    Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children);
-    Var<IVNode> Tag<TTag>(string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children);
+    Var<IVNode> Tag<TTag>(Var<string> tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children);
+    Var<IVNode> Tag<TTag>(string tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children);
 
     Var<IVNode> Text(Var<string> text);
     Var<IVNode> Text(string text);
@@ -29,12 +29,12 @@ public static class ILayoutBuilderExtensions
 {
     // 3 parameters - Var<string> tag, setProps, Var<List<IVNode>> is the default in ILayoutBuilder
 
-    public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, params Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, Var<string> tagName, Action<IAttributesBuilder<TTag>> setProps, params Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag<TTag>(tagName, setProps, b.List(children));
     }
 
-    public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, params Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> Tag<TTag>(this ILayoutBuilder b, string tagName, Action<IAttributesBuilder<TTag>> setProps, params Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag<TTag>(tagName, setProps, b.List(children));
     }

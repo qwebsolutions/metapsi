@@ -108,12 +108,12 @@ public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDe
         return new ServerVar<IVNode>(new HtmlTag(tagName, attributesBuilder.Attributes, GetValue(children).Cast<IHtmlNode>()));
     }
 
-    Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         return this.Tag<TTag>(tagName, setProps, children);
     }
 
-    Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         return this.Tag<TTag>(tagName, setProps, children);
     }

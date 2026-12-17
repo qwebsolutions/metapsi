@@ -7,12 +7,12 @@ namespace Metapsi.Html;
 
 public static class GlobalAttributeExtensions
 {
-    public static void SetId(this IHtmlPropsBuilder b, string id)
+    public static void SetId(this IAttributesBuilder b, string id)
     {
         b.SetAttribute("id", id);
     }
 
-    public static void SetSlot(this IHtmlPropsBuilder b, string slot)
+    public static void SetSlot(this IAttributesBuilder b, string slot)
     {
         b.SetAttribute("slot", slot);
     }

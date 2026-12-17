@@ -12,7 +12,7 @@ namespace Metapsi
         public void AddStyle(string property, string value);
     }
 
-    public interface IHtmlPropsBuilder : IStyleBuilder, ICanRequireDependency, IConstBuilder, ILambdaExpressionBuilder, INullCheckBuilder
+    public interface IAttributesBuilder : IStyleBuilder, ICanRequireDependency, IConstBuilder, ILambdaExpressionBuilder, INullCheckBuilder
     {
         /// <summary>
         /// Sets HTML attribute to specific value
@@ -38,29 +38,29 @@ namespace Metapsi
         public void AddStyle(Var<string> property, Var<string> value);
     }
 
-    public interface IHtmlPropsBuilder<T> : IHtmlPropsBuilder
+    public interface IAttributesBuilder<T> : IAttributesBuilder
     {
 
     }
 
     public static class HtmlPropsBuilderExtensions
     {
-        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<string> value)
+        public static void SetAttribute(this IAttributesBuilder b, string attribute, Var<string> value)
         {
             b.SetAttribute(b.Const(attribute), value);
         }
 
-        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<bool> value)
+        public static void SetAttribute(this IAttributesBuilder b, string attribute, Var<bool> value)
         {
             b.SetAttribute(b.Const(attribute), value);
         }
 
-        public static void SetAttribute(this IHtmlPropsBuilder b, string attribute, Var<int> value)
+        public static void SetAttribute(this IAttributesBuilder b, string attribute, Var<int> value)
         {
             b.SetAttribute(b.Const(attribute), value);
         }
 
-        public static void AddStyle(this IHtmlPropsBuilder b, string property, Var<string> value)
+        public static void AddStyle(this IAttributesBuilder b, string property, Var<string> value)
         {
             b.AddStyle(b.Const(property), value);
         }

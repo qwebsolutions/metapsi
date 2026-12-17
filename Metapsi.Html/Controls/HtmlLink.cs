@@ -48,7 +48,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The href attribute of the link tag
     /// </summary>
-    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlLink
+    public static void SetHref<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlLink
     {
         b.SetAttribute("href", href);
     }
@@ -56,7 +56,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The href attribute of the link tag
     /// </summary>
-    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, string href) where T: HtmlLink
+    public static void SetHref<T>(this Metapsi.IAttributesBuilder<T> b, string href) where T: HtmlLink
     {
         b.SetAttribute("href", href);
     }
@@ -64,7 +64,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The rel attribute of the link tag
     /// </summary>
-    public static void SetRel<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> rel) where T: HtmlLink
+    public static void SetRel<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> rel) where T: HtmlLink
     {
         b.SetAttribute("rel", rel);
     }
@@ -72,7 +72,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The rel attribute of the link tag
     /// </summary>
-    public static void SetRel<T>(this Metapsi.IHtmlPropsBuilder<T> b, string rel) where T: HtmlLink
+    public static void SetRel<T>(this Metapsi.IAttributesBuilder<T> b, string rel) where T: HtmlLink
     {
         b.SetAttribute("rel", rel);
     }

@@ -101,7 +101,7 @@ public static class CssFragmentExtensions
         return fragment.DependencyId;
     }
 
-    public static void AddClass(this IHtmlPropsBuilder b, System.Func<StylesheetBuilder, string> build)
+    public static void AddClass(this IAttributesBuilder b, System.Func<StylesheetBuilder, string> build)
     {
         b.AddClass(b.Require(build));
     }

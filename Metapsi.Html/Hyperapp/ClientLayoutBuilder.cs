@@ -9,12 +9,12 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
 {
     public ClientLayoutBuilder(ModuleBuilder b, List<SyntaxNode> nodes) : base(b, nodes) { }
 
-    Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    Var<IVNode> ILayoutBuilder.Tag<TTag>(Var<string> tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         return this.Tag<TTag>(tagName, (PropsBuilder<TTag> b) => setProps(b), children);
     }
 
-    Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IHtmlPropsBuilder<TTag>> setProps, Var<List<IVNode>> children)
+    Var<IVNode> ILayoutBuilder.Tag<TTag>(string tagName, Action<IAttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
         return this.Tag(this.Const(tagName), setProps, children);
     }

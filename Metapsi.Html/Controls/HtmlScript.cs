@@ -48,7 +48,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The src attribute of the script tag
     /// </summary>
-    public static void SetSrc<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> src) where T: HtmlScript
+    public static void SetSrc<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> src) where T: HtmlScript
     {
         b.SetAttribute("src", src);
     }
@@ -56,7 +56,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The src attribute of the script tag
     /// </summary>
-    public static void SetSrc<T>(this Metapsi.IHtmlPropsBuilder<T> b, string src) where T: HtmlScript
+    public static void SetSrc<T>(this Metapsi.IAttributesBuilder<T> b, string src) where T: HtmlScript
     {
         b.SetAttribute("src", src);
     }
@@ -64,7 +64,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The type attribute of the script tag
     /// </summary>
-    public static void SetType<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> type) where T: HtmlScript
+    public static void SetType<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> type) where T: HtmlScript
     {
         b.SetAttribute("type", type);
     }
@@ -72,7 +72,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The type attribute of the script tag
     /// </summary>
-    public static void SetType<T>(this Metapsi.IHtmlPropsBuilder<T> b, string type) where T: HtmlScript
+    public static void SetType<T>(this Metapsi.IAttributesBuilder<T> b, string type) where T: HtmlScript
     {
         b.SetAttribute("type", type);
     }

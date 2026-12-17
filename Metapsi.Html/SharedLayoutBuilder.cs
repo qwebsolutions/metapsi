@@ -162,7 +162,7 @@ public static class SharedLayoutBuilderExtensions
     }
 
     public static void Either<TTag>(
-        this IHtmlPropsBuilder<TTag> b,
+        this IAttributesBuilder<TTag> b,
         Action<AttributesBuilder<TTag>> setServerSideAttributes,
         Action<PropsBuilder<TTag>> setClientSideProperties)
     {
@@ -189,7 +189,7 @@ public static class SharedLayoutBuilderExtensions
     }
 
     public static void ClientOnly<TTag>(
-        this IHtmlPropsBuilder<TTag> b,
+        this IAttributesBuilder<TTag> b,
         Action<PropsBuilder<TTag>> setClientSideProperties)
     {
         b.Either(b => { }, setClientSideProperties);

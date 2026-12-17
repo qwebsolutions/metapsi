@@ -6,7 +6,7 @@ using System.Linq.Expressions;
 
 namespace Metapsi.Html;
 
-public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
+public class AttributesBuilder : IAttributesBuilder, IHasDependencyRequirements
 {
     private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
     private readonly IResourcePathResolver resourceResolver;
@@ -206,7 +206,7 @@ public class AttributesBuilder : IHtmlPropsBuilder, IHasDependencyRequirements
 }
 
 
-public class AttributesBuilder<TTag> : AttributesBuilder, IHtmlPropsBuilder<TTag>
+public class AttributesBuilder<TTag> : AttributesBuilder, IAttributesBuilder<TTag>
 {
     internal AttributesBuilder(IResourcePathResolver resourceResolver) : base(resourceResolver)
     {

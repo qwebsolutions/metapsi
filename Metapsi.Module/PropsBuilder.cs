@@ -7,8 +7,8 @@ namespace Metapsi.Syntax
     public class PropsBuilder<TProps> :
         ClientVar<TProps>,
         IObjBuilder,
-        IHtmlPropsBuilder,
-        IHtmlPropsBuilder<TProps>,
+        IAttributesBuilder,
+        IAttributesBuilder<TProps>,
         IClientVar,
         ILambdaExpressionBuilder,
         IIfExpressionBuilder<PropsBuilder<TProps>>,

@@ -64,7 +64,7 @@ public static partial class HtmlAControl
     /// <summary>
     /// Builds a "a" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlA>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlA>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
     {
         return b.Tag("a", setProps, children);
     }
@@ -80,7 +80,7 @@ public static partial class HtmlAControl
     /// <summary>
     /// Builds a "a" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IHtmlPropsBuilder<HtmlA>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlA(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlA>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
     {
         return b.Tag("a", setProps, children);
     }
@@ -112,7 +112,7 @@ public static partial class HtmlAControl
     /// <summary>
     /// The href attribute of the a tag
     /// </summary>
-    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlA
+    public static void SetHref<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlA
     {
         b.SetAttribute("href", href);
     }
@@ -120,7 +120,7 @@ public static partial class HtmlAControl
     /// <summary>
     /// The href attribute of the a tag
     /// </summary>
-    public static void SetHref<T>(this Metapsi.IHtmlPropsBuilder<T> b, string href) where T: HtmlA
+    public static void SetHref<T>(this Metapsi.IAttributesBuilder<T> b, string href) where T: HtmlA
     {
         b.SetAttribute("href", href);
     }
@@ -128,7 +128,7 @@ public static partial class HtmlAControl
     /// <summary>
     /// The target attribute of the a tag
     /// </summary>
-    public static void SetTarget<T>(this Metapsi.IHtmlPropsBuilder<T> b, Metapsi.Syntax.Var<string> target) where T: HtmlA
+    public static void SetTarget<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> target) where T: HtmlA
     {
         b.SetAttribute("target", target);
     }
@@ -136,7 +136,7 @@ public static partial class HtmlAControl
     /// <summary>
     /// The target attribute of the a tag
     /// </summary>
-    public static void SetTarget<T>(this Metapsi.IHtmlPropsBuilder<T> b, string target) where T: HtmlA
+    public static void SetTarget<T>(this Metapsi.IAttributesBuilder<T> b, string target) where T: HtmlA
     {
         b.SetAttribute("target", target);
     }

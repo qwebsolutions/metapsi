@@ -18,7 +18,7 @@ public partial class HtmlTextarea : IHasDisabledAttribute { }
 
 public static class HtmlDisabledAttributeExtensions
 {
-    public static void SetDisabled<TControl>(this IHtmlPropsBuilder<TControl> b)
+    public static void SetDisabled<TControl>(this IAttributesBuilder<TControl> b)
         where TControl : IHasDisabledAttribute, new()
     {
         b.SetAttribute("disabled");
@@ -30,7 +30,7 @@ public static class HtmlDisabledAttributeExtensions
         b.SetAttribute("disabled", value);
     }
 
-    public static void SetDisabled<TControl>(this IHtmlPropsBuilder<TControl> b, Var<bool> value)
+    public static void SetDisabled<TControl>(this IAttributesBuilder<TControl> b, Var<bool> value)
         where TControl : IHasDisabledAttribute, new()
     {
         b.SetAttribute(b.Const("disabled"), value);
