@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using Metapsi.Html;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace Metapsi;
@@ -15,4 +16,3 @@ public interface IResourceContent : IHasDependencyRequirements, IProvidesDepende
 
     Task WriteAsync(Stream stream, ResourceBuilderOptions options);
 }
-

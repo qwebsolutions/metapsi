@@ -63,8 +63,6 @@ public partial class ResourceRepository
     {
         var htmlBuilder = new HtmlBuilder(
             resourcePathResolver,
-            this.JsonSerializer,
-            this.Hasher,
             new Metapsi.Html.DependencyResolver(this));
 
         return htmlBuilder;

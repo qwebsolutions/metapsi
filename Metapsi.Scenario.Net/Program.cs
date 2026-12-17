@@ -114,22 +114,22 @@ public class RequestServices : IRequestServices
     public IRoutesService Routes { get; }
 }
 
-public class OverrideDependencies : IDependencyResolver
-{
-    public OverrideDependencies()
-    {
+//public class OverrideDependencies : IDependencyResolver
+//{
+//    public OverrideDependencies()
+//    {
 
-    }
-    public IInlineImport GetImport(IDependency dependency)
-    {
-        throw new System.NotImplementedException();
-    }
+//    }
+//    public IInlineImport GetImport(IDependency dependency)
+//    {
+//        throw new System.NotImplementedException();
+//    }
 
-    public IResourceContent GetResolvingResource(IDependency dependency)
-    {
-        throw new System.NotImplementedException();
-    }
-}
+//    public IResourceContent GetResolvingResource(IDependency dependency)
+//    {
+//        throw new System.NotImplementedException();
+//    }
+//}
 
 public class Program
 {
@@ -138,7 +138,7 @@ public class Program
         var globalServices = new GlobalServices(new MessagesRepository());
 
         var builder = WebApplication.CreateBuilder();
-        builder.Services.AddSingleton<IDependencyResolver>(new OverrideDependencies());
+        //builder.Services.AddSingleton<IDependencyResolver>(new OverrideDependencies());
         builder.AddMetapsi();
 
         builder.Services.AddSingleton<IGlobalServices>(globalServices);

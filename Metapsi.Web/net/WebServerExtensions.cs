@@ -68,7 +68,7 @@ namespace Metapsi.Web
         public static HtmlDocument BuildHtmlDocument(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
             var dependencyResolver = httpContext.GetDependencyResolver();
-            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), Default.JsonSerializer, Default.Hasher, dependencyResolver);
+            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), dependencyResolver);
             buildHtml(htmlBuilder);
             return htmlBuilder.GetHtmlDocument();
         }

@@ -45,8 +45,8 @@ internal static class RequiredDependenciesExtension
 public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasDependencyRequirements
 {
     private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
-    private readonly IJsonSerializer jsonSerializer;
-    private readonly IHasher hasher;
+    //private readonly IJsonSerializer jsonSerializer;
+    //private readonly IHasher hasher;
 
     /// <summary>
     /// The HTML document
@@ -57,14 +57,12 @@ public class HtmlBuilder : ICanRequestResourcePath, ICanRequireDependency, IHasD
 
     public HtmlBuilder(
         IResourcePathResolver resourceResolver,
-        IJsonSerializer jsonSerializer,
-        IHasher hasher,
         IDependencyResolver dependencyResolver)
     {
         this.AddDefaultHead();
         this.ResourceResolver = resourceResolver;
-        this.jsonSerializer = jsonSerializer;
-        this.hasher = hasher;
+        //this.jsonSerializer = jsonSerializer;
+        //this.hasher = hasher;
         DependencyResolver = dependencyResolver;
     }
 
