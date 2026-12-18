@@ -35,6 +35,20 @@ public class CssFile : IResourceContent, IProvidesDependencies
         return this;
     }
 
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
+    {
+        var cssContent = ToCss(resourcePathResolver, options.ToCssOptions);
+        var version = hasher.Hash(cssContent);
+        return new ResourceContent(
+            new ResourceIdentifier(this.Package, version, this.FileName),
+            new List<IDependency>(),
+            this.Fragments,
+            async (stream) =>
+            {
+                await stream.WriteStringAsync(cssContent);
+            });
+    }
+
     public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)
     {
         var content = this.ToCss(resourceResolver);

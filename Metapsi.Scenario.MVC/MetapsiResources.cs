@@ -10,11 +10,13 @@ namespace Metapsi.Scenario.MVC
     {
         public async Task Resource(string package, string version, string fileName)
         {
+            var resourcePathResolver = new MvcResourceResolver(Url);
             var resourceWriter = new DirectResourceWriter(MvcApplication.WebResources);
             await resourceWriter.WriteAsync(
                 new CfHttpResponse(System.Web.HttpContext.Current.Response),
+                resourcePathResolver,
                 new ResourceIdentifier(package, version, fileName),
-                new MvcResourceResolver(Url).GetResourceOptions());
+                resourcePathResolver.GetResourceOptions());
         }
     }
 
@@ -54,7 +56,7 @@ namespace Metapsi.Scenario.MVC
             //var resourceContent = MvcApplication.WebResources.GetResourceContent(resource);
             //var version = resourceContent.GetVersion(this, MvcApplication.WebResources.JsonSerializer, MvcApplication.WebResources.Hasher);
 
-            var version = MvcApplication.WebResources.ResolveVersion(resource);
+            var version = MvcApplication.WebResources.ResolveVersion(this, resource);
 
             if (string.IsNullOrWhiteSpace(version))
             {
@@ -68,7 +70,6 @@ namespace Metapsi.Scenario.MVC
         {
             return new ResourceBuilderOptions(
                 JsonSerializer,
-                this,
                 Metapsi.Default.ToJavaScriptOptions,
                 Metapsi.Default.ToCssOptions);
         }

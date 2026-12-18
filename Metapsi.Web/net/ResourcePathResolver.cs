@@ -55,7 +55,7 @@ namespace Metapsi
             //var content = this.webResourceProvider.GetResourceContent(resource);
             //var version = content.GetVersion(this, webResourceProvider.JsonSerializer, webResourceProvider.Hasher);
 
-            var version = this.webResourceProvider.ResolveVersion(resource);
+            var version = this.webResourceProvider.ResolveVersion(this, resource);
 
             var linkGenerator = httpContext.RequestServices.GetRequiredService<LinkGenerator>();
             var path = linkGenerator.GetPathByName(

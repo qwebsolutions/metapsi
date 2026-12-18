@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Metapsi;
@@ -8,7 +9,9 @@ public partial class ResourceRepository : IDependencyResolver
     public IJsonSerializer JsonSerializer { get; }
     public IHasher Hasher { get; }
 
-    private readonly List<IResourceContent> registeredResources = new List<IResourceContent>();
+    //private readonly List<IResourceContent> registeredResources = new List<IResourceContent>();
+
+    private readonly List<Func<IResourcePathResolver, ResourceContent>> getResourceContent = new();
 
     public ResourceRepository(
         Metapsi.IJsonSerializer jsonSerializer,
@@ -18,10 +21,11 @@ public partial class ResourceRepository : IDependencyResolver
         Hasher = hasher;
     }
 
-    public bool TryGetByDependencyId(string dependencyId, out IResourceContent resource)
+    public bool TryGetByDependencyId(IResourcePathResolver resolver, string dependencyId, out ResourceContent resource)
     {
-        foreach (var resourceContent in this.registeredResources)
+        foreach (var resourceContentFn in this.getResourceContent)
         {
+            var resourceContent = resourceContentFn(resolver);
             if (resourceContent.ProvidedDependencies.Any(x => x.DependencyId == dependencyId))
             {
                 resource = resourceContent;
@@ -32,30 +36,66 @@ public partial class ResourceRepository : IDependencyResolver
         return false;
     }
 
-    public void Register(IResourceContent resourceContent)
+    //public void Register(IResourceContent resourceContent)
+    //{
+    //    this.registeredResources.Add(resourceContent);
+    //}
+
+    public void Register(ResourceBuilderOptions options, IResourceContent resourceContent, bool enableReload)
     {
-        this.registeredResources.Add(resourceContent);
+        if (enableReload)
+        {
+            this.getResourceContent.Add((IResourcePathResolver resourcePathResolver) => resourceContent.GetContent(resourcePathResolver, this.JsonSerializer, this.Hasher, options));
+        }
+        else
+        {
+            ResourceContent content = null;
+            this.getResourceContent.Add((IResourcePathResolver resourcePathResolver) =>
+            {
+                // The same thing for now
+                if (content == null)
+                {
+                    content = resourceContent.GetContent(resourcePathResolver, this.JsonSerializer, this.Hasher, options);
+                }
+                return content;
+            });
+        }
     }
 
-    public string ResolveVersion(ResourceIdentifier resourceIdentifier)
+    public string ResolveVersion(IResourcePathResolver resourcePathResolver, ResourceIdentifier resourceIdentifier)
     {
         if (resourceIdentifier.Version == ResourceIdentifier.DynamicVersion)
         {
-            var resourceContent = GetResourceContent(resourceIdentifier);
+            var resourceContent = GetResourceContent(resourcePathResolver, resourceIdentifier);
             if(resourceContent == null)
             {
                 return string.Empty;
             }
-            var version = resourceContent.GetVersion(IdentityResolver.Instance , this.JsonSerializer, this.Hasher);
-            return version;
+            return resourceContent.ResourceIdentifier.Version;
+            //var version = resourceContent.GetVersion(IdentityResolver.Instance , this.JsonSerializer, this.Hasher);
+            //return version;
             //return new ResourceIdentifier(resourceIdentifier.Package, version, resourceIdentifier.FileName);
         }
         else return resourceIdentifier.Version;
     }
 
-    public IResourceContent GetResourceContent(ResourceIdentifier resourceIdentifier)
+    public ResourceContent GetResourceContent(IResourcePathResolver resourcePathResolver, ResourceIdentifier resourceIdentifier)
     {
-        return this.registeredResources.SingleOrDefault(x => x.Package == resourceIdentifier.Package && x.FileName == resourceIdentifier.FileName);
+        foreach(var getResourceContentFn in getResourceContent)
+        {
+            var resourceContent = getResourceContentFn(resourcePathResolver);
+            if(resourceContent.ResourceIdentifier.Package ==  resourceIdentifier.Package && resourceContent.ResourceIdentifier.FileName == resourceIdentifier.FileName)
+            {
+                return resourceContent;
+            }
+        }
+
+        return null;
+        //return this.getResourceContent.Select(x=>).SingleOrDefault(grcFn =>
+        //{
+        //    var x = grcFn().ResourceIdentifier;
+        //    return x.Package == resourceIdentifier.Package && x.FileName == resourceIdentifier.FileName;
+        //});
     }
 
     public HtmlBuilder GetHtmlBuilder(IResourcePathResolver resourcePathResolver)
@@ -65,9 +105,9 @@ public partial class ResourceRepository : IDependencyResolver
         return htmlBuilder;
     }
 
-    public IResourceContent GetResolvingResource(IDependency dependency)
+    public ResourceContent GetResolvingResource(IResourcePathResolver resourcePathResolver, IDependency dependency)
     {
-        if(this.TryGetByDependencyId(dependency.DependencyId, out IResourceContent resource))
+        if (this.TryGetByDependencyId(resourcePathResolver, dependency.DependencyId, out ResourceContent resource))
         {
             return resource;
         }

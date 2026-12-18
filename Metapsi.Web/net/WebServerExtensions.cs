@@ -43,7 +43,6 @@ namespace Metapsi.Web
                 var resourceResolver = httpContext.GetResourceResolver();
                 resourceOptions = new ResourceBuilderOptions(
                     Default.JsonSerializer,
-                    resourceResolver,
                     Default.ToJavaScriptOptions,
                     Default.ToCssOptions);
             }
@@ -81,6 +80,7 @@ namespace Metapsi.Web
                 var resourceIdentifier = new ResourceIdentifier(package, version, fileName);
                 await resourceWriter.WriteAsync(
                     new CfHttpResponse(httpContext.Response),
+                    resourceResolver,
                     resourceIdentifier,
                     httpContext.GetResourceOptions());
 

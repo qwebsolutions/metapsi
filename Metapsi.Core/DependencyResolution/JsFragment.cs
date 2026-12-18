@@ -29,10 +29,10 @@ public class JsFragment : IDependency, IHasDependencyRequirements
 
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
-        var resolvingResource = dependencyResolver.GetResolvingResource(this);
+        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourceResolver, this);
         if (resolvingResource != null)
         {
-            var path = b.ResolvePath(new ResourceIdentifier(resolvingResource.Package, ResourceIdentifier.DynamicVersion, resolvingResource.FileName));
+            var path = b.ResolvePath(resolvingResource.ResourceIdentifier);
             var tag = b.Tag(
                 "script",
                 b =>

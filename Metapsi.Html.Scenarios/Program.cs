@@ -220,7 +220,7 @@ public static class Program
 
 
         var qwebMediaLoader = new MediaLoader();
-        ResourceRepository.Default.Register(new JsModuleFile("playground", qwebMediaLoader.Tag).Add(new JsFragment("build-qweb-media-loader", qwebMediaLoader.BuildModule)));
+        //ResourceRepository.Default.Register(new JsModuleFile("playground", qwebMediaLoader.Tag).Add(new JsFragment("build-qweb-media-loader", qwebMediaLoader.BuildModule)));
         //WebResourceProvider.Default.AutoLoadCustomElementsFrom(typeof(Program).Assembly, new ToJavaScriptOptions()
         //{
         //    JsonSerializer = Serialize.Serializer

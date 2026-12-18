@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace Metapsi;
@@ -14,6 +16,30 @@ public interface IResourceContent : IHasDependencyRequirements, IProvidesDepende
     string GetVersion(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher);
 
     Task WriteAsync(Stream stream, ResourceBuilderOptions options);
+
+    ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options);
+}
+
+public class ResourceContent : IHasDependencyRequirements, IProvidesDependencies
+{
+    public ResourceContent(
+        ResourceIdentifier resourceIdentifier,
+        IReadOnlyList<IDependency> requiresDependencies,
+        IReadOnlyList<IDependency> providesDependencies,
+        Func<Stream, Task> writeAsync)
+    {
+        this.ResourceIdentifier = resourceIdentifier;
+        this.RequiredDependencies = requiresDependencies;
+        this.ProvidedDependencies = providesDependencies;
+        this.WriteAsync = writeAsync;
+    }
+
+    public ResourceIdentifier ResourceIdentifier { get; }
+    public Func<Stream, Task> WriteAsync { get; }
+
+    public IReadOnlyList<IDependency> ProvidedDependencies { get; }
+
+    public IReadOnlyList<IDependency> RequiredDependencies { get; }
 }
 
 public static class StreamExtensions

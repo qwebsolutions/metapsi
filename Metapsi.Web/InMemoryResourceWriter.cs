@@ -53,13 +53,13 @@ public class DirectResourceWriter : IResourceWriter
         this.resourceRepository = resourceRepository;
     }
 
-    public async Task WriteAsync(CfHttpResponse intoResponse, ResourceIdentifier resourceIdentifier, ResourceBuilderOptions options)
+    public async Task WriteAsync(CfHttpResponse intoResponse, IResourcePathResolver resourcePathResolver, ResourceIdentifier resourceIdentifier, ResourceBuilderOptions options)
     {
         if(resourceIdentifier.Version == ResourceIdentifier.DynamicVersion)
         {
             throw new System.ArgumentOutOfRangeException($"Resource identifier {resourceIdentifier.Package}/{resourceIdentifier.FileName} does not have a valid version: {resourceIdentifier.Version}");
         }
-        var resourceContent = resourceRepository.GetResourceContent(resourceIdentifier);
+        var resourceContent = resourceRepository.GetResourceContent(resourcePathResolver, resourceIdentifier);
         if(resourceContent == null)
         {
             await intoResponse.SetStatusCode(404);
@@ -69,7 +69,7 @@ public class DirectResourceWriter : IResourceWriter
         {
             intoResponse.SetContentTypeHeader(HttpExtensions.GetMimeTypeForFileExtension(resourceIdentifier.FileName));
             intoResponse.SetCacheControlHeader("public,max-age=31536000");
-            await resourceContent.WriteAsync(intoResponse.BodyStream(), options);
+            await resourceContent.WriteAsync(intoResponse.BodyStream());
         }
     }
 }

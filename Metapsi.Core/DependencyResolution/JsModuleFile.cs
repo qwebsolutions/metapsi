@@ -34,7 +34,6 @@ public class JsModuleFile : IResourceContent
 
     public string Package { get; }
 
-
     public JsModuleFile Add(JsFragment jsFragment)
     {
         if (!Fragments.Any(x => x.DependencyId == jsFragment.DependencyId))
@@ -43,6 +42,28 @@ public class JsModuleFile : IResourceContent
         }
 
         return this;
+    }
+
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
+    {
+        var moduleBuilder = new ModuleBuilder(resourcePathResolver);
+        foreach (var fragment in Fragments)
+        {
+            fragment.Builder(moduleBuilder);
+        }
+
+        var jsContent = moduleBuilder.Module.ToJs(serializer, options.ToJavaScriptOptions);
+
+        var version = hasher.Hash(jsContent);
+
+        return new ResourceContent(
+            new ResourceIdentifier(this.Package, version, this.FileName),
+            moduleBuilder.RequiredDependencies,
+            this.ProvidedDependencies,
+            async (stream) =>
+            {
+                await stream.WriteStringAsync(jsContent);
+            });
     }
 
     public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)

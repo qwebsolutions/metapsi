@@ -12,6 +12,7 @@ namespace Metapsi.Scenario.MVC
     public class MvcApplication : System.Web.HttpApplication
     {
         public static ResourceRepository WebResources = new ResourceRepository(new NewtonsoftJsonSerializer(), new Hasher());
+        public static ResourceBuilderOptions ResourceBuilderOptions = new ResourceBuilderOptions(WebResources.JsonSerializer, new ToJavaScriptOptions(), new ToCssOptions());
 
         protected void Application_Start()
         {
@@ -20,9 +21,9 @@ namespace Metapsi.Scenario.MVC
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             Metapsi.AutoRegister.All(WebResources);
-            WebResources.Register(new SharedApp().GetModule());
-            WebResources.Register(new TestClientApp().GetModule());
-            WebResources.Register(new LiveMessagesControl().GetModule());
+            WebResources.Register(ResourceBuilderOptions, new SharedApp().GetModule(), false);
+            WebResources.Register(ResourceBuilderOptions, new TestClientApp().GetModule(), true);
+            WebResources.Register(ResourceBuilderOptions, new LiveMessagesControl().GetModule(), true);
         }
     }
 }

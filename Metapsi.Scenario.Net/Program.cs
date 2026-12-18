@@ -160,8 +160,8 @@ public class Program
         //                b.Alert("TEST!");
         //            });
         //    })));
-        ResourceRepository.Default.Register(new SharedApp().GetModule());
-        ResourceRepository.Default.Register(new TestClientApp().GetModule());
+        //ResourceRepository.Default.Register(new SharedApp().GetModule());
+        //ResourceRepository.Default.Register(new TestClientApp().GetModule());
 
         var webApp = builder.Build();
         webApp.Urls.Add("http://localhost:5000");

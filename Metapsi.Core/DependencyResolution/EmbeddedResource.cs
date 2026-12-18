@@ -64,4 +64,13 @@ public class EmbeddedResource : IResourceContent
     {
         await EmbeddedFile.WriteAsync(stream);
     }
+
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
+    {
+        return new ResourceContent(
+            new ResourceIdentifier(this.Package, this.Version, this.FileName),
+            new List<IDependency>(),
+            new List<IDependency>(),
+            EmbeddedFile.WriteAsync);
+    }
 }

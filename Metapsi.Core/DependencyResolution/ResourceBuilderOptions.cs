@@ -2,10 +2,9 @@
 
 public class ResourceBuilderOptions
 {
-    public ResourceBuilderOptions(IJsonSerializer jsonSerializer, IResourcePathResolver resourceResolver, ToJavaScriptOptions toJavaScriptOptions, ToCssOptions toCssOptions)
+    public ResourceBuilderOptions(IJsonSerializer jsonSerializer, ToJavaScriptOptions toJavaScriptOptions, ToCssOptions toCssOptions)
     {
         JsonSerializer = jsonSerializer;
-        ResourceResolver = resourceResolver;
         ToJavaScriptOptions = toJavaScriptOptions;
         ToCssOptions = toCssOptions;
     }
