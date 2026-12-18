@@ -27,13 +27,6 @@ public class JsFragment : IDependency, IHasDependencyRequirements
         });
     }
 
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        // Whose dependencies? Is the fragment different from a module?
-        throw new NotImplementedException();
-        return this.DependencyId;
-    }
-
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
         var resolvingResource = dependencyResolver.GetResolvingResource(this);
