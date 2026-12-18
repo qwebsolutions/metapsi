@@ -14,7 +14,7 @@ namespace Metapsi.Hyperapp
         /// <param name="b"></param>
         /// <param name="text"></param>
         /// <returns></returns>
-        public static Var<IVNode> Text(this ClientLayoutBuilder b, Var<string> text)
+        public static Var<IVNode> Text(ClientLayoutBuilder b, Var<string> text)
         {
             var resource = b.ResolvePath(HyperappExtensions.HyperappJs);
             var textFn = b.ImportName<Func<string, IVNode>>(resource, "text");
@@ -27,7 +27,7 @@ namespace Metapsi.Hyperapp
         /// <param name="b"></param>
         /// <param name="text"></param>
         /// <returns></returns>
-        public static Var<IVNode> Text(this ClientLayoutBuilder b, string text)
+        public static Var<IVNode> Text(ClientLayoutBuilder b, string text)
         {
             return b.Text(b.Const(text));
         }

@@ -1,4 +1,4 @@
-﻿namespace Metapsi.Html;
+﻿namespace Metapsi;
 
 /// <summary>
 /// Node with no content escaping. Use with caution.
