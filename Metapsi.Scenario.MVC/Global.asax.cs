@@ -27,34 +27,6 @@ namespace Metapsi.Scenario.MVC
     }
 }
 
-public class WebApplicationBuilder
-{
-    public WebApplicationBuilder(
-        Metapsi.IJsonSerializer jsonSerializer,
-        Metapsi.IHasher hasher,
-        IResourcePathResolver resourcePathResolver,
-        Metapsi.Web.IResourceWriter resourceWriter = null)
-    {
-        this.JsonSerializer = jsonSerializer;
-        this.Hasher = hasher;
-        this.ResourcePathResolver = resourcePathResolver;
-        this.ResourceRepository = new ResourceRepository(jsonSerializer, hasher);
-        if (resourceWriter == null)
-        {
-            resourceWriter = new Metapsi.Web.DirectResourceWriter(this.ResourceRepository);
-        }
-        //this.DependencyResolver = new Metapsi.Html.DependencyResolver(this.ResourceRepository);
-        this.ResourceWriter = resourceWriter;
-    }
-    
-    public IJsonSerializer JsonSerializer { get; }
-    public IHasher Hasher { get; }
-    public IResourcePathResolver ResourcePathResolver { get; }
-    public ResourceRepository ResourceRepository { get; }
-    public Metapsi.Html.IDependencyResolver DependencyResolver { get; }
-    public Metapsi.Web.IResourceWriter ResourceWriter { get; }
-}
-
 public class Hasher : IHasher
 {
     public string Hash(byte[] content)
