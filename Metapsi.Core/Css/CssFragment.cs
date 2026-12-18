@@ -32,30 +32,6 @@ public class CssFragment : IDependency
         this.Builder = (StylesheetBuilder b) => builder(b);
     }
 
-    //public CssFragment(Action<StylesheetBuilder> builder)
-    //{
-    //    if (builder == null)
-    //        throw new ArgumentNullException(nameof(builder));
-    //    this.Builder = builder;
-    //    //this.DependencyId = WebResourceBuilder.Hash(outRule);
-    //}
-
-    //void IInlineImport.Import(HtmlBuilder b)
-    //{
-    //    b.HeadAppend(b.HtmlStyle(b => { }, b => Builder(b)));
-    //}
-
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        if (!string.IsNullOrEmpty(this.DependencyId))
-            return this.DependencyId;
-
-        StylesheetBuilder cssBuilder = new StylesheetBuilder(IdentityResolver.Instance);
-        this.Builder(cssBuilder);
-        var outRule = cssBuilder.Rule.ToCss(new ToCssOptions());
-        return hasher.Hash(outRule);
-    }
-
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
         var resolvingResource = dependencyResolver.GetResolvingResource(this);

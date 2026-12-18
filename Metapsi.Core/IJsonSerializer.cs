@@ -40,11 +40,6 @@ public static class JsonSerializerExtensions
 public interface IHasher
 {
     string Hash(byte[] content);
-    //public static string Hash(string content)
-    //{
-    //    var hash = System.IO.Hashing.XxHash32.HashToUInt32(System.Text.Encoding.UTF8.GetBytes(content)).ToString();
-    //    return hash;
-    //}
 }
 
 public static class HashExtensions

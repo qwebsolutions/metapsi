@@ -41,17 +41,6 @@ public class CssFile : IResourceContent, IProvidesDependencies
         return hasher.Hash(content);
     }
 
-    //public void Import(HtmlBuilder b)
-    //{
-    //    var path = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
-    //    b.HeadAppend(b.HtmlLink(
-    //        b =>
-    //        {
-    //            b.SetRel("stylesheet");
-    //            b.SetHref(path);
-    //        }));
-    //}
-
     public string ToCss(IResourcePathResolver resourceResolver, ToCssOptions toCssOptions = null)
     {
         StylesheetBuilder cssBuilder = new StylesheetBuilder(resourceResolver);

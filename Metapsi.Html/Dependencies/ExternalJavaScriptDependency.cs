@@ -40,11 +40,6 @@ public class EmbeddedStyleSheetDependency : IDependency
     public string FileName { get; }
     public string DependencyId { get; }
 
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        return this.DependencyId;
-    }
-
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
         var path = b.ResolvePath(new ResourceIdentifier(this.Package, this.Version, this.FileName));
@@ -79,11 +74,6 @@ public class EmbeddedScriptDependency : IDependency
     public string Version { get; }
     public string FileName { get; }
     public string DependencyId { get; }
-
-    public string GetDependencyId(IJsonSerializer serializer, IHasher hasher)
-    {
-        return this.DependencyId;
-    }
 
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
