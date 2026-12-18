@@ -182,6 +182,10 @@
     <Content Include="Views\Home\MetapsiInMvcView.cshtml" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Metapsi.Core\Metapsi.Core.csproj">
+      <Project>{ea86d9bd-0316-43b5-aaf0-6985960c855e}</Project>
+      <Name>Metapsi.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Metapsi.Html\Metapsi.Html.csproj">
       <Project>{f933709b-b882-491c-999f-bb58327cc9be}</Project>
       <Name>Metapsi.Html</Name>
@@ -189,10 +193,6 @@
     <ProjectReference Include="..\Metapsi.Module\Metapsi.Module.csproj">
       <Project>{a8c0a22e-4cb7-49aa-a921-2fd4fe775a2d}</Project>
       <Name>Metapsi.Module</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Metapsi.Types\Metapsi.Types.csproj">
-      <Project>{010199a8-0a9d-e5aa-cf19-0f9715dde90f}</Project>
-      <Name>Metapsi.Types</Name>
     </ProjectReference>
     <ProjectReference Include="..\Metapsi.Web\Metapsi.Web.csproj">
       <Project>{4ce9cc4a-74fa-414e-93f5-df25e7f75d79}</Project>

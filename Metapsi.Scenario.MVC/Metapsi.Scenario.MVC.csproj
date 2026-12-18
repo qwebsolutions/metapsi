@@ -214,6 +214,10 @@
     <Content Include="Scripts\jquery-3.7.0.min.map" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Metapsi.Core\Metapsi.Core.csproj">
+      <Project>{ea86d9bd-0316-43b5-aaf0-6985960c855e}</Project>
+      <Name>Metapsi.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Metapsi.Html\Metapsi.Html.csproj">
       <Project>{f933709b-b882-491c-999f-bb58327cc9be}</Project>
       <Name>Metapsi.Html</Name>
@@ -225,10 +229,6 @@
     <ProjectReference Include="..\Metapsi.Samples\Metapsi.Samples.csproj">
       <Project>{70e5c1ad-fafd-3a84-877a-678bc0d471d6}</Project>
       <Name>Metapsi.Samples</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Metapsi.Types\Metapsi.Types.csproj">
-      <Project>{010199a8-0a9d-e5aa-cf19-0f9715dde90f}</Project>
-      <Name>Metapsi.Types</Name>
     </ProjectReference>
     <ProjectReference Include="..\Metapsi.Web\Metapsi.Web.csproj">
       <Project>{4ce9cc4a-74fa-414e-93f5-df25e7f75d79}</Project>

@@ -29,7 +29,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Metapsi.Types\Metapsi.Types.csproj" />
+	  <ProjectReference Include="..\Metapsi.Core\Metapsi.Core.csproj" />
 	</ItemGroup>
 
 </Project>
