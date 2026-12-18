@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLabel(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLabel>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlLabel(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlLabel>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("label", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLabel(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlLabel(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("label", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLabel(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLabel>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlLabel(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlLabel>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("label", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLabel(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlLabel(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("label", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLabel>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlLabel(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlLabel>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("label", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLabel>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlLabel(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlLabel>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("label", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlLabel>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlLabel(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlLabel>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("label", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlLabel(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("label", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlLabel>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlLabel(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlLabel>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("label", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a "label" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlLabel(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("label", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a virtual "label" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlLabel>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlLabel(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlLabel>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("label", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlLabelControl
     /// <summary>
     /// Builds a virtual "label" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlLabel(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlLabel>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlLabel(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlLabel>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("label", buildProps, children);
     }

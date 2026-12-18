@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSamp(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSamp>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSamp(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSamp>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("samp", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSamp(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSamp(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("samp", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSamp(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSamp>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSamp(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSamp>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("samp", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSamp(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSamp(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("samp", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSamp>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSamp(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSamp>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("samp", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSamp>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSamp(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSamp>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("samp", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSamp>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSamp(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSamp>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("samp", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSamp(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("samp", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSamp>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSamp(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSamp>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("samp", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a "samp" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSamp(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("samp", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a virtual "samp" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSamp>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSamp(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSamp>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("samp", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlSampControl
     /// <summary>
     /// Builds a virtual "samp" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSamp(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSamp>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSamp(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSamp>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("samp", buildProps, children);
     }

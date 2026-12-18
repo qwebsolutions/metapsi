@@ -1,6 +1,6 @@
 ﻿using Metapsi.Syntax;
 
-namespace Metapsi.Html;
+namespace Metapsi;
 
 public class AutoRegister : IAutoRegisterPackage
 {

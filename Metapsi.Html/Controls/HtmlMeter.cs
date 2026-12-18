@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMeter(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMeter>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlMeter(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMeter>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("meter", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMeter(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlMeter(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("meter", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMeter(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMeter>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlMeter(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMeter>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("meter", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMeter(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlMeter(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("meter", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMeter>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMeter(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMeter>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("meter", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMeter>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMeter(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMeter>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("meter", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlMeter>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMeter(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMeter>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("meter", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMeter(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("meter", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlMeter>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMeter(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMeter>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("meter", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a "meter" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMeter(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("meter", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a virtual "meter" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlMeter>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMeter(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMeter>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("meter", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlMeterControl
     /// <summary>
     /// Builds a virtual "meter" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMeter(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlMeter>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMeter(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMeter>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("meter", buildProps, children);
     }

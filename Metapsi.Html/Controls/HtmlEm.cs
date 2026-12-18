@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlEm(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlEm>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlEm(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlEm>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("em", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlEm(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlEm(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("em", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlEm(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlEm>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlEm(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlEm>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("em", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlEm(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlEm(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("em", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlEm>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlEm(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlEm>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("em", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlEm>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlEm(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlEm>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("em", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlEm>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlEm(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlEm>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("em", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlEm(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("em", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlEm>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlEm(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlEm>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("em", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a "em" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlEm(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("em", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a virtual "em" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlEm>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlEm(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlEm>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("em", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlEmControl
     /// <summary>
     /// Builds a virtual "em" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlEm(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlEm>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlEm(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlEm>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("em", buildProps, children);
     }

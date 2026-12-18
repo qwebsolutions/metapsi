@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("rtc", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRtc(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("rtc", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRtc(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRtc>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRtc(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlRtc>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRtc>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("rtc", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("rtc", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlRtc>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRtc>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("rtc", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("rtc", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a virtual "rtc" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlRtc>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRtc(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRtc>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("rtc", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlRtcControl
     /// <summary>
     /// Builds a virtual "rtc" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRtc(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlRtc>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRtc(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRtc>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("rtc", buildProps, children);
     }

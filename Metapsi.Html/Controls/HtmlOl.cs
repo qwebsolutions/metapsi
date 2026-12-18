@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOl(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOl>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlOl(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlOl>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("ol", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOl(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlOl(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("ol", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOl(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOl>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlOl(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlOl>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("ol", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOl(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlOl(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("ol", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOl>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOl(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlOl>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("ol", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOl>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOl(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlOl>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ol", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlOl>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOl(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlOl>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("ol", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOl(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("ol", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlOl>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOl(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlOl>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ol", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a "ol" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOl(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ol", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a virtual "ol" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlOl>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOl(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlOl>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("ol", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlOlControl
     /// <summary>
     /// Builds a virtual "ol" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOl(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlOl>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOl(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlOl>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ol", buildProps, children);
     }

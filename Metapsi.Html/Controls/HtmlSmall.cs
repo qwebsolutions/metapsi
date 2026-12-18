@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSmall(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSmall>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSmall(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSmall>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("small", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSmall(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSmall(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("small", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSmall(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSmall>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSmall(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSmall>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("small", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSmall(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSmall(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("small", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSmall>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSmall(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSmall>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("small", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSmall>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSmall(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSmall>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("small", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSmall>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSmall(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSmall>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("small", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSmall(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("small", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSmall>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSmall(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSmall>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("small", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a "small" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSmall(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("small", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a virtual "small" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSmall>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSmall(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSmall>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("small", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlSmallControl
     /// <summary>
     /// Builds a virtual "small" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSmall(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSmall>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSmall(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSmall>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("small", buildProps, children);
     }

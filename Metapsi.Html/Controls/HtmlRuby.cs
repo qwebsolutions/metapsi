@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRuby(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRuby>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlRuby(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRuby>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("ruby", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRuby(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlRuby(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("ruby", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRuby(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRuby>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlRuby(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRuby>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("ruby", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlRuby(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlRuby(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("ruby", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRuby>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRuby(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRuby>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("ruby", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlRuby>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRuby(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRuby>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ruby", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlRuby>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRuby(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRuby>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("ruby", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRuby(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("ruby", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlRuby>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRuby(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRuby>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ruby", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a "ruby" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRuby(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ruby", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a virtual "ruby" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlRuby>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlRuby(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRuby>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("ruby", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlRubyControl
     /// <summary>
     /// Builds a virtual "ruby" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlRuby(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlRuby>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlRuby(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRuby>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("ruby", buildProps, children);
     }

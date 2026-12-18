@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNav(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNav>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlNav(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlNav>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("nav", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNav(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlNav(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("nav", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNav(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNav>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlNav(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlNav>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("nav", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNav(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlNav(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("nav", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNav>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlNav(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlNav>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("nav", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNav>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlNav(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlNav>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("nav", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlNav>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlNav(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlNav>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("nav", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlNav(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("nav", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlNav>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlNav(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlNav>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("nav", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a "nav" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlNav(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("nav", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a virtual "nav" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlNav>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlNav(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlNav>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("nav", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlNavControl
     /// <summary>
     /// Builds a virtual "nav" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlNav(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlNav>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlNav(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlNav>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("nav", buildProps, children);
     }

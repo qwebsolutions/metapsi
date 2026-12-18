@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlProgress(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlProgress>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlProgress(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlProgress>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("progress", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlProgress(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlProgress(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("progress", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlProgress(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlProgress>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlProgress(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlProgress>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("progress", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlProgress(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlProgress(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("progress", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlProgress>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlProgress(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlProgress>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("progress", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlProgress>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlProgress(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlProgress>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("progress", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlProgress>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlProgress(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlProgress>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("progress", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlProgress(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("progress", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlProgress>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlProgress(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlProgress>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("progress", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a "progress" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlProgress(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("progress", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a virtual "progress" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlProgress>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlProgress(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlProgress>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("progress", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlProgressControl
     /// <summary>
     /// Builds a virtual "progress" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlProgress(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlProgress>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlProgress(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlProgress>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("progress", buildProps, children);
     }

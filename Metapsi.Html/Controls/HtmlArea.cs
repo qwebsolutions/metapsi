@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlArea(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArea>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlArea(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlArea>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("area", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlArea(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlArea(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("area", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlArea(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArea>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlArea(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlArea>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("area", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlArea(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlArea(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("area", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArea>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlArea(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlArea>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("area", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlArea>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlArea(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlArea>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("area", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlArea>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlArea(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlArea>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("area", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlArea(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("area", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlArea>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlArea(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlArea>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("area", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a "area" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlArea(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("area", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a virtual "area" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlArea>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlArea(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlArea>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("area", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlAreaControl
     /// <summary>
     /// Builds a virtual "area" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlArea(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlArea>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlArea(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlArea>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("area", buildProps, children);
     }

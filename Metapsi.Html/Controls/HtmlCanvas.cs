@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCanvas(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCanvas>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlCanvas(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlCanvas>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("canvas", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCanvas(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlCanvas(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("canvas", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCanvas(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCanvas>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlCanvas(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlCanvas>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("canvas", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCanvas(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlCanvas(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("canvas", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCanvas>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCanvas(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlCanvas>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("canvas", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCanvas>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCanvas(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlCanvas>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("canvas", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlCanvas>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCanvas(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlCanvas>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("canvas", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCanvas(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("canvas", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlCanvas>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCanvas(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlCanvas>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("canvas", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a "canvas" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCanvas(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("canvas", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a virtual "canvas" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlCanvas>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCanvas(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlCanvas>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("canvas", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlCanvasControl
     /// <summary>
     /// Builds a virtual "canvas" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCanvas(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlCanvas>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCanvas(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlCanvas>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("canvas", buildProps, children);
     }

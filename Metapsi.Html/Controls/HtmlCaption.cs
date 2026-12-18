@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCaption(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCaption>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlCaption(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlCaption>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("caption", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCaption(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlCaption(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("caption", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCaption(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCaption>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlCaption(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlCaption>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("caption", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlCaption(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlCaption(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("caption", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCaption>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCaption(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlCaption>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("caption", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlCaption>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCaption(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlCaption>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("caption", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlCaption>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCaption(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlCaption>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("caption", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCaption(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("caption", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlCaption>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCaption(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlCaption>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("caption", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a "caption" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCaption(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("caption", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a virtual "caption" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlCaption>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlCaption(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlCaption>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("caption", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlCaptionControl
     /// <summary>
     /// Builds a virtual "caption" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlCaption(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlCaption>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlCaption(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlCaption>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("caption", buildProps, children);
     }

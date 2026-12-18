@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTfoot(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTfoot>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlTfoot(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTfoot>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("tfoot", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTfoot(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlTfoot(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("tfoot", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTfoot(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTfoot>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlTfoot(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTfoot>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("tfoot", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTfoot(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlTfoot(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("tfoot", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTfoot>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTfoot(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTfoot>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("tfoot", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTfoot>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTfoot(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTfoot>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("tfoot", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlTfoot>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTfoot(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTfoot>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("tfoot", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTfoot(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("tfoot", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlTfoot>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTfoot(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTfoot>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("tfoot", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a "tfoot" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTfoot(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("tfoot", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a virtual "tfoot" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlTfoot>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTfoot(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTfoot>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("tfoot", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlTfootControl
     /// <summary>
     /// Builds a virtual "tfoot" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTfoot(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlTfoot>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTfoot(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTfoot>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("tfoot", buildProps, children);
     }

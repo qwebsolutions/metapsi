@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTime(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTime>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlTime(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTime>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("time", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTime(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlTime(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("time", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTime(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTime>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlTime(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTime>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("time", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlTime(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlTime(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("time", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTime>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTime(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTime>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("time", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlTime>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTime(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTime>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("time", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlTime>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTime(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTime>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("time", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTime(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("time", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlTime>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTime(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTime>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("time", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a "time" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTime(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("time", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a virtual "time" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlTime>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlTime(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTime>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("time", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlTimeControl
     /// <summary>
     /// Builds a virtual "time" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlTime(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlTime>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlTime(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTime>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("time", buildProps, children);
     }

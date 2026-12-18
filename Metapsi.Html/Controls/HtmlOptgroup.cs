@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOptgroup(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOptgroup>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlOptgroup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlOptgroup>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("optgroup", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOptgroup(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlOptgroup(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("optgroup", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOptgroup(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOptgroup>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlOptgroup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlOptgroup>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("optgroup", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlOptgroup(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlOptgroup(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("optgroup", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOptgroup>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOptgroup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlOptgroup>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("optgroup", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlOptgroup>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOptgroup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlOptgroup>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("optgroup", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlOptgroup>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOptgroup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlOptgroup>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("optgroup", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOptgroup(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("optgroup", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlOptgroup>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOptgroup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlOptgroup>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("optgroup", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a "optgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOptgroup(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("optgroup", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a virtual "optgroup" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlOptgroup>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlOptgroup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlOptgroup>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("optgroup", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlOptgroupControl
     /// <summary>
     /// Builds a virtual "optgroup" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlOptgroup(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlOptgroup>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlOptgroup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlOptgroup>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("optgroup", buildProps, children);
     }

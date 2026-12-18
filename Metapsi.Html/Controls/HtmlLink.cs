@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// Builds a "link" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLink>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlLink(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlLink>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("link", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// Builds a "link" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlLink(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("link", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// Builds a "link" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlLink>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlLink(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlLink>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("link", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// Builds a "link" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlLink(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlLink(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("link", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The href attribute of the link tag
     /// </summary>
-    public static void SetHref<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> href) where T: HtmlLink
+    public static void SetHref<T>(this IAttributesBuilder<T> b, Var<string> href) where T: HtmlLink
     {
         b.SetAttribute("href", href);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The href attribute of the link tag
     /// </summary>
-    public static void SetHref<T>(this Metapsi.IAttributesBuilder<T> b, string href) where T: HtmlLink
+    public static void SetHref<T>(this IAttributesBuilder<T> b, string href) where T: HtmlLink
     {
         b.SetAttribute("href", href);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The rel attribute of the link tag
     /// </summary>
-    public static void SetRel<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> rel) where T: HtmlLink
+    public static void SetRel<T>(this IAttributesBuilder<T> b, Var<string> rel) where T: HtmlLink
     {
         b.SetAttribute("rel", rel);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlLinkControl
     /// <summary>
     /// The rel attribute of the link tag
     /// </summary>
-    public static void SetRel<T>(this Metapsi.IAttributesBuilder<T> b, string rel) where T: HtmlLink
+    public static void SetRel<T>(this IAttributesBuilder<T> b, string rel) where T: HtmlLink
     {
         b.SetAttribute("rel", rel);
     }

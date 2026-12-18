@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlHgroup(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHgroup>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("hgroup", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlHgroup(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("hgroup", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlHgroup(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHgroup>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("hgroup", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlHgroup(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("hgroup", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHgroup>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlHgroup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("hgroup", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlHgroup>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlHgroup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("hgroup", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlHgroup>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlHgroup>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("hgroup", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("hgroup", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlHgroup>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlHgroup>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("hgroup", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a "hgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("hgroup", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a virtual "hgroup" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlHgroup>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlHgroup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlHgroup>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("hgroup", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlHgroupControl
     /// <summary>
     /// Builds a virtual "hgroup" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlHgroup(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlHgroup>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlHgroup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlHgroup>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("hgroup", buildProps, children);
     }

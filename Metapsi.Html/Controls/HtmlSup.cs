@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSup(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSup>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("sup", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSup(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("sup", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSup(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSup>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("sup", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSup(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("sup", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSup>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("sup", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSup>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("sup", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSup>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSup>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("sup", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("sup", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSup>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSup>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("sup", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a "sup" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("sup", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a virtual "sup" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSup>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSup>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("sup", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlSupControl
     /// <summary>
     /// Builds a virtual "sup" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSup(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSup>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSup>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("sup", buildProps, children);
     }

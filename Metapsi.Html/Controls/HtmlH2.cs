@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlH2(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH2>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlH2(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlH2>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("h2", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlH2(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlH2(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("h2", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlH2(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH2>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlH2(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlH2>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("h2", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlH2(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlH2(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("h2", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH2>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlH2(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlH2>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("h2", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlH2>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlH2(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlH2>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("h2", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlH2>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlH2(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlH2>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("h2", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlH2(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("h2", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlH2>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlH2(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlH2>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("h2", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a "h2" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlH2(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("h2", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a virtual "h2" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlH2>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlH2(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlH2>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("h2", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlH2Control
     /// <summary>
     /// Builds a virtual "h2" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlH2(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlH2>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlH2(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlH2>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("h2", buildProps, children);
     }

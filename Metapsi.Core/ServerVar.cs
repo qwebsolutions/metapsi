@@ -1,7 +1,6 @@
-﻿using Metapsi.Syntax;
-using System;
+﻿using System;
 
-namespace Metapsi.Html;
+namespace Metapsi;
 
 public class ServerVar<T> : Var<T>
 {

@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlP(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlP>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("p", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlP(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("p", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlP(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlP>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("p", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlP(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("p", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlP>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlP(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("p", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlP>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlP(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("p", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlP>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlP>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("p", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("p", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlP>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlP>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("p", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a "p" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("p", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a virtual "p" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlP>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlP(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlP>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("p", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlPControl
     /// <summary>
     /// Builds a virtual "p" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlP(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlP>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlP(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlP>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("p", buildProps, children);
     }

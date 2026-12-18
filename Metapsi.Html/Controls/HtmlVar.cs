@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlVar(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlVar>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("var", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlVar(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("var", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlVar(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlVar>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("var", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlVar(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlVar(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("var", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlVar(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlVar>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("var", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlVar>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlVar(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlVar>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("var", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlVar>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlVar(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlVar>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("var", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlVar(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("var", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlVar>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlVar(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlVar>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("var", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a "var" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlVar(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("var", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a virtual "var" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlVar>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlVar(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlVar>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("var", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlVarControl
     /// <summary>
     /// Builds a virtual "var" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlVar(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlVar>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlVar(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlVar>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("var", buildProps, children);
     }

@@ -1,0 +1,270 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Metapsi;
+
+/// <summary>
+/// Builder for an HTML document
+/// </summary>
+public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasDependencyRequirements
+{
+    private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
+    //private readonly IJsonSerializer jsonSerializer;
+    //private readonly IHasher hasher;
+
+    /// <summary>
+    /// The HTML document
+    /// </summary>
+
+    public HtmlTag Head { get; } = new HtmlTag("head");
+    public HtmlTag Body { get; } = new HtmlTag("body");
+
+    public HtmlBuilder(
+        IResourcePathResolver resourceResolver)
+    {
+        this.AddDefaultHead();
+        this.ResourceResolver = resourceResolver;
+        //this.jsonSerializer = jsonSerializer;
+        //this.hasher = hasher;
+        //DependencyResolver = dependencyResolver;
+    }
+
+    public IResourcePathResolver ResourceResolver { get; private set; }
+    //public IDependencyResolver DependencyResolver { get; }
+
+    public string ResolvePath(ResourceIdentifier resource)
+    {
+        return ResourceResolver.ResolvePath(resource);
+    }
+
+    /// <summary>
+    /// Ensures that some dependency fragment exists in the final document
+    /// </summary>
+    /// <param name="dependency"></param>
+    public void Require(IDependency dependency)
+    {
+        this.requiredDependenciesTracker.Require(dependency);
+    }
+
+    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependenciesTracker.RequiredDependencies;
+
+    /// <summary>
+    /// Adds children to head tag if they don't already exist
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="nodes"></param>
+    public void HeadAppend(params IHtmlNode[] nodes)
+    {
+        foreach (var node in nodes)
+        {
+            if (!this.Head.Children.Any(x => x.IsEquivalentTo(node)))
+            {
+                this.Head.AddChild(node);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Adds children to the body tag
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="nodes"></param>
+    public void BodyAppend(params IHtmlNode[] nodes)
+    {
+        foreach (var node in nodes)
+        {
+            this.Body.AddChild(node);
+        }
+    }
+
+    private void AddDefaultHead()
+    {
+        var b = this;
+        b.HeadAppend(
+            b.Tag(
+                "meta",
+                b =>
+                {
+                    b.SetAttribute("name", "viewport");
+                    b.SetAttribute("content", "width=device-width, initial-scale=1");
+                }),
+            b.Tag(
+                "meta",
+                b =>
+                {
+                    b.SetAttribute("charset", "UTF-8");
+                }));
+    }
+
+    //public static HtmlDocument FromDefault(
+    //    IResourcePathResolver resourceResolver,
+    //    IJsonSerializer jsonSerializer,
+    //    IHasher hasher,
+    //    IDependencyResolver dependencyResolver,
+    //    Action<HtmlBuilder> build)
+    //{
+    //    var b = new HtmlBuilder(resourceResolver, jsonSerializer, hasher, dependencyResolver);
+        
+    //    build(b);
+    //    b.ResolveDependencies();
+    //    //foreach (var topDependency in new List<IDependency>(b.requiredDependenciesTracker.RequiredDependencies))
+    //    //{
+    //    //    ResolveDependency(b, dependencyResolver, topDependency, new HashSet<string>());
+    //    //}
+    //    //ResolveDependencies(b, dependencyResolver, b.RequiredDependencies, new HashSet<string>());
+    //    return b.Document;
+    //}
+
+    private void ResolveDependencies(IDependencyResolver dependencyResolver)
+    {
+        foreach (var topDependency in new List<IDependency>(this.requiredDependenciesTracker.RequiredDependencies))
+        {
+            ResolveDependency(this, dependencyResolver, topDependency, new HashSet<string>());
+        }
+    }
+
+    public HtmlDocument GetHtmlDocument(IDependencyResolver dependencyResolver)
+    {
+        this.ResolveDependencies(dependencyResolver);
+        return new HtmlDocument(this.Head, this.Body);
+    }
+
+    private static void ResolveDependency(HtmlBuilder b, IDependencyResolver dependencyResolver, IDependency required, HashSet<string> resolvedDependencyIds)
+    {
+        // They're not compared to the ones that are already added
+        // The're compared to the ones that are registered in the provider
+
+        var import = required.GetImport(new HtmlBuilder(b.ResourceResolver), dependencyResolver);
+
+        //var import = dependencyResolver.GetImport(required);
+        foreach (var transientResolved in import.ProvidedDependencies)
+        {
+            resolvedDependencyIds.Add(transientResolved.DependencyId);
+        }
+        foreach (var transientDependency in import.RequiredDependencies)
+        {
+            resolvedDependencyIds.Add(transientDependency.DependencyId);
+            ResolveDependency(b, dependencyResolver, transientDependency, resolvedDependencyIds);
+        }
+        if (import.ImportTag != null)
+        {
+            b.HeadAppend(import.ImportTag);
+        }
+    }
+
+    public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)
+    {
+        var attributesBuilder = new AttributesBuilder(this.ResourceResolver);
+        if (add != null)
+        {
+            add(attributesBuilder);
+        }
+        this.RequireAll(attributesBuilder);
+        foreach (var attribute in attributesBuilder.Attributes)
+        {
+            existingTag.AddAttribute(attribute.Key, attribute.Value);
+        }
+    }
+
+    public IHtmlNode Tag<TTag>(string tagName, Action<AttributesBuilder<TTag>> buildAttributes, IEnumerable<IHtmlNode> children)
+    {
+        AttributesBuilder<TTag> attributesBuilder = new(this.ResourceResolver);
+        if (buildAttributes != null)
+        {
+            buildAttributes(attributesBuilder);
+        }
+        foreach (var dependency in attributesBuilder.RequiredDependencies)
+        {
+            this.Require(dependency);
+        }
+
+        return new HtmlTag(tagName, attributesBuilder.Attributes, children);
+    }
+
+    public IHtmlNode Tag(string tagName, Action<AttributesBuilder> buildAttributes, IEnumerable<IHtmlNode> children)
+    {
+        AttributesBuilder attributesBuilder = new(this.ResourceResolver);
+        if (buildAttributes != null)
+        {
+            buildAttributes(attributesBuilder);
+        }
+        foreach (var dependency in attributesBuilder.RequiredDependencies)
+        {
+            this.Require(dependency);
+        }
+
+        return new HtmlTag(tagName, attributesBuilder.Attributes, children);
+    }
+
+    public IHtmlNode Text(string text)
+    {
+        return new HtmlText(text);
+    }
+
+    public IHtmlNode Layout(Func<ServerLayoutBuilder, Var<IVNode>> build)
+    {
+        var serverBuilder = new ServerLayoutBuilder(this);
+        var nodeVar = build(serverBuilder);
+        IHtmlNode resultNode = GetValue(nodeVar) as IHtmlNode;
+        if (resultNode == null)
+        {
+            throw new System.Exception("Layout does not return a valid node");
+        }
+
+        return resultNode;
+    }
+
+    private T GetValue<T>(Var<T> fromVariable)
+    {
+        ServerVar<T> serverVariable = fromVariable as ServerVar<T>;
+        if (serverVariable == null)
+        {
+            throw new Exception($"{this.GetType().Name} can only work with {typeof(ServerVar<>).Name}");
+        }
+
+        return serverVariable.ServerSideValue;
+    }
+}
+
+public static class HtmlBuilderExtensions
+{
+    // 3 parameters
+
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, Action<AttributesBuilder> buildAttributes, params IHtmlNode[] children)
+    {
+        return b.Tag(tagName, buildAttributes, children.ToList());
+    }
+
+    public static IHtmlNode Tag<TTag>(this HtmlBuilder b, string tagName, Action<AttributesBuilder<TTag>> buildAttributes, params IHtmlNode[] children)
+    {
+        return b.Tag(tagName, buildAttributes, children.ToList());
+    }
+
+    // 2 parameters
+
+    /// <summary>
+    /// Creates a tag
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="tagName"></param>
+    /// <param name="children"></param>
+    /// <returns></returns>
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, List<IHtmlNode> children)
+    {
+        return b.Tag<object>(tagName, b => { }, children);
+    }
+
+    /// <summary>
+    /// Creates a tag
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="tagName"></param>
+    /// <param name="children"></param>
+    /// <returns></returns>
+    public static IHtmlNode Tag(this HtmlBuilder b, string tagName, params IHtmlNode[] children)
+    {
+        return b.Tag<object>(tagName, b => { }, children.ToList());
+    }
+
+}

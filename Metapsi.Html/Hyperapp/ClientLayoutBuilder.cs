@@ -139,12 +139,12 @@ public class ClientLayoutBuilder : SyntaxBuilderBase, ILayoutBuilder
 
 public static partial class ClientLayoutBuilderExtensions
 {
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<Metapsi.Syntax.HtmlPropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, string tagName, System.Action<HtmlPropsBuilder<TTag>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag(tagName, buildProps, b.List(children));
     }
 
-    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<Metapsi.Syntax.HtmlPropsBuilder<TTag>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> Tag<TTag>(this Metapsi.Html.ClientLayoutBuilder b, Var<string> tagName, System.Action<HtmlPropsBuilder<TTag>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag<TTag>(tagName, buildProps, b.List(children));
     }

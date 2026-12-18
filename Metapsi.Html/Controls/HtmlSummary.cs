@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSummary(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSummary>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSummary(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSummary>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("summary", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSummary(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSummary(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("summary", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSummary(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSummary>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSummary(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSummary>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("summary", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSummary(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSummary(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("summary", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSummary>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSummary(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSummary>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("summary", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSummary>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSummary(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSummary>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("summary", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSummary>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSummary(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSummary>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("summary", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSummary(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("summary", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSummary>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSummary(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSummary>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("summary", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a "summary" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSummary(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("summary", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a virtual "summary" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSummary>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSummary(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSummary>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("summary", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlSummaryControl
     /// <summary>
     /// Builds a virtual "summary" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSummary(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSummary>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSummary(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSummary>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("summary", buildProps, children);
     }

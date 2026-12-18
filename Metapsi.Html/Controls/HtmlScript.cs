@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// Builds a "script" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlScript(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlScript>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlScript>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("script", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// Builds a "script" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlScript(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("script", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// Builds a "script" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlScript(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlScript>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlScript>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("script", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// Builds a "script" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlScript(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("script", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The src attribute of the script tag
     /// </summary>
-    public static void SetSrc<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> src) where T: HtmlScript
+    public static void SetSrc<T>(this IAttributesBuilder<T> b, Var<string> src) where T: HtmlScript
     {
         b.SetAttribute("src", src);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The src attribute of the script tag
     /// </summary>
-    public static void SetSrc<T>(this Metapsi.IAttributesBuilder<T> b, string src) where T: HtmlScript
+    public static void SetSrc<T>(this IAttributesBuilder<T> b, string src) where T: HtmlScript
     {
         b.SetAttribute("src", src);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The type attribute of the script tag
     /// </summary>
-    public static void SetType<T>(this Metapsi.IAttributesBuilder<T> b, Metapsi.Syntax.Var<string> type) where T: HtmlScript
+    public static void SetType<T>(this IAttributesBuilder<T> b, Var<string> type) where T: HtmlScript
     {
         b.SetAttribute("type", type);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlScriptControl
     /// <summary>
     /// The type attribute of the script tag
     /// </summary>
-    public static void SetType<T>(this Metapsi.IAttributesBuilder<T> b, string type) where T: HtmlScript
+    public static void SetType<T>(this IAttributesBuilder<T> b, string type) where T: HtmlScript
     {
         b.SetAttribute("type", type);
     }

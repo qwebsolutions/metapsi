@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlImg(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlImg>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlImg(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlImg>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("img", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlImg(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlImg(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("img", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlImg(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlImg>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlImg(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlImg>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("img", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlImg(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlImg(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("img", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlImg>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlImg(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlImg>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("img", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlImg>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlImg(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlImg>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("img", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlImg>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlImg(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlImg>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("img", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlImg(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("img", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlImg>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlImg(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlImg>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("img", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a "img" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlImg(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("img", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a virtual "img" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlImg>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlImg(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlImg>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("img", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlImgControl
     /// <summary>
     /// Builds a virtual "img" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlImg(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlImg>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlImg(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlImg>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("img", buildProps, children);
     }

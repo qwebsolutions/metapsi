@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlStrong(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlStrong>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlStrong(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlStrong>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("strong", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlStrong(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlStrong(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("strong", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlStrong(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlStrong>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlStrong(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlStrong>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("strong", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlStrong(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlStrong(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("strong", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlStrong>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlStrong(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlStrong>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("strong", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlStrong>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlStrong(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlStrong>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("strong", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlStrong>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlStrong(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlStrong>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("strong", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlStrong(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("strong", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlStrong>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlStrong(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlStrong>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("strong", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a "strong" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlStrong(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("strong", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a virtual "strong" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlStrong>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlStrong(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlStrong>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("strong", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlStrongControl
     /// <summary>
     /// Builds a virtual "strong" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlStrong(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlStrong>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlStrong(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlStrong>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("strong", buildProps, children);
     }

@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSource(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSource>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSource(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSource>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("source", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSource(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlSource(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("source", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSource(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSource>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSource(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSource>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("source", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlSource(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlSource(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("source", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSource>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSource(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSource>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("source", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlSource>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSource(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSource>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("source", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSource>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSource(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSource>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("source", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSource(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("source", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlSource>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSource(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSource>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("source", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a "source" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSource(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("source", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a virtual "source" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSource>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlSource(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSource>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("source", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlSourceControl
     /// <summary>
     /// Builds a virtual "source" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlSource(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlSource>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlSource(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSource>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("source", buildProps, children);
     }

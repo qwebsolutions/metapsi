@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlThead(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlThead>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlThead(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlThead>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("thead", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlThead(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlThead(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("thead", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlThead(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlThead>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlThead(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlThead>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("thead", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlThead(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlThead(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("thead", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlThead>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlThead(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlThead>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("thead", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlThead>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlThead(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlThead>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("thead", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlThead>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlThead(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlThead>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("thead", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlThead(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("thead", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlThead>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlThead(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlThead>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("thead", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a "thead" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlThead(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("thead", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a virtual "thead" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlThead>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlThead(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlThead>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("thead", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlTheadControl
     /// <summary>
     /// Builds a virtual "thead" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlThead(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlThead>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlThead(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlThead>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("thead", buildProps, children);
     }

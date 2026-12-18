@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMenu(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMenu>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlMenu(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMenu>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("menu", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMenu(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlMenu(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("menu", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMenu(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMenu>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlMenu(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMenu>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("menu", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMenu(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlMenu(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("menu", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMenu>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMenu(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMenu>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("menu", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMenu>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMenu(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMenu>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("menu", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlMenu>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMenu(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMenu>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("menu", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMenu(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("menu", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlMenu>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMenu(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMenu>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("menu", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a "menu" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMenu(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("menu", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a virtual "menu" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlMenu>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMenu(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMenu>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("menu", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlMenuControl
     /// <summary>
     /// Builds a virtual "menu" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMenu(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlMenu>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMenu(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMenu>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("menu", buildProps, children);
     }

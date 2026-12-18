@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlNoscriptControl
     /// <summary>
     /// Builds a "noscript" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNoscript>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlNoscript>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("noscript", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlNoscriptControl
     /// <summary>
     /// Builds a "noscript" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("noscript", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlNoscriptControl
     /// <summary>
     /// Builds a "noscript" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlNoscript>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlNoscript>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("noscript", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlNoscriptControl
     /// <summary>
     /// Builds a "noscript" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlNoscript(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlNoscript(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("noscript", children);
     }

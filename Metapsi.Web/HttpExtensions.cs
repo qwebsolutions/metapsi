@@ -7,7 +7,7 @@ namespace Metapsi.Web;
 
 public static partial class HttpExtensions
 {
-    public static async Task WriteHtmlDocument(this CfHttpResponse response, Metapsi.Html.HtmlDocument document, ToHtmlOptions options)
+    public static async Task WriteHtmlDocument(this CfHttpResponse response, HtmlDocument document, ToHtmlOptions options)
     {
         response.SetContentTypeHeader("text/html");
         await response.WriteAsync(document.ToHtml(options));

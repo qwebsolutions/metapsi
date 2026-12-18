@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlWbr(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlWbr>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlWbr(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlWbr>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("wbr", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlWbr(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlWbr(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("wbr", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlWbr(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlWbr>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlWbr(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlWbr>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("wbr", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlWbr(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlWbr(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("wbr", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlWbr>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlWbr(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlWbr>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("wbr", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlWbr>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlWbr(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlWbr>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("wbr", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlWbr>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlWbr(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlWbr>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("wbr", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlWbr(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("wbr", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlWbr>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlWbr(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlWbr>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("wbr", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a "wbr" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlWbr(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("wbr", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a virtual "wbr" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlWbr>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlWbr(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlWbr>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("wbr", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlWbrControl
     /// <summary>
     /// Builds a virtual "wbr" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlWbr(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlWbr>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlWbr(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlWbr>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("wbr", buildProps, children);
     }

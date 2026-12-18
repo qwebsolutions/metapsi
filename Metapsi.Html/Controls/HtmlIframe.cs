@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlIframe(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlIframe>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("iframe", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlIframe(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("iframe", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlIframe(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlIframe>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("iframe", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlIframe(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlIframe(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("iframe", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlIframe(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlIframe>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("iframe", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlIframe>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlIframe(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlIframe>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("iframe", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlIframe>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlIframe(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlIframe>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("iframe", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlIframe(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("iframe", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlIframe>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlIframe(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlIframe>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("iframe", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a "iframe" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlIframe(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("iframe", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a virtual "iframe" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlIframe>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlIframe(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlIframe>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("iframe", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlIframeControl
     /// <summary>
     /// Builds a virtual "iframe" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlIframe(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlIframe>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlIframe(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlIframe>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("iframe", buildProps, children);
     }

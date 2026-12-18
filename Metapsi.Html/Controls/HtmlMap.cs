@@ -1,3 +1,4 @@
+using Metapsi;
 using Metapsi.Syntax;
 using Metapsi.Html;
 using Metapsi.Hyperapp;
@@ -16,7 +17,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMap(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMap>> buildAttributes, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlMap(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMap>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("map", buildAttributes, children);
     }
@@ -24,7 +25,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMap(this Metapsi.Html.HtmlBuilder b, params Metapsi.Html.IHtmlNode[] children)
+    public static IHtmlNode HtmlMap(this HtmlBuilder b, params IHtmlNode[] children)
     {
         return b.Tag("map", children);
     }
@@ -32,7 +33,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMap(this Metapsi.Html.HtmlBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMap>> buildAttributes, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlMap(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMap>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("map", buildAttributes, children);
     }
@@ -40,7 +41,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" HTML tag
     /// </summary>
-    public static Metapsi.Html.IHtmlNode HtmlMap(this Metapsi.Html.HtmlBuilder b, System.Collections.Generic.List<Metapsi.Html.IHtmlNode> children)
+    public static IHtmlNode HtmlMap(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("map", children);
     }
@@ -48,7 +49,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMap>> buildAttributes, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMap(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMap>> buildAttributes, params Var<IVNode>[] children)
     {
         return b.Tag("map", buildAttributes, children);
     }
@@ -56,7 +57,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" HTML tag in a server-side layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ServerLayoutBuilder b, System.Action<Metapsi.Html.AttributesBuilder<HtmlMap>> buildAttributes, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMap(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMap>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("map", buildAttributes, children);
     }
@@ -64,7 +65,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlMap>> setProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMap(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMap>> setProps, params Var<IVNode>[] children)
     {
         return b.Tag("map", setProps, children);
     }
@@ -72,7 +73,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ILayoutBuilder b, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMap(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
         return b.Tag("map", children);
     }
@@ -80,7 +81,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ILayoutBuilder b, System.Action<Metapsi.IAttributesBuilder<HtmlMap>> setProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMap(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMap>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("map", setProps, children);
     }
@@ -88,7 +89,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a "map" node in a shared (server or client) layout
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ILayoutBuilder b, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMap(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("map", children);
     }
@@ -96,7 +97,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a virtual "map" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlMap>> buildProps, params Metapsi.Syntax.Var<Metapsi.Html.IVNode>[] children)
+    public static Var<IVNode> HtmlMap(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMap>> buildProps, params Var<IVNode>[] children)
     {
         return b.Tag("map", buildProps, children);
     }
@@ -104,7 +105,7 @@ public static partial class HtmlMapControl
     /// <summary>
     /// Builds a virtual "map" node
     /// </summary>
-    public static Metapsi.Syntax.Var<Metapsi.Html.IVNode> HtmlMap(this Metapsi.Html.ClientLayoutBuilder b, System.Action<Metapsi.Syntax.HtmlPropsBuilder<HtmlMap>> buildProps, Metapsi.Syntax.Var<System.Collections.Generic.List<Metapsi.Html.IVNode>> children)
+    public static Var<IVNode> HtmlMap(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMap>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
     {
         return b.Tag("map", buildProps, children);
     }
