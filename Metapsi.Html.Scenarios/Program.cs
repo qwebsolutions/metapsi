@@ -576,7 +576,7 @@ public static class Program
         //    await httpContext.WriteHtmlDocumentResponse(document);
         //});
 
-        app.MapGet("/custom-element-http-handler.js", Scenario.CustomElementHttpHandler).WithName("custom-element-http-handler");
+        //app.MapGet("/custom-element-http-handler.js", Scenario.CustomElementHttpHandler).WithName("custom-element-http-handler");
 
         //app.MapGet(
         //    "/metapsi-js-module/{module}/{version}/{customElementTag}.js",
