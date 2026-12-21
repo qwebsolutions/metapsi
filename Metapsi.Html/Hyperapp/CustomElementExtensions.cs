@@ -1,43 +1,55 @@
-﻿using System;
-using Metapsi.Hyperapp;
+﻿using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System.Linq;
+using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.IO;
+using System.Linq;
+using System.Reflection.Emit;
+using System.Threading.Tasks;
 
 namespace Metapsi.Html;
 
-public interface ICustomElement : IDependency
+public interface ICustomElement : IDependency, IResourceContent
 {
     string Tag { get; }
     Action<ModuleBuilder> BuildModule { get; }
-
-    public JsModuleFile GetModule();
 }
 
 /// <summary>
 /// Keeps on-the-spot custom element definitions 
 /// </summary>
-public class CustomElement : JsFragment, ICustomElement
+public class CustomElement : ICustomElement
 {
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    public CustomElement(string tag, Action<ModuleBuilder> buildModule) : base($"custom-element-{tag}", buildModule)
+    public string DependencyId => $"custom-element-{this.Tag}";
+
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
     {
-        this.Tag = tag;
+        var jsModuleFile = new JsModuleFile("custom-element", this.DependencyId);
+        jsModuleFile.Add(moduleBuilder =>
+        {
+            this.BuildModule(moduleBuilder);
+            var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+            return jsFragment;
+        });
+
+        return jsModuleFile.GetContent(resourcePathResolver, serializer, hasher, options);
     }
 
-    public JsModuleFile GetModule()
+    public DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
-        var mainFnName = $"run_{ModuleBuilder.SanitizeName(Tag)}";
-        return new JsModuleFile(
-            ModuleBuilder.SanitizeName(Tag),
-            ModuleBuilder.SanitizeName(Tag))
-            .Add(new JsFragment(
-                mainFnName,
-                BuildModule));
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
+        this.BuildModule(moduleBuilder);
+        var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+        return jsFragment.GetImport(b, dependencyResolver);
+    }
+
+    public CustomElement(string tag, Action<ModuleBuilder> buildModule)
+    {
+        this.Tag = tag;
+        this.BuildModule = buildModule;
     }
 }
 
@@ -63,23 +75,23 @@ public abstract class CustomElement<TModel> : ICustomElement
     public string Tag { get; protected set; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    private readonly Lazy<IReadOnlyList<IDependency>> requiredDependencies;
+    //private readonly Lazy<IReadOnlyList<IDependency>> requiredDependencies;
 
-    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
+    //public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
 
-    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
+    //public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
 
     public CustomElement()
     {
         this.BuildModule = this.BuildCustomElement;
         this.Tag = CustomElementExtensions.GetCustomElementTagName(this.GetType());
         this.DependencyId = $"custom-element-{this.Tag}";
-        this.requiredDependencies = new Lazy<IReadOnlyList<IDependency>>(() =>
-        {
-            var moduleBuilder = new ModuleBuilder(IdentityResolver.Instance);
-            this.BuildModule(moduleBuilder);
-            return moduleBuilder.RequiredDependencies;
-        });
+        //this.requiredDependencies = new Lazy<IReadOnlyList<IDependency>>(() =>
+        //{
+        //    var moduleBuilder = new ModuleBuilder(IdentityResolver.Instance);
+        //    this.BuildModule(moduleBuilder);
+        //    return moduleBuilder.RequiredDependencies;
+        //});
     }
 
     internal ClientLayoutBuilder rootLayoutBuilder { get; set; }
@@ -147,52 +159,49 @@ public abstract class CustomElement<TModel> : ICustomElement
         });
     }
 
-    //void IInlineImport.Import(HtmlBuilder b)
-    //{
-    //    b.HeadAppend(
-    //        b.HtmlScriptModule(
-    //            b =>
-    //            {
-    //            },
-    //            BuildModule));
-    //}
 
-    public JsModuleFile GetModule()
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
     {
-        //var tag = ModuleBuilder.SanitizeName(Tag);
-        //var mainFnName = $"run_{ModuleBuilder.SanitizeName(Tag)}";
-        return new JsModuleFile(
-            ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name),
-            ModuleBuilder.SanitizeName(Tag))
-            .Add(new JsFragment(
-                this.DependencyId,
-                BuildModule));
+        var jsModuleFile = new JsModuleFile("custom-element", this.DependencyId);
+        jsModuleFile.Add(moduleBuilder =>
+        {
+            this.BuildModule(moduleBuilder);
+            var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+            return jsFragment;
+        });
+
+        return jsModuleFile.GetContent(resourcePathResolver, serializer, hasher, options);
     }
 
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
-        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourceResolver, this);
-        if (resolvingResource != null)
-        {
-            var path = b.ResolvePath(resolvingResource.ResourceIdentifier);
-            var tag = b.HtmlScript(
-                b =>
-                {
-                    b.SetSrc(path);
-                });
-            return new Metapsi.DependencyImport(tag, resolvingResource.RequiredDependencies, resolvingResource.ProvidedDependencies);
-        }
-        else
-        {
-            return new Metapsi.DependencyImport(
-                b.HtmlScriptModule(
-                    b =>
-                    {
-                    },
-                    BuildModule),
-                this.RequiredDependencies,
-                this.ProvidedDependencies);
-        }
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
+        this.BuildModule(moduleBuilder);
+        var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+        return jsFragment.GetImport(b, dependencyResolver);
+
+        //var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourcePathResolver, this);
+        //if (resolvingResource != null)
+        //{
+        //    var path = b.ResolvePath(resolvingResource.ResourceIdentifier);
+        //    var tag = b.HtmlScript(
+        //        b =>
+        //        {
+        //            b.SetSrc(path);
+        //        });
+        //    return new Metapsi.DependencyImport(tag, resolvingResource.RequiredDependencies, resolvingResource.ProvidedDependencies);
+        //}
+        //else
+        //{
+        //    return new Metapsi.DependencyImport(
+        //        b.HtmlScriptModule(
+        //            b =>
+        //            {
+        //            },
+        //            BuildModule),
+        //        this.RequiredDependencies,
+        //        this.ProvidedDependencies);
+        //}
     }
 }
 

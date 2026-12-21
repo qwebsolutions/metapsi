@@ -27,11 +27,13 @@ public class ModuleBuilder : IHasDependencyRequirements
     public static List<Type> ScalarTypes = new List<Type>() { typeof(string), typeof(int), typeof(bool), typeof(Guid) };
 
     public IResourcePathResolver ResourcePathResolver { get; private set; }
+    public IHasher Hasher { get; }
 
-    public ModuleBuilder(IResourcePathResolver resourcePathResolver)
+    public ModuleBuilder(IResourcePathResolver resourcePathResolver, IHasher hasher)
     {
         this.Module = new Module();
         this.ResourcePathResolver = resourcePathResolver;
+        this.Hasher = hasher;
     }
 
     public Metapsi.Syntax.Module Module { get; private set; }
@@ -288,11 +290,11 @@ public class ModuleBuilder : IHasDependencyRequirements
         action(b);
     }
 
-    public static Module New(IResourcePathResolver resourcePathResolver, Action<ModuleBuilder> build)
-    {
-        var builder = new ModuleBuilder(resourcePathResolver);
-        build(builder);
-        return builder.Module;
-    }
+    //public static Module New(IResourcePathResolver resourcePathResolver, Action<ModuleBuilder> build)
+    //{
+    //    var builder = new ModuleBuilder(resourcePathResolver);
+    //    build(builder);
+    //    return builder.Module;
+    //}
 }
 

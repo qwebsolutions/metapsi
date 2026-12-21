@@ -12,7 +12,6 @@ public class JsModuleFile : IResourceContent
     {
         this.Package = package;
         this.ModuleName = moduleName;
-        //this.BuildModule = buildModule;
         var lowercaseName = this.ModuleName.ToLowerInvariant();
         if (!lowercaseName.EndsWith(".js"))
         {
@@ -23,33 +22,26 @@ public class JsModuleFile : IResourceContent
 
     public string ModuleName { get; }
 
-    public List<JsFragment> Fragments { get; } = new List<JsFragment>();
+    public List<System.Func<ModuleBuilder, JsFragment>> BuildFragments { get; } = new();
 
     public string FileName { get; }
 
-    public string ResourceId => FileName;
-
-    public IReadOnlyList<IDependency> RequiredDependencies => this.Fragments.SelectMany(x => x.RequiredDependencies).ToList();
-    public IReadOnlyList<IDependency> ProvidedDependencies => Fragments;
-
     public string Package { get; }
 
-    public JsModuleFile Add(JsFragment jsFragment)
+    public JsModuleFile Add(System.Func<ModuleBuilder, JsFragment> buildJsFragment)
     {
-        if (!Fragments.Any(x => x.DependencyId == jsFragment.DependencyId))
-        {
-            this.Fragments.Add(jsFragment);
-        }
-
+        this.BuildFragments.Add(buildJsFragment);
         return this;
     }
 
     public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
     {
-        var moduleBuilder = new ModuleBuilder(resourcePathResolver);
-        foreach (var fragment in Fragments)
+        List<IDependency> providedDependencies = new List<IDependency>();
+        var moduleBuilder = new ModuleBuilder(resourcePathResolver, hasher);
+        foreach (var build in this.BuildFragments)
         {
-            fragment.Builder(moduleBuilder);
+            var jsFragment = build(moduleBuilder);
+            providedDependencies.Add(jsFragment);
         }
 
         var jsContent = moduleBuilder.Module.ToJs(serializer, options.ToJavaScriptOptions);
@@ -59,47 +51,10 @@ public class JsModuleFile : IResourceContent
         return new ResourceContent(
             new ResourceIdentifier(this.Package, version, this.FileName),
             moduleBuilder.RequiredDependencies,
-            this.ProvidedDependencies,
+            providedDependencies,
             async (stream) =>
             {
                 await stream.WriteStringAsync(jsContent);
             });
-    }
-
-    public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)
-    {
-        var content = ToJs(resourceResolver, serializer, new ToJavaScriptOptions());
-        return hasher.Hash(content);
-    }
-
-    //public void Import(HtmlBuilder b)
-    //{
-    //    var scriptPath = b.ResolvePath(new ResourceIdentifier(this.Package, ResourceIdentifier.DynamicVersion, this.FileName));
-    //    b.HeadAppend(
-    //        b.HtmlScript(
-    //            b =>
-    //            {
-    //                b.SetTypeModule();
-    //                b.SetSrc(scriptPath);
-    //            }));
-    //}
-
-    public string ToJs(IResourcePathResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
-    {
-        var module = ModuleBuilder.New(resourceResolver, b =>
-        {
-            foreach (var fragment in Fragments)
-            {
-                fragment.Builder(b);
-            }
-        });
-        var content = module.ToJs(jsonSerializer, options);
-        return content;
-    }
-
-    public async Task WriteAsync(Stream stream, ResourceBuilderOptions options)
-    {
-        var content = this.ToJs(options.ResourceResolver, options.JsonSerializer, options.ToJavaScriptOptions);
-        await stream.WriteStringAsync(content);
     }
 }

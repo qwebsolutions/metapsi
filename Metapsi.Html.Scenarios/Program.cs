@@ -145,23 +145,23 @@ public static class Program
         return className;
     }
 
-    public static CssFragment Style2()
-    {
-        return new CssFragment("test-class-color-blue",
-            b =>
-            {
-                b.AddRule(
-                    ".test-class",
-                    b =>
-                    {
-                        b.AddStyle("color", "blue");
-                    });
-            });
-    }
+    //public static CssFragment Style2()
+    //{
+    //    return new CssFragment("test-class-color-blue",
+    //        b =>
+    //        {
+    //            b.AddRule(
+    //                ".test-class",
+    //                b =>
+    //                {
+    //                    b.AddStyle("color", "blue");
+    //                });
+    //        });
+    //}
 
     public static CssFile CssFile => new CssFile("playground", "test.css")
     {
-        Fragments = [new (Style1)]
+        //Fragments = [new (Style1)]
     };
 
     public class Nested
@@ -310,7 +310,7 @@ public static class Program
                 {
                     //b.HeadAppend(b.CssFileReference(CssFile));
                     b.Require(Style1);
-                    b.Require(Style2());
+                    //b.Require(Style2());
 
                     //var myClassName = b.Require(b =>
                     //{
@@ -712,7 +712,7 @@ public static class Program
                 b =>
                 {
                     var root = new RootCustomElement();
-                    b.Require(new JsFragment(root.Tag, root.BuildModule));
+                    //b.Require(new JsFragment(root.Tag, root.BuildModule));
                     b.BodyAppend(b.Tag(root.Tag));
                 }));
         });

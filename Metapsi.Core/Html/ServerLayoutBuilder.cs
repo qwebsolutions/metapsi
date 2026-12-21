@@ -11,6 +11,10 @@ public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDe
 
     public IReadOnlyList<IDependency> RequiredDependencies => HtmlBuilder.RequiredDependencies;
 
+    public IResourcePathResolver ResourcePathResolver => this.HtmlBuilder.ResourcePathResolver;
+
+    public IHasher Hasher => this.HtmlBuilder.Hasher;
+
     public ServerLayoutBuilder(HtmlBuilder htmlBuilder)
     {
         this.HtmlBuilder = htmlBuilder;
@@ -95,7 +99,7 @@ public class ServerLayoutBuilder : ILayoutBuilder, ICanRequireDependency, IHasDe
 
     public Var<IVNode> Tag<TTag>(string tagName, Action<AttributesBuilder<TTag>> setProps, Var<List<IVNode>> children)
     {
-        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(HtmlBuilder.ResourceResolver);
+        AttributesBuilder<TTag> attributesBuilder = new AttributesBuilder<TTag>(HtmlBuilder.ResourcePathResolver, this.Hasher);
         if (setProps != null)
         {
             setProps(attributesBuilder);

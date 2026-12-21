@@ -16,7 +16,7 @@ public static partial class HtmlScriptExtensions
         Action<AttributesBuilder<HtmlScript>> setAttributes,
         Action<ModuleBuilder> buildScript)
     {
-        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourceResolver);
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
         if (buildScript != null)
         {
             buildScript(moduleBuilder);

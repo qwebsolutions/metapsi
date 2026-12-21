@@ -31,31 +31,8 @@ namespace Metapsi.Scenario.MVC
             this.url = url;
         }
 
-        //public bool TryResolveDependencyResource(string dependencyId, out Metapsi.IResource resource)
-        //{
-        //    return WebResourceProvider.Default.TryGetByDependencyId(dependencyId, out resource);
-        //}
-
         public string ResolvePath(ResourceIdentifier resource)
         {
-            //if (!VersionsRepository.TryGetVersion(resource.Package, resource.FileName, out var version))
-            //{
-            //    var webResourceBuilder = MvcApplication.WebResources.GetWebResourceBuilder(resource.Package, resource.FileName);
-            //    if (webResourceBuilder == null)
-            //    {
-            //        throw new Exception($"{resource.FileName} cannot be resolved");
-            //    }
-
-            //    var webResource = webResourceBuilder.BuildResource(GetResourceOptions());
-            //    version = webResource.Version;
-            //    if (!webResourceBuilder.ReloadEnabled)
-            //    {
-            //        VersionsRepository.FreezeVersion(resource, version);
-            //    }
-            //}
-            //var resourceContent = MvcApplication.WebResources.GetResourceContent(resource);
-            //var version = resourceContent.GetVersion(this, MvcApplication.WebResources.JsonSerializer, MvcApplication.WebResources.Hasher);
-
             var version = MvcApplication.WebResources.ResolveVersion(this, resource);
 
             if (string.IsNullOrWhiteSpace(version))

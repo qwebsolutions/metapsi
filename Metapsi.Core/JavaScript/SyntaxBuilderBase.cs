@@ -9,6 +9,10 @@ public class SyntaxBuilderBase : ISyntaxBuilder, ICanRequireDependency, ICanReso
 
     ModuleBuilder ISyntaxBuilder.ModuleBuilder => this.moduleBuilder;
 
+    public IResourcePathResolver ResourcePathResolver => this.moduleBuilder.ResourcePathResolver;
+
+    public IHasher Hasher => this.moduleBuilder.Hasher;
+
     public SyntaxBuilderBase(ModuleBuilder moduleBuilder, List<SyntaxNode> nodes)
     {
         this.moduleBuilder = moduleBuilder;

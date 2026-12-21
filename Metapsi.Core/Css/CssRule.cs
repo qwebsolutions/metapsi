@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace Metapsi;
 
-internal class CssRule
+public class CssRule
 {
     /// <summary>Selector or at-rule prelude. Empty only for the stylesheet root.</summary>
     public string Prelude { get; set; }

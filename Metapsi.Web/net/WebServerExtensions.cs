@@ -66,7 +66,7 @@ namespace Metapsi.Web
 
         public static HtmlDocument BuildHtmlDocument(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
-            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver());
+            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), Default.Hasher);
             buildHtml(htmlBuilder);
             return htmlBuilder.GetHtmlDocument(httpContext.GetDependencyResolver());
         }
@@ -114,7 +114,9 @@ namespace Metapsi.Web
         {
             var resourceResolver = httpContext.GetResourceResolver();
             httpContext.Response.ContentType = "text/css; charset=UTF-8";
-            await httpContext.Response.WriteAsync(cssFile.ToCss(resourceResolver, options));
+            var content = cssFile.GetContent(resourceResolver, Default.JsonSerializer, Default.Hasher, new ResourceBuilderOptions(Default.JsonSerializer, Default.ToJavaScriptOptions, Default.ToCssOptions));
+            await content.WriteAsync(httpContext.Response.Body);
+            //await httpContext.Response.WriteAsync(cssFile.ToCss(resourceResolver, options));
         }
     }
 

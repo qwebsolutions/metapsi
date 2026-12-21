@@ -8,15 +8,8 @@ namespace Metapsi;
 /// <summary>
 /// The source of actual HTTP content
 /// </summary>
-public interface IResourceContent : IHasDependencyRequirements, IProvidesDependencies
+public interface IResourceContent
 {
-    string Package { get; }
-    string FileName { get; }
-
-    string GetVersion(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher);
-
-    Task WriteAsync(Stream stream, ResourceBuilderOptions options);
-
     ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options);
 }
 

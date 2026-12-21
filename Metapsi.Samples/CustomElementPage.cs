@@ -133,7 +133,7 @@ public class LiveMessagesControl : CustomElement<LiveMessagesControl.Model>
 
     public override IRootControl OnRender(ClientLayoutBuilder b, Var<Model> model)
     {
-        b.Require(Stylesheet.DefaultText());
+        b.Require(Stylesheet.DefaultText);
         return this.Root(
             b.If(
                 b.Get(model, x => x.IsLoading),

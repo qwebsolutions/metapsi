@@ -14,7 +14,7 @@ public class PropsBuilder<TProps> :
     IIfStatementBuilder<PropsBuilder<TProps>>,
     INullCheckBuilder
 {
-    private readonly ModuleBuilder moduleBuilder;
+    protected readonly ModuleBuilder moduleBuilder;
     private readonly List<SyntaxNode> nodes;
 
     public PropsBuilder(ModuleBuilder moduleBuilder, List<SyntaxNode> nodes, IVariable var)

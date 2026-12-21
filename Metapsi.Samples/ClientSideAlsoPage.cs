@@ -47,7 +47,7 @@ public static class ClientSideAlsoPage
 
     public static void ClientSideAlso(HtmlBuilder b, Model model)
     {
-        b.Require(Stylesheet.DefaultText());
+        b.Require(Stylesheet.DefaultText);
         b.HeadAppend(b.HtmlTitle(model.Title));
         b.BodyAppend(
             b.HtmlDiv(
@@ -78,49 +78,49 @@ public static class ClientSideAlsoPage
                 b.Text("Custom element sample")));
     }
 
-    public static Var<IVNode> ClientSide<TModel>(
-        this ServerLayoutBuilder b,
-        TModel model,
-        Func<ILayoutBuilder, Var<TModel>, Var<IVNode>> view,
-        params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
-    {
-        var serverNode = view(b, b.Const(model));
-        ServerVar<IVNode> serverNodeVar = serverNode as ServerVar<IVNode>;
-        if (serverNodeVar == null)
-        {
-            throw new Exception("Shared layouts must return a root tag node");
-        }
-        var tag = serverNodeVar.ServerSideValue as HtmlTag;
-        string mountNodeId = HyperappCounterNode.GetCounterId(b.HtmlBuilder);
-        b.HtmlBuilder.AddAttributes(
-            tag,
-            b =>
-            {
-                b.SetId(mountNodeId);
-            });
+    //public static Var<IVNode> ClientSide<TModel>(
+    //    this ServerLayoutBuilder b,
+    //    TModel model,
+    //    Func<ILayoutBuilder, Var<TModel>, Var<IVNode>> view,
+    //    params Func<SyntaxBuilder, Var<TModel>, Var<HyperType.Subscription>>[] subscriptions)
+    //{
+    //    var serverNode = view(b, b.Const(model));
+    //    ServerVar<IVNode> serverNodeVar = serverNode as ServerVar<IVNode>;
+    //    if (serverNodeVar == null)
+    //    {
+    //        throw new Exception("Shared layouts must return a root tag node");
+    //    }
+    //    var tag = serverNodeVar.ServerSideValue as HtmlTag;
+    //    string mountNodeId = HyperappCounterNode.GetCounterId(b.HtmlBuilder);
+    //    b.HtmlBuilder.AddAttributes(
+    //        tag,
+    //        b =>
+    //        {
+    //            b.SetId(mountNodeId);
+    //        });
 
-        b.HtmlBuilder.Require(new JsFragment(mountNodeId, b =>
-        {
-            b.Call(b =>
-            {
-                var node = b.GetElementById(mountNodeId);
+    //    b.HtmlBuilder.Require(new JsFragment(mountNodeId, b =>
+    //    {
+    //        b.Call(b =>
+    //        {
+    //            var node = b.GetElementById(mountNodeId);
 
-                b.Hyperapp(b.NewObj<HyperType.App<TModel>>(
-                    b =>
-                    {
-                        b.Set(x => x.init, b.Const(model).As<HyperType.Init>());
-                        b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<TModel> model) =>
-                        {
-                            return view(b, model);
-                        }));
-                        b.Set(x => x.node, node);
-                        // TODO: Subscriptions not implemented
-                    }));
-            });
-        }));
+    //            b.Hyperapp(b.NewObj<HyperType.App<TModel>>(
+    //                b =>
+    //                {
+    //                    b.Set(x => x.init, b.Const(model).As<HyperType.Init>());
+    //                    b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<TModel> model) =>
+    //                    {
+    //                        return view(b, model);
+    //                    }));
+    //                    b.Set(x => x.node, node);
+    //                    // TODO: Subscriptions not implemented
+    //                }));
+    //        });
+    //    }));
 
-        return serverNode;
-    }
+    //    return serverNode;
+    //}
 }
 
 public class TestClientApp : ClientApp<TestClientApp.Model>

@@ -3,13 +3,13 @@ using System.Collections.Generic;
 
 namespace Metapsi;
 
-public class DependencyImport: IHasDependencyRequirements, IProvidesDependencies
+public class DependencyImport: IHasDependencyRequirements
 {
     public DependencyImport(IHtmlNode importTag, IReadOnlyList<IDependency> requiredDependencies, IReadOnlyList<IDependency> providedDependencies)
     {
         ImportTag = importTag;
         RequiredDependencies = requiredDependencies;
-        ProvidedDependencies = providedDependencies;
+        this.ProvidedDependencies = providedDependencies;
     }
 
     public IHtmlNode ImportTag { get; set; }

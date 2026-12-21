@@ -10,8 +10,6 @@ namespace Metapsi;
 public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasDependencyRequirements
 {
     private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
-    //private readonly IJsonSerializer jsonSerializer;
-    //private readonly IHasher hasher;
 
     /// <summary>
     /// The HTML document
@@ -21,21 +19,21 @@ public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasD
     public HtmlTag Body { get; } = new HtmlTag("body");
 
     public HtmlBuilder(
-        IResourcePathResolver resourceResolver)
+        IResourcePathResolver resourceResolver,
+        IHasher hasher)
     {
         this.AddDefaultHead();
-        this.ResourceResolver = resourceResolver;
-        //this.jsonSerializer = jsonSerializer;
-        //this.hasher = hasher;
-        //DependencyResolver = dependencyResolver;
+        this.ResourcePathResolver = resourceResolver;
+        this.Hasher = hasher;
     }
 
-    public IResourcePathResolver ResourceResolver { get; private set; }
+    public IResourcePathResolver ResourcePathResolver { get; }
+    public IHasher Hasher { get; }
     //public IDependencyResolver DependencyResolver { get; }
 
     public string ResolvePath(ResourceIdentifier resource)
     {
-        return ResourceResolver.ResolvePath(resource);
+        return ResourcePathResolver.ResolvePath(resource);
     }
 
     /// <summary>
@@ -135,16 +133,17 @@ public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasD
         // They're not compared to the ones that are already added
         // The're compared to the ones that are registered in the provider
 
-        var import = required.GetImport(new HtmlBuilder(b.ResourceResolver), dependencyResolver);
+        var import = required.GetImport(new HtmlBuilder(b.ResourcePathResolver, b.Hasher), dependencyResolver);
 
         //var import = dependencyResolver.GetImport(required);
-        foreach (var transientResolved in import.ProvidedDependencies)
+        foreach (var transientResolvedDependency in import.ProvidedDependencies)
         {
-            resolvedDependencyIds.Add(transientResolved.DependencyId);
+            resolvedDependencyIds.Add(transientResolvedDependency.DependencyId);
         }
+
         foreach (var transientDependency in import.RequiredDependencies)
         {
-            resolvedDependencyIds.Add(transientDependency.DependencyId);
+            //resolvedDependencyIds.Add(transientDependency.DependencyId);
             ResolveDependency(b, dependencyResolver, transientDependency, resolvedDependencyIds);
         }
         if (import.ImportTag != null)
@@ -155,7 +154,7 @@ public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasD
 
     public void AddAttributes(HtmlTag existingTag, Action<AttributesBuilder> add)
     {
-        var attributesBuilder = new AttributesBuilder(this.ResourceResolver);
+        var attributesBuilder = new AttributesBuilder(this.ResourcePathResolver, this.Hasher);
         if (add != null)
         {
             add(attributesBuilder);
@@ -169,7 +168,7 @@ public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasD
 
     public IHtmlNode Tag<TTag>(string tagName, Action<AttributesBuilder<TTag>> buildAttributes, IEnumerable<IHtmlNode> children)
     {
-        AttributesBuilder<TTag> attributesBuilder = new(this.ResourceResolver);
+        AttributesBuilder<TTag> attributesBuilder = new(this.ResourcePathResolver, this.Hasher);
         if (buildAttributes != null)
         {
             buildAttributes(attributesBuilder);
@@ -184,7 +183,7 @@ public class HtmlBuilder : ICanResolveResourcePath, ICanRequireDependency, IHasD
 
     public IHtmlNode Tag(string tagName, Action<AttributesBuilder> buildAttributes, IEnumerable<IHtmlNode> children)
     {
-        AttributesBuilder attributesBuilder = new(this.ResourceResolver);
+        AttributesBuilder attributesBuilder = new(this.ResourcePathResolver, this.Hasher);
         if (buildAttributes != null)
         {
             buildAttributes(attributesBuilder);

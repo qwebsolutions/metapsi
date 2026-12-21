@@ -6,35 +6,21 @@ namespace Metapsi;
 public class CssFragment : IDependency
 {
     public string DependencyId { get; }
-    public Action<StylesheetBuilder> Builder { get; }
+    public IEnumerable<CssRule> Rules { get; }
 
-    public IReadOnlyList<IDependency> RequiredDependencies => new List<IDependency>();
+    public IReadOnlyList<IDependency> RequiredDependencies { get; }
 
-    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
 
-    public CssFragment(string fragmentId, Action<StylesheetBuilder> builder)
+    public CssFragment(string fragmentId, IEnumerable<CssRule> rules, IReadOnlyList<IDependency> requiredDependencies)
     {
-        if (string.IsNullOrEmpty(fragmentId))
-            throw new ArgumentNullException(nameof(fragmentId));
-
-        if (builder == null)
-            throw new ArgumentNullException(nameof(builder));
-
         this.DependencyId = fragmentId;
-        this.Builder = builder;
-    }
-
-    public CssFragment(Func<StylesheetBuilder, string> builder)
-    {
-        if (builder == null)
-            throw new ArgumentNullException(nameof(builder));
-        this.DependencyId = builder(new StylesheetBuilder(IdentityResolver.Instance));
-        this.Builder = (StylesheetBuilder b) => builder(b);
+        this.Rules = rules;
+        this.RequiredDependencies = requiredDependencies;
     }
 
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
-        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourceResolver, this);
+        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourcePathResolver, this);
         if (resolvingResource != null)
         {
             var path = b.ResolvePath(resolvingResource.ResourceIdentifier);
@@ -52,8 +38,11 @@ public class CssFragment : IDependency
         }
         else
         {
-            var tag = b.HtmlStyle(b => { }, b => Builder(b));
-            return new Metapsi.DependencyImport(tag, this.RequiredDependencies, this.ProvidedDependencies);
+            var tag = b.Tag(
+                "style",
+                new CssNode() { Rules = new List<CssRule>(this.Rules) });
+
+            return new Metapsi.DependencyImport(tag, this.RequiredDependencies, new List<IDependency>() { this });
         }
     }
 }
@@ -62,9 +51,20 @@ public static class CssFragmentExtensions
 {
     public static string Require(this ICanRequireDependency b, System.Func<StylesheetBuilder, string> build)
     {
-        var fragment = new CssFragment(build);
+        var stylesheetBuilder = new StylesheetBuilder(b.ResourcePathResolver);
+        var id = build(stylesheetBuilder);
+        var rule = stylesheetBuilder.Rule;
+        var fragment = new CssFragment(id, new List<CssRule>() { stylesheetBuilder.Rule }, new List<IDependency>());
         b.Require(fragment);
         return fragment.DependencyId;
+    }
+
+    public static void Require(this ICanRequireDependency b, System.Action<StylesheetBuilder> build)
+    {
+        var stylesheetBuilder = new StylesheetBuilder(b.ResourcePathResolver);
+        build(stylesheetBuilder);
+        var hash = b.Hasher.Hash(stylesheetBuilder.Rule.ToCss(new ToCssOptions()));
+        b.Require(new CssFragment(hash, new List<CssRule>() { stylesheetBuilder.Rule }, new List<IDependency>()));
     }
 
     public static void AddClass(this IAttributesBuilder b, System.Func<StylesheetBuilder, string> build)

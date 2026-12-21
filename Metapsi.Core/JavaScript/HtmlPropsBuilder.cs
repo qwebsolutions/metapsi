@@ -6,6 +6,9 @@ namespace Metapsi;
 
 public class HtmlPropsBuilder<TProps> : PropsBuilder<TProps>, IAttributesBuilder, IAttributesBuilder<TProps>
 {
+    public IResourcePathResolver ResourcePathResolver => this.moduleBuilder.ResourcePathResolver;
+    public IHasher Hasher => this.moduleBuilder.Hasher;
+
     public HtmlPropsBuilder(ModuleBuilder moduleBuilder, List<SyntaxNode> nodes, IVariable var) : base(moduleBuilder, nodes, var)
     {
     }

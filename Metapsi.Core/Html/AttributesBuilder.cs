@@ -8,11 +8,11 @@ namespace Metapsi;
 public class AttributesBuilder : IAttributesBuilder, IHasDependencyRequirements
 {
     private readonly RequiredDependenciesTracker requiredDependenciesTracker = new RequiredDependenciesTracker();
-    private readonly IResourcePathResolver resourceResolver;
 
-    internal AttributesBuilder(IResourcePathResolver resolver)
+    internal AttributesBuilder(IResourcePathResolver resolver, IHasher hasher)
     {
-        this.resourceResolver = resolver;
+        this.ResourcePathResolver = resolver;
+        this.Hasher = hasher;
     }
 
     public IReadOnlyDictionary<string, string> Attributes => attributes;
@@ -27,9 +27,12 @@ public class AttributesBuilder : IAttributesBuilder, IHasDependencyRequirements
 
     public IReadOnlyList<IDependency> RequiredDependencies => requiredDependenciesTracker.RequiredDependencies;
 
+    public IResourcePathResolver ResourcePathResolver { get; }
+    public IHasher Hasher { get; }
+
     public string ResolvePath(ResourceIdentifier resource)
     {
-        return this.resourceResolver.ResolvePath(resource);
+        return this.ResourcePathResolver.ResolvePath(resource);
     }
 
     public void AddClass(string className)
@@ -207,7 +210,7 @@ public class AttributesBuilder : IAttributesBuilder, IHasDependencyRequirements
 
 public class AttributesBuilder<TTag> : AttributesBuilder, IAttributesBuilder<TTag>
 {
-    internal AttributesBuilder(IResourcePathResolver resourceResolver) : base(resourceResolver)
+    internal AttributesBuilder(IResourcePathResolver resourceResolver, IHasher hasher) : base(resourceResolver, hasher)
     {
 
     }

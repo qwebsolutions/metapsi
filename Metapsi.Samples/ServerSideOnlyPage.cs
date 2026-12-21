@@ -46,7 +46,7 @@ public static class ServerSideOnlyPage
 
     public static void ServerSideOnly(HtmlBuilder b, Model model)
     {
-        b.Require(Stylesheet.DefaultText());
+        b.Require(Stylesheet.DefaultText);
         b.HeadAppend(b.HtmlTitle(model.Title));
         b.BodyAppend(
             b.HtmlDiv(

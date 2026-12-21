@@ -5,6 +5,9 @@
 /// </summary>
 public interface ICanRequireDependency
 {
+    IResourcePathResolver ResourcePathResolver { get; }
+    IHasher Hasher { get; }
+
     /// <summary>
     /// Ensures that some resource exists, for example CSS stylesheet, JavaScript module, CSS class
     /// </summary>

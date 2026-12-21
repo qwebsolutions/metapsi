@@ -8,7 +8,7 @@ namespace Metapsi;
 public abstract class CssBuilderBase : ICanResolveResourcePath
 {
     public IResourcePathResolver ResourceResolver { get; }
-    internal CssRule Rule { get; }
+    public CssRule Rule { get; }
 
     internal CssBuilderBase(IResourcePathResolver resolver, CssRule rule)
     {

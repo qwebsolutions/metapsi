@@ -10,21 +10,39 @@ public interface ISharedApp : IClientApp
     Func<ServerLayoutBuilder, Var<object>, Var<IVNode>> RenderMountNode { get; }
 }
 
-public abstract class SharedApp<TModel> : ISharedApp, IClientApp
+public abstract class SharedApp<TModel> : ISharedApp
 {
     public Func<ServerLayoutBuilder, Var<object>, Var<IVNode>> RenderMountNode => (ServerLayoutBuilder b, Var<object> model) => Layout(b, model.As<TModel>());
 
+
+
     public SharedApp()
     {
-        var packageName = ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name);
-        var appName = ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName());
-        var reuseFileConvensions = new JsModuleFile(packageName, appName);
-        this.ResourceIdentifier = new ResourceIdentifier(reuseFileConvensions.Package, ResourceIdentifier.DynamicVersion, reuseFileConvensions.FileName);
+        this.PackageName = ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name);
+        this.AppName = ModuleBuilder.SanitizeName(this.GetType().CSharpTypeName());
     }
+
+    public string PackageName { get; }
+    public string AppName { get; }
+
 
     Func<ClientLayoutBuilder, Var<object>, Var<IVNode>> IClientApp.View => (b, model) => this.Layout(b, model.As<TModel>());
 
     public ResourceIdentifier ResourceIdentifier { get; }
 
     public abstract Var<IVNode> Layout(ILayoutBuilder b, Var<TModel> model);
+
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
+    {
+        var mainFnName = $"run_{this.AppName}";
+        JsModuleFile moduleFile = new JsModuleFile(this.PackageName, this.AppName)
+            .Add(b =>
+            {
+                b.AddFunction(mainFnName, ClientAppExtensions.GetMainFunction(this));
+                b.Module.Nodes.Add(new SyntaxNode() { Identifier = new IdentifierNode() { Name = $"export {{ {mainFnName} }}" } });
+                return new JsFragment(mainFnName, b.Module, b.RequiredDependencies);
+            });
+
+        return moduleFile.GetContent(resourcePathResolver, serializer, hasher, options);
+    }
 }

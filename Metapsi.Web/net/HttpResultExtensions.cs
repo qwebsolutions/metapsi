@@ -71,13 +71,13 @@ internal class MetapsiHtmlBuilderResult : IResult
     public async Task ExecuteAsync(HttpContext httpContext)
     {
         var resolver = httpContext.GetResourceResolver();
-        var htmlBuilder = new HtmlBuilder(resolver);
+        var htmlBuilder = new HtmlBuilder(resolver, Default.Hasher);
         build(htmlBuilder);
         await httpContext.WriteHtmlDocumentResponse(htmlBuilder.GetHtmlDocument(ResourceRepository.Default), toHtmlOptions);
     }
 }
 
-internal class MetapsiJsBuilderResult: IResult
+internal class MetapsiJsBuilderResult : IResult
 {
     private readonly Action<ModuleBuilder> build;
     private readonly IJsonSerializer jsonSerializer;
@@ -93,8 +93,10 @@ internal class MetapsiJsBuilderResult: IResult
     public async Task ExecuteAsync(HttpContext httpContext)
     {
         var resolver = httpContext.GetResourceResolver();
-        var module = ModuleBuilder.New(resolver, this.build);
-        await httpContext.WriteJsModuleResponse(module, toJavaScriptOptions, jsonSerializer);
+        var moduleBuilder = new ModuleBuilder(resolver, Default.Hasher);
+        this.build(moduleBuilder);
+        //var module = ModuleBuilder.New(resolver, this.build);
+        await httpContext.WriteJsModuleResponse(moduleBuilder.Module, toJavaScriptOptions, jsonSerializer);
     }
 }
 

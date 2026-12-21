@@ -21,20 +21,20 @@ public partial class ResourceRepository : IDependencyResolver
         Hasher = hasher;
     }
 
-    public bool TryGetByDependencyId(IResourcePathResolver resolver, string dependencyId, out ResourceContent resource)
-    {
-        foreach (var resourceContentFn in this.getResourceContent)
-        {
-            var resourceContent = resourceContentFn(resolver);
-            if (resourceContent.ProvidedDependencies.Any(x => x.DependencyId == dependencyId))
-            {
-                resource = resourceContent;
-                return true;
-            }
-        }
-        resource = null;
-        return false;
-    }
+    //public bool TryGetByDependencyId(IResourcePathResolver resolver, string dependencyId, out ResourceContent resource)
+    //{
+    //    foreach (var resourceContentFn in this.getResourceContent)
+    //    {
+    //        var resourceContent = resourceContentFn(resolver);
+    //        if (resourceContent.ProvidedDependencies.Any(x => x.DependencyId == dependencyId))
+    //        {
+    //            resource = resourceContent;
+    //            return true;
+    //        }
+    //    }
+    //    resource = null;
+    //    return false;
+    //}
 
     //public void Register(IResourceContent resourceContent)
     //{
@@ -67,7 +67,7 @@ public partial class ResourceRepository : IDependencyResolver
         if (resourceIdentifier.Version == ResourceIdentifier.DynamicVersion)
         {
             var resourceContent = GetResourceContent(resourcePathResolver, resourceIdentifier);
-            if(resourceContent == null)
+            if (resourceContent == null)
             {
                 return string.Empty;
             }
@@ -81,10 +81,10 @@ public partial class ResourceRepository : IDependencyResolver
 
     public ResourceContent GetResourceContent(IResourcePathResolver resourcePathResolver, ResourceIdentifier resourceIdentifier)
     {
-        foreach(var getResourceContentFn in getResourceContent)
+        foreach (var getResourceContentFn in getResourceContent)
         {
             var resourceContent = getResourceContentFn(resourcePathResolver);
-            if(resourceContent.ResourceIdentifier.Package ==  resourceIdentifier.Package && resourceContent.ResourceIdentifier.FileName == resourceIdentifier.FileName)
+            if (resourceContent.ResourceIdentifier.Package == resourceIdentifier.Package && resourceContent.ResourceIdentifier.FileName == resourceIdentifier.FileName)
             {
                 return resourceContent;
             }
@@ -100,17 +100,28 @@ public partial class ResourceRepository : IDependencyResolver
 
     public HtmlBuilder GetHtmlBuilder(IResourcePathResolver resourcePathResolver)
     {
-        var htmlBuilder = new HtmlBuilder(resourcePathResolver);
+        var htmlBuilder = new HtmlBuilder(resourcePathResolver, this.Hasher);
 
         return htmlBuilder;
     }
 
     public ResourceContent GetResolvingResource(IResourcePathResolver resourcePathResolver, IDependency dependency)
     {
-        if (this.TryGetByDependencyId(resourcePathResolver, dependency.DependencyId, out ResourceContent resource))
+        foreach (var resourceContentFn in this.getResourceContent)
         {
-            return resource;
+            var resourceContent = resourceContentFn(resourcePathResolver);
+            // If it matches by reference then we're sure it's the one
+            if (resourceContent.ProvidedDependencies.Contains(dependency))
+            {
+                return resourceContent;
+            }
+
+            if (resourceContent.ProvidedDependencies.Any(x => x.DependencyId == dependency.DependencyId))
+            {
+                return resourceContent;
+            }
         }
+
         return null;
     }
 }

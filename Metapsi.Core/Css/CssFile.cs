@@ -1,11 +1,13 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace Metapsi;
 
-public class CssFile : IResourceContent, IProvidesDependencies
+public class CssFile : IResourceContent
 {
     public CssFile(string package, string fileName)
     {
@@ -20,60 +22,78 @@ public class CssFile : IResourceContent, IProvidesDependencies
     public string Package { get; }
     public string FileName { get; }
 
-    public List<CssFragment> Fragments { get; set; } = new();
+    public List<Func<IResourcePathResolver, CssFragment>> BuildFragments { get; set; } = new();
 
-    public IReadOnlyList<IDependency> ProvidedDependencies => Fragments;
-
-    public IReadOnlyList<IDependency> RequiredDependencies => new List<IDependency>();
-
-    public CssFile Add(CssFragment cssFragment)
+    public CssFile Add(Func<IResourcePathResolver, CssFragment> buildFragment)
     {
-        if (!Fragments.Any(x => x.DependencyId == cssFragment.DependencyId))
-        {
-            this.Fragments.Add(cssFragment);
-        }
+        this.BuildFragments.Add(buildFragment);
         return this;
     }
 
     public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
     {
-        var cssContent = ToCss(resourcePathResolver, options.ToCssOptions);
+        StringBuilder contentBuilder = new StringBuilder();
+        var requiredDependencies = new List<IDependency>();
+        var providedDependencies = new List<IDependency>();
+
+        //StylesheetBuilder cssBuilder = new StylesheetBuilder(resourcePathResolver);
+        foreach (var buildFragment in this.BuildFragments)
+        {
+            var fragment = buildFragment(resourcePathResolver);
+            requiredDependencies.AddRange(fragment.RequiredDependencies);
+            foreach (var rule in fragment.Rules)
+            {
+                contentBuilder.AppendLine(rule.ToCss(options.ToCssOptions));
+            }
+            providedDependencies.Add(fragment);
+        }
+
+        //var cssContent = ToCss(resourcePathResolver, options.ToCssOptions);
+        var cssContent = contentBuilder.ToString();
         var version = hasher.Hash(cssContent);
         return new ResourceContent(
             new ResourceIdentifier(this.Package, version, this.FileName),
-            new List<IDependency>(),
-            this.Fragments,
+            requiredDependencies,
+            providedDependencies,
             async (stream) =>
             {
                 await stream.WriteStringAsync(cssContent);
             });
     }
-
-    public string GetVersion(IResourcePathResolver resourceResolver, IJsonSerializer serializer, IHasher hasher)
-    {
-        var content = this.ToCss(resourceResolver);
-        return hasher.Hash(content);
-    }
-
-    public string ToCss(IResourcePathResolver resourceResolver, ToCssOptions toCssOptions = null)
-    {
-        StylesheetBuilder cssBuilder = new StylesheetBuilder(resourceResolver);
-        foreach (var cssFragment in Fragments)
-        {
-            cssFragment.Builder(cssBuilder);
-        }
-
-        return cssBuilder.Rule.ToCss(toCssOptions);
-    }
-
-    public async Task WriteAsync(Stream stream, ResourceBuilderOptions options)
-    {
-        var content = this.ToCss(options.ResourceResolver, options.ToCssOptions);
-        await stream.WriteStringAsync(content);
-    }
 }
 
 public static class CssFileExtensions
 {
+    public static CssFile Add(this CssFile cssFile, CssFragment cssFragment)
+    {
+        return cssFile.Add(resolver => cssFragment);
+    }
 
+    public static CssFile Add(this CssFile cssFile, string fragmentId, System.Action<StylesheetBuilder> buildFragment)
+    {
+        cssFile.Add(resolver =>
+        {
+            var stylesheetBuilder = new StylesheetBuilder(resolver);
+            buildFragment(stylesheetBuilder);
+            return new CssFragment(
+                fragmentId,
+                new List<CssRule>() { stylesheetBuilder.Rule },
+                new List<IDependency>());
+        });
+        return cssFile;
+    }
+
+    public static CssFile Add(this CssFile cssFile, System.Func<StylesheetBuilder, string> buildFragment)
+    {
+        cssFile.Add(resolver =>
+        {
+            var stylesheetBuilder = new StylesheetBuilder(resolver);
+            var fragmentId = buildFragment(stylesheetBuilder);
+            return new CssFragment(
+                fragmentId,
+                new List<CssRule>() { stylesheetBuilder.Rule },
+                new List<IDependency>());
+        });
+        return cssFile;
+    }
 }

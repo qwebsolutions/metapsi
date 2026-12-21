@@ -4,32 +4,22 @@ using System.Collections.Generic;
 
 namespace Metapsi;
 
-public class JsFragment : IDependency, IHasDependencyRequirements
+public class JsFragment : IDependency
 {
     public string DependencyId { get; }
-    public Action<ModuleBuilder> Builder { get; }
+    public Metapsi.Syntax.Module Module { get; }
+    public IReadOnlyList<IDependency> RequiredDependencies { get; }
 
-    private readonly Lazy<IReadOnlyList<IDependency>> requiredDependencies;
-
-    public IReadOnlyList<IDependency> RequiredDependencies => requiredDependencies.Value;
-
-    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>() { this };
-
-    public JsFragment(string dependencyId, Action<ModuleBuilder> build)
+    public JsFragment(string dependencyId, Metapsi.Syntax.Module module, IReadOnlyList<IDependency> requiredDependencies)
     {
         this.DependencyId = dependencyId;
-        this.Builder = build;
-        this.requiredDependencies = new Lazy<IReadOnlyList<IDependency>>(() =>
-        {
-            var moduleBuilder = new ModuleBuilder(IdentityResolver.Instance);
-            this.Builder(moduleBuilder);
-            return moduleBuilder.RequiredDependencies;
-        });
+        this.Module = module;
+        this.RequiredDependencies = requiredDependencies;
     }
 
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
-        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourceResolver, this);
+        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourcePathResolver, this);
         if (resolvingResource != null)
         {
             var path = b.ResolvePath(resolvingResource.ResourceIdentifier);
@@ -44,8 +34,6 @@ public class JsFragment : IDependency, IHasDependencyRequirements
         }
         else
         {
-            ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourceResolver);
-            this.Builder(moduleBuilder);
             var tag = b.Tag(
                 "script",
                 b =>
@@ -54,11 +42,11 @@ public class JsFragment : IDependency, IHasDependencyRequirements
                 },
                 new JsModuleNode()
                 {
-                    Module = moduleBuilder.Module
+                    Module = this.Module
                 });
             return new Metapsi.DependencyImport(
                 tag,
-                moduleBuilder.RequiredDependencies,
+                this.RequiredDependencies,
                 new List<IDependency>() { this });
         }
     }
