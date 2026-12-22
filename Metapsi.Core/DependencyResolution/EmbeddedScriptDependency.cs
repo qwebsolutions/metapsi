@@ -28,7 +28,7 @@ public class EmbeddedScriptDependency : IDependency
                 b =>
                 {
                     b.SetAttribute("type", "module");
-                    b.SetAttribute("src", "path");
+                    b.SetAttribute("src", path);
                 }),
             new List<IDependency>(),
             new List<IDependency>());
