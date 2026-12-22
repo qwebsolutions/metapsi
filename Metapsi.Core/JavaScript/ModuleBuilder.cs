@@ -10,7 +10,7 @@ namespace Metapsi;
 /// <para> - Constants are not declared twice</para>
 /// <para> - Local variables have unique names</para>
 /// </summary>
-public class ModuleBuilder : IHasDependencyRequirements
+public class ModuleBuilder : ICanRequireDependency, IHasDependencyRequirements
 {
     /// <summary>
     /// Store function name to avoid duplicate signatures. 

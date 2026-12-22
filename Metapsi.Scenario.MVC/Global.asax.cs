@@ -13,6 +13,7 @@ namespace Metapsi.Scenario.MVC
     {
         public static ResourceRepository WebResources = new ResourceRepository(new NewtonsoftJsonSerializer(), new Hasher());
         public static ResourceBuilderOptions ResourceBuilderOptions = new ResourceBuilderOptions(WebResources.JsonSerializer, new ToJavaScriptOptions(), new ToCssOptions());
+        public static IDependencyResolver DependencyResolver = WebResources.GetDependencyResolver(ResourceBuilderOptions);
 
         protected void Application_Start()
         {
@@ -21,9 +22,9 @@ namespace Metapsi.Scenario.MVC
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             Metapsi.AutoRegister.All(WebResources);
-            WebResources.Register(ResourceBuilderOptions, new SharedApp(), false);
-            WebResources.Register(ResourceBuilderOptions, new TestClientApp(), true);
-            WebResources.Register(ResourceBuilderOptions, new LiveMessagesControl(), true);
+            WebResources.Register(new SharedApp(), true);
+            WebResources.Register(new TestClientApp(), true);
+            WebResources.Register(new LiveMessagesControl(), true);
         }
     }
 }

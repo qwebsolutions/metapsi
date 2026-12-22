@@ -55,7 +55,17 @@ namespace Metapsi
             //var content = this.webResourceProvider.GetResourceContent(resource);
             //var version = content.GetVersion(this, webResourceProvider.JsonSerializer, webResourceProvider.Hasher);
 
-            var version = this.webResourceProvider.ResolveVersion(this, resource);
+            //var version = this.webResourceProvider.ResolveVersion(this, resource);
+            var version = resource.Version;
+            if (version == ResourceIdentifier.DynamicVersion)
+            {
+                var content = this.webResourceProvider.GetResourceContent(this, new ResourceBuilderOptions(Default.JsonSerializer, Default.ToJavaScriptOptions, Default.ToCssOptions), resource);
+                if (content == null)
+                {
+                    return string.Empty;
+                }
+                version = content.ResourceIdentifier.Version;
+            }
 
             var linkGenerator = httpContext.RequestServices.GetRequiredService<LinkGenerator>();
             var path = linkGenerator.GetPathByName(

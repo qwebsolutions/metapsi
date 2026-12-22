@@ -76,9 +76,6 @@ public static partial class ClientAppExtensions
         return (SyntaxBuilder b, Var<object> model, Var<Func<Element>> getMountNode) =>
         {
             var node = b.Call(getMountNode);
-            //b.Log("running" + mainFnName);
-            b.Log("model", model);
-            b.Log("mountNode", node);
             b.Hyperapp(b.NewObj<HyperType.App<object>>(
                 b =>
                 {
@@ -93,110 +90,8 @@ public static partial class ClientAppExtensions
         };
     }
 
-    //public static JsModuleFile GetModule(this IClientApp clientApp)
-    //{
-    //    var mainFnName = $"run_{GetAppName(clientApp)}";
-    //    var mainFn = GetMainFunction(clientApp);
-    //    return new JsModuleFile(
-    //        clientApp.ResourceIdentifier.Package,
-    //        clientApp.ResourceIdentifier.FileName)
-    //        .Add(new JsFragment(
-    //            mainFnName,
-    //            b =>
-    //            {
-    //                b.AddFunction(mainFnName, GetMainFunction(clientApp));
-    //            }))
-    //        .Add(new JsFragment(
-    //            "export_main",
-    //            b =>
-    //            {
-    //                b.Module.Nodes.Add(new SyntaxNode() { Identifier = new IdentifierNode() { Name = $"export {{ {mainFnName} }}" } });
-    //            }));
-    //}
-
-    //public static void RequireClientAppInstance<TModel>(
-    //    ServerLayoutBuilder b,
-    //    IClientApp clientApp,
-    //    TModel initModel,
-    //    string mountNodeId)
-    ////{
-    ////    var import = b.HtmlBuilder.ResolvePath(clientApp.ResourceIdentifier);
-    ////    var mainFnName = $"run_{GetAppName(clientApp)}";
-    ////    if (!string.IsNullOrEmpty(import))
-    ////    {
-    ////        var module = clientApp.GetModule();
-    ////        b.RequireAll(GetModule(clientApp));
-    ////        b.Require(
-    ////            new JsFragment($"render-registered-{mountNodeId}",
-    ////            b =>
-    ////            {
-
-    ////                b.Call(
-    ////                    b =>
-    ////                    {
-    ////                        var main = b.ImportName<Action<TModel, Func<Element>>>(import, mainFnName);
-    ////                        b.Call(main, b.Const(initModel), b.Def((SyntaxBuilder b) => b.GetElementById(mountNodeId)));
-    ////                    });
-    ////            }));
-    ////    }
-    ////    else
-    ////    {
-    ////        b.Require(new JsFragment(
-    ////            $"inline-{mountNodeId}",
-    ////            b =>
-    ////            {
-    ////                var mainFn = b.AddFunction(mainFnName, GetMainFunction(clientApp));
-    ////                //jsModuleFile.Fragments.Single().Builder(b);
-    ////                //var model = b.Const(initModel);
-    ////                //b.Module.Nodes.Add(new SyntaxNode() { Identifier = new IdentifierNode() { Name = mainFnName } });
-    ////                b.Call(
-    ////                    b =>
-    ////                    {
-    ////                        //var main = b.ImportName<Action<TModel, Func<Element>>>(import, mainFnName);
-    ////                        b.Call(mainFn, b.Const(initModel).As<object>(), b.Def((SyntaxBuilder b) => b.GetElementById(mountNodeId)));
-    ////                    });
-    ////            }));
-    ////    }
-
-    //}
-
-    //public static JsModuleFile ClientAppJsModule<TApp>()
-    //    where TApp : IClientApp, new()
-    //{
-    //    return new TApp().GetModule();
-    //}
-
-    //public static JsModuleFile ClientAppJsModule(IClientApp clientApp)
-    //{
-    //    var clientAppDefinition = clientApp.GetDefinition();
-
-    //    var moduleName = ModuleBuilder.SanitizeName(clientApp.GetType().Assembly.GetName().Name);
-
-    //    var jsModule = new JsModuleFile(moduleName, clientAppDefinition.Name);
-    //    jsModule.Add(new JsFragment(clientAppDefinition.Name, b =>
-    //    {
-    //        b.AddFunction("main", (SyntaxBuilder b, Var<Func<Element>> getMountNode, Var<object> model) =>
-    //        {
-    //            var node = b.Call(getMountNode);
-
-    //            b.Hyperapp(b.NewObj<HyperType.App<object>>(
-    //                b =>
-    //                {
-    //                    b.Set(x => x.init, model.As<HyperType.Init>());
-    //                    b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<object> model) =>
-    //                    {
-    //                        return clientAppDefinition.View(b, model);
-    //                    }));
-    //                    b.Set(x => x.node, node);
-    //                    if (clientAppDefinition.Subscriptions != null)
-    //                    {
-    //                        b.Set(x => x.subscriptions, b.Def(clientAppDefinition.Subscriptions));
-    //                    }
-    //                }));
-    //        });
-    //        b.Module.Nodes.Add(new SyntaxNode() { Identifier = new IdentifierNode() { Name = "export { main }" } });
-    //    }));
-
-    //    return jsModule;
-    //}
+    public static string GetMainFunctionFragmentId(this IClientApp clientApp)
+    {
+        return $"run_{clientApp.AppName}";
+    }
 }

@@ -17,7 +17,7 @@ public class DirectResourceWriter : IResourceWriter
         {
             throw new System.ArgumentOutOfRangeException($"Resource identifier {resourceIdentifier.Package}/{resourceIdentifier.FileName} does not have a valid version: {resourceIdentifier.Version}");
         }
-        var resourceContent = resourceRepository.GetResourceContent(resourcePathResolver, resourceIdentifier);
+        var resourceContent = resourceRepository.GetResourceContent(resourcePathResolver, options, resourceIdentifier);
         if(resourceContent == null)
         {
             await intoResponse.SetStatusCode(404);

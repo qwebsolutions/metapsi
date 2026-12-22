@@ -33,7 +33,16 @@ namespace Metapsi.Scenario.MVC
 
         public string ResolvePath(ResourceIdentifier resource)
         {
-            var version = MvcApplication.WebResources.ResolveVersion(this, resource);
+            string version = resource.Version;
+            if (version == ResourceIdentifier.DynamicVersion)
+            {
+                var content = MvcApplication.WebResources.GetResourceContent(this, MvcApplication.ResourceBuilderOptions, resource);
+                if (content == null)
+                    return string.Empty;
+
+                version = content.ResourceIdentifier.Version;
+                //var version = MvcApplication.WebResources.ResolveVersion(this, resource);
+            }
 
             if (string.IsNullOrWhiteSpace(version))
             {

@@ -19,7 +19,7 @@ public class JsFragment : IDependency
 
     public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
     {
-        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourcePathResolver, this);
+        var resolvingResource = dependencyResolver.GetResolvingResource(b.ResourcePathResolver, this.DependencyId);
         if (resolvingResource != null)
         {
             var path = b.ResolvePath(resolvingResource.ResourceIdentifier);

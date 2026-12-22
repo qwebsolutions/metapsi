@@ -10,6 +10,8 @@ namespace Metapsi;
 /// </summary>
 public interface IResourceContent
 {
+    string Package { get; }
+    string FileName { get; }
     ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options);
 }
 

@@ -14,11 +14,11 @@ public class AutoRegister : IAutoRegisterPackage
         var assembly = typeof(AutoRegister).Assembly;
         foreach (var rn in assembly.GetManifestResourceNames())
         {
-            webResourceProvider.Register(null, EmbeddedResource.Hashed(assembly, rn, webResourceProvider.Hasher), false);
+            webResourceProvider.Register(EmbeddedResource.Hashed(assembly, rn, webResourceProvider.Hasher));
         }
 
-        webResourceProvider.Register(null, EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.MetapsiCoreJs.FileName, webResourceProvider.Hasher), false);
-        webResourceProvider.Register(null, EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.LinqJsResource.FileName, webResourceProvider.Hasher), false);
-        webResourceProvider.Register(null, EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.UuidJs.FileName, webResourceProvider.Hasher), false);
+        webResourceProvider.Register(EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.MetapsiCoreJs.FileName, webResourceProvider.Hasher));
+        webResourceProvider.Register(EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.LinqJsResource.FileName, webResourceProvider.Hasher));
+        webResourceProvider.Register(EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.UuidJs.FileName, webResourceProvider.Hasher));
     }
 }

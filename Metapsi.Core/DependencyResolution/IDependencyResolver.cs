@@ -2,5 +2,5 @@
 
 public interface IDependencyResolver
 {
-    ResourceContent GetResolvingResource(IResourcePathResolver resourcePathResolver, IDependency dependency);
+    ResourceContent GetResolvingResource(IResourcePathResolver resourcePathResolver, string dependencyId);
 }

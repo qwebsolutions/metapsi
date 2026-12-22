@@ -13,7 +13,7 @@ namespace Metapsi.Scenario.MVC.Controllers
             var model = await ServerSideOnlyPage.LoadModel(new UserService(User), GlobalServices.Messages, new RoutesService(Url));
             var htmlBuilder = MvcApplication.WebResources.GetHtmlBuilder(new MvcResourceResolver(Url));
             ServerSideOnlyPage.ServerSideOnly(htmlBuilder, model);
-            return Content(htmlBuilder.GetHtmlDocument(MvcApplication.WebResources).ToHtml(GlobalServices.ToHtmlOptions), "text/html");
+            return Content(htmlBuilder.GetHtmlDocument(MvcApplication.DependencyResolver).ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }
 
         public async Task<ActionResult> ClientSide()
@@ -21,7 +21,7 @@ namespace Metapsi.Scenario.MVC.Controllers
             var model = await ClientSideAlsoPage.LoadModel(new UserService(User), GlobalServices.Messages, new RoutesService(Url));
             var htmlBuilder = MvcApplication.WebResources.GetHtmlBuilder(new MvcResourceResolver(Url));
             ClientSideAlsoPage.ClientSideAlso(htmlBuilder, model);
-            return Content(htmlBuilder.GetHtmlDocument(MvcApplication.WebResources).ToHtml(GlobalServices.ToHtmlOptions), "text/html");
+            return Content(htmlBuilder.GetHtmlDocument(MvcApplication.DependencyResolver).ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }
 
         public async Task<ActionResult> CustomElement()
@@ -29,7 +29,7 @@ namespace Metapsi.Scenario.MVC.Controllers
             var model = await CustomElementPage.LoadModel(new UserService(User), GlobalServices.Messages, new RoutesService(Url));
             var htmlBuilder = MvcApplication.WebResources.GetHtmlBuilder(new MvcResourceResolver(Url));
             CustomElementPage.ContainsCustomElement(htmlBuilder, model);
-            return Content(htmlBuilder.GetHtmlDocument(MvcApplication.WebResources).ToHtml(GlobalServices.ToHtmlOptions), "text/html");
+            return Content(htmlBuilder.GetHtmlDocument(MvcApplication.DependencyResolver).ToHtml(GlobalServices.ToHtmlOptions), "text/html");
         }
 
         [HttpPost]
