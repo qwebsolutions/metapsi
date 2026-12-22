@@ -95,29 +95,6 @@ public static partial class HyperappExtensions
         Func<ClientLayoutBuilder, Var<TModel>, Var<IVNode>> view = null,
         Func<SyntaxBuilder, Var<Func<TModel, List<HyperType.Subscription>>>> subscriptions = null)
     {
-        //var jsFragment = new JsFragment($"hyperapp-{mountNodeId}", b =>
-        //{
-        //    b.Call(b =>
-        //    {
-        //        var appConfig = b.NewObj().As<HyperType.App<TModel>>();
-        //        if (init != null)
-        //        {
-        //            b.Set(appConfig, x => x.init, b.Call(init));
-        //        }
-        //        if (view != null)
-        //        {
-        //            b.Set(appConfig, x => x.view, b.Def(view));
-        //        }
-        //        b.Set(appConfig, x => x.node, b.GetElementById(b.Const(mountNodeId)));
-        //        if (subscriptions != null)
-        //        {
-        //            b.Set(appConfig, x => x.subscriptions, b.Call(subscriptions));
-        //        }
-
-        //        b.Hyperapp(appConfig); ;
-        //    });
-        //});
-
         ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
         moduleBuilder.Call(b =>
         {
@@ -141,78 +118,12 @@ public static partial class HyperappExtensions
 
         b.Require(new JsFragment($"hyperapp-{mountNodeId}", moduleBuilder.Module, moduleBuilder.RequiredDependencies));
 
-        //b.Require(jsFragment);
-
-        //ModuleBuilder moduleBuilder = new ModuleBuilder(b.Dependencies, b.ResourceResolver);
-
-
-        //b.HeadAppend(b.HtmlScript(
-        //    b =>
-        //    {
-        //        b.SetTypeModule();
-        //    },
-        //    new JsModuleNode()
-        //    {
-        //        Module = moduleBuilder.Module
-        //    }));
-
         return b.HtmlDiv(
             b =>
             {
                 b.SetId(mountNodeId);
             });
     }
-
-    //public static IHtmlNode Hyperapp<TModel>(
-    //    HtmlBuilder b,
-    //    Func<SyntaxBuilder, Var<HyperType.Dispatcher>> startHyperapp)
-    //{
-
-    //    throw new NotImplementedException();
-
-    //    //b.Require(new JsFragment( startHyperapp));
-    //    //ModuleBuilder moduleBuilder = new ModuleBuilder(b.Dependencies, b.ResourceResolver);
-    //    //var main = moduleBuilder.AddFunction<HyperType.Dispatcher>("main", b =>
-    //    //{
-    //    //    var appConfig = b.NewObj().As<HyperType.App<TModel>>();
-    //    //    if (init != null)
-    //    //    {
-    //    //        b.Set(appConfig, x => x.init, b.Call(init));
-    //    //    }
-    //    //    if (view != null)
-    //    //    {
-    //    //        b.Set(appConfig, x => x.view, b.Def(view));
-    //    //    }
-    //    //    b.Set(appConfig, x => x.node, b.GetElementById(b.Const(mountNodeId)));
-    //    //    if (subscriptions != null)
-    //    //    {
-    //    //        b.Set(appConfig, x => x.subscriptions, b.Call(subscriptions));
-    //    //    }
-
-    //    //    return b.Hyperapp(appConfig); ;
-    //    //});
-    //    //moduleBuilder.Call(b =>
-    //    //{
-    //    //    b.Call(main);
-    //    //});
-
-    //    //b.HeadAppend(b.HtmlScript(
-    //    //    b =>
-    //    //    {
-    //    //        b.SetTypeModule();
-    //    //    },
-    //    //    new JsModuleNode()
-    //    //    {
-    //    //        Module = moduleBuilder.Module
-    //    //    }));
-
-    //    //return b.HtmlDiv(
-    //    //    b =>
-    //    //    {
-    //    //        b.SetId(mountNodeId);
-    //    //    });
-    //}
-
 
     public static IHtmlNode ClientSide<TModel>(
         HtmlBuilder b,
@@ -334,30 +245,7 @@ public static partial class HyperappExtensions
 
         b.Require(new JsFragment($"inline-client-side-{mountNodeId}", moduleBuilder.Module, moduleBuilder.RequiredDependencies));
 
-        //b.Require(new JsFragment(mountNodeId, b =>
-        //{
-        //    b.Call(b =>
-        //    {
-        //        var node = b.GetElementById(mountNodeId);
-
-        //        b.Hyperapp(b.NewObj<HyperType.App<TModel>>(
-        //            b =>
-        //            {
-        //                b.Set(x => x.init, b.Const(model).As<HyperType.Init>());
-        //                b.Set(x => x.view, b.Def((ClientLayoutBuilder b, Var<TModel> model) =>
-        //                {
-        //                    return view(b, model);
-        //                }));
-        //                b.Set(x => x.node, node);
-        //                // TODO: Subscriptions not implemented
-        //            }));
-        //    });
-        //}));
-
         return tag;
-        //return Hyperapp(
-        //    b, 
-        //    model,view, subscriptions);
     }
 
     public static Var<Func<TModel, List<HyperType.Subscription>>> MakeSubscriptions<TModel>(

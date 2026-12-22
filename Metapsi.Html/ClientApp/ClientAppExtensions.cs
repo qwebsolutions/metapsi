@@ -2,8 +2,6 @@
 using Metapsi.Hyperapp;
 using Metapsi.Syntax;
 using System;
-using System.Linq;
-using static Metapsi.Hyperapp.HyperType;
 
 namespace Metapsi;
 
@@ -13,6 +11,7 @@ public static partial class ClientAppExtensions
         where TApp : SharedApp<TModel>, new()
     {
         var app = new TApp();
+
         var mountNode = app.RenderMountNode(b, model.As<object>()) as ServerVar<IVNode>;
         if (mountNode == null)
         {
@@ -63,12 +62,6 @@ public static partial class ClientAppExtensions
                 b.SetId(mountNodeId);
             });
     }
-
-    //public static string GetAppName(IClientApp clientApp)
-    //{
-    //    var appName = ModuleBuilder.SanitizeName(clientApp.GetType().CSharpTypeName());
-    //    return appName;
-    //}
 
     public static Action<SyntaxBuilder, Var<object>, Var<Func<Element>>> GetMainFunction(
         IClientApp clientApp)
