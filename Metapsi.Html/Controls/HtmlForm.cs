@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML form tag
+/// </summary>
 public partial class HtmlForm
 {
-}
 
+}
 public static partial class HtmlFormControl
 {
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlForm(this HtmlBuilder b, Action<AttributesBuilder<HtmlForm>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlForm(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlForm>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("form", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" HTML tag
     /// </summary>
     public static IHtmlNode HtmlForm(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("form", new Dictionary<string, string>(), children);
+        return b.Tag("form", children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlForm(this HtmlBuilder b, Action<AttributesBuilder<HtmlForm>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlForm(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlForm>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("form", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlForm(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlForm(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("form", new Dictionary<string, string>(), children);
+        return b.Tag("form", children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlForm(this LayoutBuilder b, Action<PropsBuilder<HtmlForm>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlForm(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlForm>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("form", buildProps, children);
+        return b.Tag("form", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlForm(this LayoutBuilder b, Action<PropsBuilder<HtmlForm>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlForm(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlForm>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("form", buildProps, children);
+        return b.Tag("form", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlForm(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlForm(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlForm>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("form", children);
+        return b.Tag("form", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML form tag </para>
+    /// Builds a "form" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlForm(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlForm(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("form", children);
+        return b.Tag("form", children);
+    }
+
+    /// <summary>
+    /// Builds a "form" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlForm(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlForm>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("form", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "form" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlForm(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("form", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "form" node
+    /// </summary>
+    public static Var<IVNode> HtmlForm(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlForm>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("form", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "form" node
+    /// </summary>
+    public static Var<IVNode> HtmlForm(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlForm>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("form", buildProps, children);
     }
 }
-
+public static partial class HtmlFormExtensions
+{
+}

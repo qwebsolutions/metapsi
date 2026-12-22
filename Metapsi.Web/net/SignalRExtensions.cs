@@ -49,7 +49,7 @@ public class SignalRClientNotifier : IClientNotifier
 
 public static partial class SignalRClient
 {
-    public static readonly EmbeddedResource SignalRJs = EmbeddedResource.Hashed(typeof(SignalRClient).Assembly, "signalr.js");
+    public static readonly ResourceIdentifier SignalRJs = EmbeddedResource.Identifier(typeof(SignalRClient).Assembly, ResourceIdentifier.DynamicVersion, "signalr.js");
 
     public static async Task RaiseEvent(this IClientProxy clientProxy, string eventName)
     {

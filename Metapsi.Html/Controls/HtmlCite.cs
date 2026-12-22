@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML cite tag
+/// </summary>
 public partial class HtmlCite
 {
-}
 
+}
 public static partial class HtmlCiteControl
 {
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCite(this HtmlBuilder b, Action<AttributesBuilder<HtmlCite>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlCite(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlCite>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("cite", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" HTML tag
     /// </summary>
     public static IHtmlNode HtmlCite(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("cite", new Dictionary<string, string>(), children);
+        return b.Tag("cite", children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCite(this HtmlBuilder b, Action<AttributesBuilder<HtmlCite>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlCite(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlCite>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("cite", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlCite(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlCite(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("cite", new Dictionary<string, string>(), children);
+        return b.Tag("cite", children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlCite(this LayoutBuilder b, Action<PropsBuilder<HtmlCite>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlCite(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlCite>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("cite", buildProps, children);
+        return b.Tag("cite", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlCite(this LayoutBuilder b, Action<PropsBuilder<HtmlCite>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlCite(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlCite>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("cite", buildProps, children);
+        return b.Tag("cite", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlCite(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlCite(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlCite>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("cite", children);
+        return b.Tag("cite", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML cite tag </para>
+    /// Builds a "cite" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlCite(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlCite(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("cite", children);
+        return b.Tag("cite", children);
+    }
+
+    /// <summary>
+    /// Builds a "cite" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlCite(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlCite>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("cite", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "cite" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlCite(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("cite", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "cite" node
+    /// </summary>
+    public static Var<IVNode> HtmlCite(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlCite>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("cite", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "cite" node
+    /// </summary>
+    public static Var<IVNode> HtmlCite(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlCite>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("cite", buildProps, children);
     }
 }
-
+public static partial class HtmlCiteExtensions
+{
+}

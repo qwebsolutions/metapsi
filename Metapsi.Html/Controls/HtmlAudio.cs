@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML audio tag
+/// </summary>
 public partial class HtmlAudio
 {
-}
 
+}
 public static partial class HtmlAudioControl
 {
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, Action<AttributesBuilder<HtmlAudio>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlAudio(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlAudio>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
     public static IHtmlNode HtmlAudio(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("audio", new Dictionary<string, string>(), children);
+        return b.Tag("audio", children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, Action<AttributesBuilder<HtmlAudio>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlAudio(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlAudio>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlAudio(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlAudio(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("audio", new Dictionary<string, string>(), children);
+        return b.Tag("audio", children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, Action<PropsBuilder<HtmlAudio>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlAudio(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlAudio>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("audio", buildProps, children);
+        return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, Action<PropsBuilder<HtmlAudio>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlAudio(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlAudio>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("audio", buildProps, children);
+        return b.Tag("audio", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlAudio(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlAudio>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("audio", children);
+        return b.Tag("audio", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML audio tag </para>
+    /// Builds a "audio" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlAudio(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlAudio(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("audio", children);
+        return b.Tag("audio", children);
+    }
+
+    /// <summary>
+    /// Builds a "audio" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlAudio(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlAudio>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("audio", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "audio" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlAudio(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("audio", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "audio" node
+    /// </summary>
+    public static Var<IVNode> HtmlAudio(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlAudio>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("audio", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "audio" node
+    /// </summary>
+    public static Var<IVNode> HtmlAudio(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlAudio>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("audio", buildProps, children);
     }
 }
-
+public static partial class HtmlAudioExtensions
+{
+}

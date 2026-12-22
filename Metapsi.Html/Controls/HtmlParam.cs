@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML param tag
+/// </summary>
 public partial class HtmlParam
 {
-}
 
+}
 public static partial class HtmlParamControl
 {
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, Action<AttributesBuilder<HtmlParam>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlParam(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlParam>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
     public static IHtmlNode HtmlParam(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("param", new Dictionary<string, string>(), children);
+        return b.Tag("param", children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, Action<AttributesBuilder<HtmlParam>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlParam(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlParam>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlParam(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlParam(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("param", new Dictionary<string, string>(), children);
+        return b.Tag("param", children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, Action<PropsBuilder<HtmlParam>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlParam(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlParam>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("param", buildProps, children);
+        return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, Action<PropsBuilder<HtmlParam>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlParam(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlParam>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("param", buildProps, children);
+        return b.Tag("param", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlParam(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlParam>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("param", children);
+        return b.Tag("param", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML param tag </para>
+    /// Builds a "param" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlParam(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlParam(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("param", children);
+        return b.Tag("param", children);
+    }
+
+    /// <summary>
+    /// Builds a "param" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlParam(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlParam>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("param", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "param" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlParam(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("param", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "param" node
+    /// </summary>
+    public static Var<IVNode> HtmlParam(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlParam>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("param", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "param" node
+    /// </summary>
+    public static Var<IVNode> HtmlParam(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlParam>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("param", buildProps, children);
     }
 }
-
+public static partial class HtmlParamExtensions
+{
+}

@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML dt tag
+/// </summary>
 public partial class HtmlDt
 {
-}
 
+}
 public static partial class HtmlDtControl
 {
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, Action<AttributesBuilder<HtmlDt>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlDt(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlDt>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
     public static IHtmlNode HtmlDt(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("dt", new Dictionary<string, string>(), children);
+        return b.Tag("dt", children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, Action<AttributesBuilder<HtmlDt>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlDt(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlDt>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlDt(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlDt(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("dt", new Dictionary<string, string>(), children);
+        return b.Tag("dt", children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, Action<PropsBuilder<HtmlDt>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlDt(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlDt>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("dt", buildProps, children);
+        return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, Action<PropsBuilder<HtmlDt>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlDt(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlDt>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("dt", buildProps, children);
+        return b.Tag("dt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlDt(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlDt>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("dt", children);
+        return b.Tag("dt", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML dt tag </para>
+    /// Builds a "dt" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlDt(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlDt(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("dt", children);
+        return b.Tag("dt", children);
+    }
+
+    /// <summary>
+    /// Builds a "dt" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlDt(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlDt>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("dt", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "dt" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlDt(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("dt", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dt" node
+    /// </summary>
+    public static Var<IVNode> HtmlDt(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlDt>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("dt", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "dt" node
+    /// </summary>
+    public static Var<IVNode> HtmlDt(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlDt>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("dt", buildProps, children);
     }
 }
-
+public static partial class HtmlDtExtensions
+{
+}

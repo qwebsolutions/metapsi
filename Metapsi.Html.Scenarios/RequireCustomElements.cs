@@ -16,7 +16,7 @@ public class RootCustomElement: CustomElement<RootCustomElement.Model>
         return b.MakeStateWithEffects(b.NewObj<Model>());
     }
 
-    public override IRootControl OnRender(LayoutBuilder b, Var<Model> model)
+    public override IRootControl OnRender(ClientLayoutBuilder b, Var<Model> model)
     {
         var imported = b.RequireCustomElement<ImportedCustomElement>();
         return this.Root(b.H(imported.Tag));
@@ -35,7 +35,7 @@ public class ImportedCustomElement : CustomElement<ImportedCustomElement.Model>
         return b.MakeStateWithEffects(b.NewObj<Model>());
     }
 
-    public override IRootControl OnRender(LayoutBuilder b, Var<Model> model)
+    public override IRootControl OnRender(ClientLayoutBuilder b, Var<Model> model)
     {
         // Not needed, tests recursive imports
         var root = b.RequireCustomElement<RootCustomElement>();

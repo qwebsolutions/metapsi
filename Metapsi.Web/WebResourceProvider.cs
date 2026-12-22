@@ -15,9 +15,8 @@ namespace Metapsi.Web;
 public interface IResourceWriter
 {
     Task WriteAsync(
-        string package,
-        string version,
-        string fileName,
-        CfHttpResponse response,
-        WebResourceProvider.ResourceOptions resourceResolver);
+        CfHttpResponse intoResponse,
+        IResourcePathResolver resourcePathResolver,
+        ResourceIdentifier resourceIdentifier,
+        ResourceBuilderOptions options);
 }

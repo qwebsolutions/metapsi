@@ -9,37 +9,6 @@ namespace Metapsi.Web;
 
 public static class MetapsiResult
 {
-    //public static IResult Result(this HtmlDocument htmlDocument, ToHtmlOptions toHtmlOptions)
-    //{
-    //    return Results.Text(htmlDocument.ToHtml(toHtmlOptions), "text/html");
-    //}
-
-    //public static IResult Result(this HtmlDocument htmlDocument)
-    //{
-    //    return htmlDocument.Result(WebServerExtensions.DefaultToHtmlOptions);
-    //}
-
-    //public static IResult Result(this Metapsi.Syntax.Module module, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions toJavaScriptOptions)
-    //{
-    //    return Results.Text(module.ToJs(jsonSerializer, toJavaScriptOptions), "text/javascript");
-    //}
-
-    //public static IResult Result(this Metapsi.Syntax.Module module, Metapsi.IJsonSerializer jsonSerializer = null)
-    //{
-    //    if (jsonSerializer == null) jsonSerializer = WebServerExtensions.DefaultToHtmlOptions.JsonSerializer;
-    //    return module.Result(jsonSerializer, WebServerExtensions.DefaultToHtmlOptions.ToJavaScriptOptions);
-    //}
-
-    //public static IResult Result(this CssRule cssRule, ToCssOptions options)
-    //{
-    //    return Results.Text(cssRule.ToCss(options), "text/css");
-    //}
-
-    //public static IResult Result(this CssRule cssRule)
-    //{
-    //    return cssRule.Result(WebServerExtensions.DefaultToHtmlOptions.ToCssOptions);
-    //}
-
     public static IResult Html(System.Action<HtmlBuilder> b, ToHtmlOptions toHtmlOptions)
     {
         if (toHtmlOptions == null)
@@ -52,6 +21,11 @@ public static class MetapsiResult
     public static IResult Html(System.Action<HtmlBuilder> build)
     {
         return Html(build, Default.ToHtmlOptions);
+    }
+
+    public static IResult Html<TModel>(System.Action<HtmlBuilder, TModel> build, TModel model)
+    {
+        return Html(b => build(b, model));
     }
 
     public static IResult Js(System.Action<ModuleBuilder> build, ToJavaScriptOptions toJavaScriptOptions)
@@ -68,7 +42,7 @@ public static class MetapsiResult
         return Js(build, Default.ToJavaScriptOptions);
     }
 
-    public static IResult Css(System.Action<CssBuilder> build, ToCssOptions toCssOptions)
+    public static IResult Css(System.Action<StylesheetBuilder> build, ToCssOptions toCssOptions)
     {
         if (toCssOptions == null)
         {
@@ -77,7 +51,7 @@ public static class MetapsiResult
         return new MetapsiCssBuilderResult(build, toCssOptions);
     }
 
-    public static IResult Css(System.Action<CssBuilder> build)
+    public static IResult Css(System.Action<StylesheetBuilder> build)
     {
         return Css(build, Default.ToCssOptions);
     }
@@ -97,12 +71,14 @@ internal class MetapsiHtmlBuilderResult : IResult
     public async Task ExecuteAsync(HttpContext httpContext)
     {
         var resolver = httpContext.GetResourceResolver();
-        var document = HtmlBuilder.FromDefault(resolver, build);
-        await httpContext.WriteHtmlDocumentResponse(document, toHtmlOptions);
+        var htmlBuilder = new HtmlBuilder(resolver, Default.Hasher);
+        build(htmlBuilder);
+        IDependencyResolver dependencyResolver = ResourceRepository.Default.GetDependencyResolver(new ResourceBuilderOptions(Default.JsonSerializer, Default.ToJavaScriptOptions, Default.ToCssOptions));
+        await httpContext.WriteHtmlDocumentResponse(htmlBuilder.GetHtmlDocument(dependencyResolver), toHtmlOptions);
     }
 }
 
-internal class MetapsiJsBuilderResult: IResult
+internal class MetapsiJsBuilderResult : IResult
 {
     private readonly Action<ModuleBuilder> build;
     private readonly IJsonSerializer jsonSerializer;
@@ -118,17 +94,19 @@ internal class MetapsiJsBuilderResult: IResult
     public async Task ExecuteAsync(HttpContext httpContext)
     {
         var resolver = httpContext.GetResourceResolver();
-        var module = ModuleBuilder.New(JsOnlyDependencyResolver.Default, resolver, this.build);
-        await httpContext.WriteJsModuleResponse(module, toJavaScriptOptions, jsonSerializer);
+        var moduleBuilder = new ModuleBuilder(resolver, Default.Hasher);
+        this.build(moduleBuilder);
+        //var module = ModuleBuilder.New(resolver, this.build);
+        await httpContext.WriteJsModuleResponse(moduleBuilder.Module, toJavaScriptOptions, jsonSerializer);
     }
 }
 
 internal class MetapsiCssBuilderResult : IResult
 {
-    private readonly Action<CssBuilder> build;
+    private readonly Action<StylesheetBuilder> build;
     private readonly ToCssOptions toCssOptions;
 
-    public MetapsiCssBuilderResult(System.Action<CssBuilder> build, ToCssOptions toCssOptions)
+    public MetapsiCssBuilderResult(System.Action<StylesheetBuilder> build, ToCssOptions toCssOptions)
     {
         this.build = build;
         this.toCssOptions = toCssOptions;
@@ -138,6 +116,6 @@ internal class MetapsiCssBuilderResult : IResult
     {
         var resolver = httpContext.GetResourceResolver();
         httpContext.Response.ContentType = "text/css; charset=UTF-8";
-        await httpContext.Response.WriteAsync(CssBuilder.GetCss(this.build, resolver, this.toCssOptions));
+        await httpContext.Response.WriteAsync(StylesheetBuilder.GetCss(this.build, resolver, this.toCssOptions));
     }
 }

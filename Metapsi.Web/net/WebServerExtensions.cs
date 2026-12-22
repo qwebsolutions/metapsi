@@ -16,9 +16,8 @@ namespace Metapsi.Web
         public static WebApplicationBuilder AddMetapsi(
            this WebApplicationBuilder builder)
         {
-            //builder.Services.TryAddSingleton<IWebResourceCache>(InMemoryWebResourceCache.Default);
-            builder.Services.TryAddSingleton<VersionsRepository>();
-            builder.Services.TryAddSingleton<IResourceWriter>(new InMemoryResourceWriter(WebResourceProvider.Default));
+            builder.Services.TryAddSingleton<IResourceWriter>(new DirectResourceWriter(ResourceRepository.Default));
+            //builder.Services.TryAddSingleton<IDependencyResolver>(new DependencyResolver(ResourceRepository.Default));
             builder.Services.AddHttpContextAccessor();
             builder.Services.ConfigureHttpJsonOptions(options =>
             {
@@ -32,19 +31,17 @@ namespace Metapsi.Web
 
         public static RouteHandlerBuilder UseMetapsi(this IEndpointRouteBuilder endpoint)
         {
-            WebResourceProvider.AutoRegisterModules(WebResourceProvider.Default);
-
+            ResourceRepository.Default.AutoRegisterModules();
             return endpoint.UseResourceFiles();
         }
 
-        public static WebResourceProvider.ResourceOptions GetResourceOptions(this HttpContext httpContext)
+        public static ResourceBuilderOptions GetResourceOptions(this HttpContext httpContext)
         {
-            var resourceOptions = httpContext.RequestServices.GetService<WebResourceProvider.ResourceOptions>();
+            var resourceOptions = httpContext.RequestServices.GetService<ResourceBuilderOptions>();
             if (resourceOptions == null)
             {
                 var resourceResolver = httpContext.GetResourceResolver();
-                resourceOptions = new WebResourceProvider.ResourceOptions(
-                    resourceResolver,
+                resourceOptions = new ResourceBuilderOptions(
                     Default.JsonSerializer,
                     Default.ToJavaScriptOptions,
                     Default.ToCssOptions);
@@ -53,24 +50,25 @@ namespace Metapsi.Web
             return resourceOptions;
         }
 
-        public static IResourceResolver GetResourceResolver(this HttpContext httpContext)
+        public static IResourcePathResolver GetResourceResolver(this HttpContext httpContext)
         {
-            return new ResourceResolver(httpContext, WebResourceProvider.Default, httpContext.GetVersionsRepository());
+            return new ResourcePathResolver(httpContext, ResourceRepository.Default);
         }
 
         public static IResourceWriter GetResourceWriter(this HttpContext httpContext)
         {
             return httpContext.RequestServices.GetService<IResourceWriter>();
         }
-
-        internal static VersionsRepository GetVersionsRepository(this HttpContext httpContext)
+        public static IDependencyResolver GetDependencyResolver(this HttpContext httpContext)
         {
-            return httpContext.RequestServices.GetRequiredService<VersionsRepository>();
+            return httpContext.RequestServices.GetService<IDependencyResolver>();
         }
 
-        public static HtmlDocument HtmlBuilder(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
+        public static HtmlDocument BuildHtmlDocument(this HttpContext httpContext, Action<HtmlBuilder> buildHtml)
         {
-            return Metapsi.Html.HtmlBuilder.FromDefault(httpContext.GetResourceResolver(), buildHtml);
+            var htmlBuilder = new HtmlBuilder(httpContext.GetResourceResolver(), Default.Hasher);
+            buildHtml(htmlBuilder);
+            return htmlBuilder.GetHtmlDocument(httpContext.GetDependencyResolver());
         }
 
         public static RouteHandlerBuilder UseResourceFiles(this IEndpointRouteBuilder endpoint)
@@ -79,14 +77,14 @@ namespace Metapsi.Web
             {
                 var resourceWriter = httpContext.GetResourceWriter();
                 var resourceResolver = httpContext.GetResourceResolver();
+                var resourceIdentifier = new ResourceIdentifier(package, version, fileName);
                 await resourceWriter.WriteAsync(
-                    package,
-                    version,
-                    fileName,
                     new CfHttpResponse(httpContext.Response),
+                    resourceResolver,
+                    resourceIdentifier,
                     httpContext.GetResourceOptions());
 
-            }).WithName(ResourceResolver.ResourceEndpointName);
+            }).WithName(ResourcePathResolver.ResourceEndpointName);
         }
 
 
@@ -116,7 +114,9 @@ namespace Metapsi.Web
         {
             var resourceResolver = httpContext.GetResourceResolver();
             httpContext.Response.ContentType = "text/css; charset=UTF-8";
-            await httpContext.Response.WriteAsync(cssFile.ToCss(resourceResolver, options));
+            var content = cssFile.GetContent(resourceResolver, Default.JsonSerializer, Default.Hasher, new ResourceBuilderOptions(Default.JsonSerializer, Default.ToJavaScriptOptions, Default.ToCssOptions));
+            await content.WriteAsync(httpContext.Response.Body);
+            //await httpContext.Response.WriteAsync(cssFile.ToCss(resourceResolver, options));
         }
     }
 

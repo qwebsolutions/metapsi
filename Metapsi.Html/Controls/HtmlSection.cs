@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML section tag
+/// </summary>
 public partial class HtmlSection
 {
-}
 
+}
 public static partial class HtmlSectionControl
 {
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, Action<AttributesBuilder<HtmlSection>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlSection(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSection>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
     public static IHtmlNode HtmlSection(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("section", new Dictionary<string, string>(), children);
+        return b.Tag("section", children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, Action<AttributesBuilder<HtmlSection>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlSection(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSection>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSection(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlSection(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("section", new Dictionary<string, string>(), children);
+        return b.Tag("section", children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, Action<PropsBuilder<HtmlSection>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlSection(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSection>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("section", buildProps, children);
+        return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, Action<PropsBuilder<HtmlSection>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlSection(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSection>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("section", buildProps, children);
+        return b.Tag("section", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlSection(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSection>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("section", children);
+        return b.Tag("section", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML section tag </para>
+    /// Builds a "section" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSection(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlSection(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("section", children);
+        return b.Tag("section", children);
+    }
+
+    /// <summary>
+    /// Builds a "section" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlSection(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSection>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("section", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "section" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlSection(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("section", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "section" node
+    /// </summary>
+    public static Var<IVNode> HtmlSection(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSection>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("section", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "section" node
+    /// </summary>
+    public static Var<IVNode> HtmlSection(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSection>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("section", buildProps, children);
     }
 }
-
+public static partial class HtmlSectionExtensions
+{
+}

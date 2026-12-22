@@ -8,49 +8,49 @@ namespace Metapsi.Html;
 
 //}
 
-public static class HtmlInputExtensions
+public static partial class HtmlInputExtensions
 {
-    public static void SetName(this AttributesBuilder<HtmlInput> b, string name)
+    public static void SetName(this IAttributesBuilder<HtmlInput> b, string name)
     {
         b.SetAttribute("name", name);
     }
 
-    public static void SetType(this AttributesBuilder<HtmlInput> b, string type)
+    public static void SetType(this IAttributesBuilder<HtmlInput> b, string type)
     {
         b.SetAttribute("type", type);
     }
 
-    public static void SetType(this PropsBuilder<HtmlInput> b, string type)
-    {
-        b.SetType(b.Const(type));
-    }
+    //public static void SetType(this PropsBuilder<HtmlInput> b, string type)
+    //{
+    //    b.SetType(b.Const(type));
+    //}
 
-    public static void SetType(this PropsBuilder<HtmlInput> b, Var<string> type)
-    {
-        b.SetAttribute("type", type);
-    }
+    //public static void SetType(this PropsBuilder<HtmlInput> b, Var<string> type)
+    //{
+    //    b.SetAttribute("type", type);
+    //}
 
-    public static void SetPlaceholder(this PropsBuilder<HtmlInput> b, Var<string> placeholder)
-    {
-        b.SetAttribute("placeholder", placeholder);
-    }
+    //public static void SetPlaceholder(this PropsBuilder<HtmlInput> b, Var<string> placeholder)
+    //{
+    //    b.SetAttribute("placeholder", placeholder);
+    //}
 
-    public static void SetPlaceholder(this PropsBuilder<HtmlInput> b, string placeholder)
-    {
-        b.SetPlaceholder(b.Const(placeholder));
-    }
+    //public static void SetPlaceholder(this PropsBuilder<HtmlInput> b, string placeholder)
+    //{
+    //    b.SetPlaceholder(b.Const(placeholder));
+    //}
 
-    public static void OnInputAction<TModel>(this PropsBuilder<HtmlInput> b, Var<HyperType.Action<TModel, Html.Event>> action)
+    public static void OnInputAction<TModel>(this HtmlPropsBuilder<HtmlInput> b, Var<HyperType.Action<TModel, Html.Event>> action)
     {
         b.OnEventAction("input", action);
     }
 
-    public static void OnInputAction<TModel>(this PropsBuilder<HtmlInput> b, System.Func<SyntaxBuilder, Var<TModel>, Var<Html.Event>, Var<TModel>> action)
+    public static void OnInputAction<TModel>(this HtmlPropsBuilder<HtmlInput> b, System.Func<SyntaxBuilder, Var<TModel>, Var<Html.Event>, Var<TModel>> action)
     {
         b.OnInputAction(b.MakeAction(action));
     }
 
-    public static void OnInputAction<TModel>(this PropsBuilder<HtmlInput> b, Var<HyperType.Action<TModel, string>> action)
+    public static void OnInputAction<TModel>(this HtmlPropsBuilder<HtmlInput> b, Var<HyperType.Action<TModel, string>> action)
     {
         b.OnInputAction(b.MakeAction((SyntaxBuilder b, Var<TModel> model, Var<Html.Event> e) =>
         {
@@ -58,7 +58,7 @@ public static class HtmlInputExtensions
         }));
     }
 
-    public static void OnInputAction<TModel>(this PropsBuilder<HtmlInput> b, System.Func<SyntaxBuilder, Var<TModel>, Var<string>, Var<TModel>> action)
+    public static void OnInputAction<TModel>(this HtmlPropsBuilder<HtmlInput> b, System.Func<SyntaxBuilder, Var<TModel>, Var<string>, Var<TModel>> action)
     {
         b.OnInputAction(b.MakeAction(action));
     }

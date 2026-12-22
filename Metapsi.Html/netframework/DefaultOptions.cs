@@ -1,4 +1,4 @@
-﻿namespace Metapsi.Html;
+﻿namespace Metapsi;
 
 public static class Default
 {

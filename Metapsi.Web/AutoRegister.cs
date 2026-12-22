@@ -2,14 +2,19 @@
 
 namespace Metapsi.Web;
 
-public class AutoRegister : IAutoRegisterModule
+public class AutoRegister : IAutoRegisterPackage
 {
-    public void Register(WebResourceProvider webResourceProvider)
+    public void Register(ResourceRepository webResourceProvider)
+    {
+        All(webResourceProvider);
+    }
+
+    public static void All(ResourceRepository webResourceProvider)
     {
         var assembly = typeof(AutoRegister).Assembly;
         foreach (var rn in assembly.GetManifestResourceNames())
         {
-            webResourceProvider.RegisterEmbeddedResource(EmbeddedResource.Hashed(assembly, rn));
+            webResourceProvider.Register(EmbeddedResource.Hashed(assembly, rn, webResourceProvider.Hasher));
         }
     }
 }

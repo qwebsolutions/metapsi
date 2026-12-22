@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<IsPackable>true</IsPackable>
+		<LangVersion>11.0</LangVersion>
+		<TargetFrameworks>net8.0;net10.0;net47</TargetFrameworks>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<Description>Shared interfaces and type reflection</Description>
+	</PropertyGroup>
+
+	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+		<Compile Remove="netframework\**\*.cs" />
+		<None Include="netframework\**\*.cs" />
+		<PackageReference Include="System.IO.Hashing" Version="8.0.0" />
+
+	</ItemGroup>
+
+	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net47'))">
+		<Compile Remove="net\**\*.cs" />
+		<None Include="net\**\*.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="embedded\uuid.js" LogicalName="uuid.js" />
+		<EmbeddedResource Include="embedded\linq.js" LogicalName="linq.js" />
+		<EmbeddedResource Include="embedded\metapsi.core.js" LogicalName="metapsi.core.js" />
+	</ItemGroup>
+
+</Project>

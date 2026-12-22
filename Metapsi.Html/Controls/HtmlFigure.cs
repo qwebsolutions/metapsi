@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML figure tag
+/// </summary>
 public partial class HtmlFigure
 {
-}
 
+}
 public static partial class HtmlFigureControl
 {
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFigure(this HtmlBuilder b, Action<AttributesBuilder<HtmlFigure>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlFigure(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlFigure>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("figure", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" HTML tag
     /// </summary>
     public static IHtmlNode HtmlFigure(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("figure", new Dictionary<string, string>(), children);
+        return b.Tag("figure", children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFigure(this HtmlBuilder b, Action<AttributesBuilder<HtmlFigure>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlFigure(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlFigure>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("figure", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFigure(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlFigure(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("figure", new Dictionary<string, string>(), children);
+        return b.Tag("figure", children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlFigure(this LayoutBuilder b, Action<PropsBuilder<HtmlFigure>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlFigure(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlFigure>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("figure", buildProps, children);
+        return b.Tag("figure", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlFigure(this LayoutBuilder b, Action<PropsBuilder<HtmlFigure>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlFigure(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlFigure>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("figure", buildProps, children);
+        return b.Tag("figure", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlFigure(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlFigure(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlFigure>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("figure", children);
+        return b.Tag("figure", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML figure tag </para>
+    /// Builds a "figure" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlFigure(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlFigure(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("figure", children);
+        return b.Tag("figure", children);
+    }
+
+    /// <summary>
+    /// Builds a "figure" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlFigure(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlFigure>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("figure", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "figure" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlFigure(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("figure", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "figure" node
+    /// </summary>
+    public static Var<IVNode> HtmlFigure(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlFigure>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("figure", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "figure" node
+    /// </summary>
+    public static Var<IVNode> HtmlFigure(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlFigure>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("figure", buildProps, children);
     }
 }
-
+public static partial class HtmlFigureExtensions
+{
+}

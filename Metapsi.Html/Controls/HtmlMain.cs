@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML main tag
+/// </summary>
 public partial class HtmlMain
 {
-}
 
+}
 public static partial class HtmlMainControl
 {
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlMain(this HtmlBuilder b, Action<AttributesBuilder<HtmlMain>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlMain(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMain>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("main", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" HTML tag
     /// </summary>
     public static IHtmlNode HtmlMain(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("main", new Dictionary<string, string>(), children);
+        return b.Tag("main", children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlMain(this HtmlBuilder b, Action<AttributesBuilder<HtmlMain>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlMain(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlMain>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("main", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlMain(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlMain(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("main", new Dictionary<string, string>(), children);
+        return b.Tag("main", children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlMain(this LayoutBuilder b, Action<PropsBuilder<HtmlMain>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlMain(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMain>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("main", buildProps, children);
+        return b.Tag("main", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlMain(this LayoutBuilder b, Action<PropsBuilder<HtmlMain>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlMain(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlMain>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("main", buildProps, children);
+        return b.Tag("main", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlMain(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlMain(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMain>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("main", children);
+        return b.Tag("main", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML main tag </para>
+    /// Builds a "main" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlMain(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlMain(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("main", children);
+        return b.Tag("main", children);
+    }
+
+    /// <summary>
+    /// Builds a "main" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlMain(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlMain>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("main", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "main" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlMain(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("main", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "main" node
+    /// </summary>
+    public static Var<IVNode> HtmlMain(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMain>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("main", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "main" node
+    /// </summary>
+    public static Var<IVNode> HtmlMain(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlMain>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("main", buildProps, children);
     }
 }
-
+public static partial class HtmlMainExtensions
+{
+}

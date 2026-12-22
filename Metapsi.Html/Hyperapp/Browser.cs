@@ -4,7 +4,7 @@ namespace Metapsi.Hyperapp
 {
     public static class Browser
     {
-        public static readonly EmbeddedResource BrowserJs = EmbeddedResource.Hashed(typeof(Browser).Assembly, "Browser.js");
+        public static readonly ResourceIdentifier BrowserJs = EmbeddedResource.Identifier(typeof(Browser).Assembly, ResourceIdentifier.DynamicVersion, "Browser.js");
 
         public static Var<bool> IsSafari(this SyntaxBuilder b)
         {

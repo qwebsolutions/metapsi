@@ -9,10 +9,6 @@
 		<Description>Build self-contained, standards-based, self-resolving web applications</Description>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\Metapsi.Module\Metapsi.Module.csproj" />
-	</ItemGroup>
-
 	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
 		<Compile Remove="netframework\**\*.cs" />
 		<None Include="netframework\**\*.cs" />
@@ -31,6 +27,10 @@
 		<EmbeddedResource Include="embedded\Debounce.js" LogicalName="Debounce.js" />
 		<EmbeddedResource Include="embedded\metapsi-custom-elements.js" LogicalName="metapsi-custom-elements.js" />
 
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Metapsi.Core\Metapsi.Core.csproj" />
 	</ItemGroup>
 
 </Project>

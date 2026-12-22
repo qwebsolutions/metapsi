@@ -1,0 +1,55 @@
+﻿namespace Metapsi;
+
+public interface IAttributesBuilder : IStyleBuilder, ICanRequireDependency, IConstBuilder, ILambdaExpressionBuilder, INullCheckBuilder
+{
+    /// <summary>
+    /// Sets HTML attribute to specific value
+    /// </summary>
+    /// <param name="attribute">The attribute to set</param>
+    /// <param name="value">The value</param>
+    void SetAttribute(Var<string> attribute, Var<string> value);
+    void SetAttribute(Var<string> attribute, Var<bool> value);
+    void SetAttribute(Var<string> attribute, Var<int> value);
+
+    void SetAttribute(string attribute, string value);
+    void SetAttribute(string attribute, bool value);
+    /// <summary>
+    /// Sets boolean attribute to true
+    /// </summary>
+    /// <param name="attribute"></param>
+    void SetAttribute(string attribute);
+    void SetAttribute(string attribute, int value);
+
+    void AddClass(string className);
+    void AddClass(Var<string> className);
+
+    public void AddStyle(Var<string> property, Var<string> value);
+}
+
+public interface IAttributesBuilder<T> : IAttributesBuilder
+{
+
+}
+
+public static class HtmlPropsBuilderExtensions
+{
+    public static void SetAttribute(this IAttributesBuilder b, string attribute, Var<string> value)
+    {
+        b.SetAttribute(b.Const(attribute), value);
+    }
+
+    public static void SetAttribute(this IAttributesBuilder b, string attribute, Var<bool> value)
+    {
+        b.SetAttribute(b.Const(attribute), value);
+    }
+
+    public static void SetAttribute(this IAttributesBuilder b, string attribute, Var<int> value)
+    {
+        b.SetAttribute(b.Const(attribute), value);
+    }
+
+    public static void AddStyle(this IAttributesBuilder b, string property, Var<string> value)
+    {
+        b.AddStyle(b.Const(property), value);
+    }
+}

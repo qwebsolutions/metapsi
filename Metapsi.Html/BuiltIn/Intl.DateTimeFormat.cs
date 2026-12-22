@@ -140,7 +140,7 @@ public static partial class Intl
         public string timeStyle { get; set; }
     }
 
-    private static Var<ClassDef<DateTimeFormat>> DateTimeFormatClass(this SyntaxBuilder b)
+    private static Var<ClassDef<DateTimeFormat>> DateTimeFormatClass(this ISyntaxBuilder b)
     {
         var intl = b.GetProperty<object>(b.Self(), "Intl");
         var dateTimeFormatClass = b.GetProperty<ClassDef<DateTimeFormat>>(intl, "DateTimeFormat");
@@ -195,12 +195,35 @@ public static partial class Intl
     /// The Intl.DateTimeFormat() constructor creates Intl.DateTimeFormat objects.
     /// </summary>
     /// <param name="b"></param>
+    /// <param name="locales">An array of strings with BCP 47 language tags, for example navigator.languages</param>
+    /// <returns></returns>
+    public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<List<string>> locales)
+    {
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+    }
+
+    /// <summary>
+    /// The Intl.DateTimeFormat() constructor creates Intl.DateTimeFormat objects.
+    /// </summary>
+    /// <param name="b"></param>
+    /// <param name="locales">An array of strings with BCP 47 language tags, for example navigator.languages</param>
+    /// <param name="options"></param>
+    /// <returns></returns>
+    public static Var<DateTimeFormat> NewIntlDateTimeFormat(this ISyntaxBuilder b, Var<List<string>> locales, Var<DateTimeFormatOptions> options)
+    {
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
+    }
+
+    /// <summary>
+    /// The Intl.DateTimeFormat() constructor creates Intl.DateTimeFormat objects.
+    /// </summary>
+    /// <param name="b"></param>
     /// <param name="locales">A string with a BCP 47 language tag or an Intl.Locale instance, or an array of such locale identifiers. </param>
     /// <param name="options"></param>
     /// <returns></returns>
     public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<string> locales, Var<DateTimeFormatOptions> options)
     {
-        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
     }
 
     /// <summary>
@@ -212,7 +235,7 @@ public static partial class Intl
     /// <returns></returns>
     public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<Locale> locales, Var<DateTimeFormatOptions> options)
     {
-        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
     }
 
     /// <summary>
@@ -224,6 +247,6 @@ public static partial class Intl
     /// <returns></returns>
     public static Var<DateTimeFormat> NewIntlDateTimeFormat(this SyntaxBuilder b, Var<List<Locale>> locales, Var<DateTimeFormatOptions> options)
     {
-        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales);
+        return b.Construct<Intl.DateTimeFormat>(b.DateTimeFormatClass(), locales, options);
     }
 }

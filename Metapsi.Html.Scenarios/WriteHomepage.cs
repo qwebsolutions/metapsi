@@ -21,13 +21,13 @@ public static partial class Scenario
         HttpContext httpContext,
         ICustomElement customHttpHandlerElement)
     {
-        await httpContext.WriteHtmlDocumentResponse(httpContext.HtmlBuilder(
+        await httpContext.WriteHtmlDocumentResponse(httpContext.BuildHtmlDocument(
             b =>
             {
                 var ce= b.RequireCustomElement<TestCustomElement>();
                 b.HeadAppend(b.HtmlTitle("Metapsi Playground"));
                 b.HeadAppend(b.HtmlStyle(b.Text("body { font-family : arial; display: flex; flex-direction: column; gap:20px; }")));
-                b.AddAttributes(b.Document.Body, b =>
+                b.AddAttributes(b.Body, b =>
                 {
                     b.AddStyle("background-color", "white");
                 });

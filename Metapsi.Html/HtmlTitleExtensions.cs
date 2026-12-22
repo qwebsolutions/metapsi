@@ -1,6 +1,6 @@
 ﻿namespace Metapsi.Html;
 
-public static class HtmlTitleExtensions
+public static partial class HtmlTitleExtensions
 {
     public static IHtmlNode HtmlTitle(this HtmlBuilder b, string title)
     {

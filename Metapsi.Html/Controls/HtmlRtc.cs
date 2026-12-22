@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML rtc tag
+/// </summary>
 public partial class HtmlRtc
 {
-}
 
+}
 public static partial class HtmlRtcControl
 {
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, Action<AttributesBuilder<HtmlRtc>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
     public static IHtmlNode HtmlRtc(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("rtc", new Dictionary<string, string>(), children);
+        return b.Tag("rtc", children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, Action<AttributesBuilder<HtmlRtc>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRtc(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlRtc(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("rtc", new Dictionary<string, string>(), children);
+        return b.Tag("rtc", children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, Action<PropsBuilder<HtmlRtc>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlRtc(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("rtc", buildProps, children);
+        return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, Action<PropsBuilder<HtmlRtc>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlRtc(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRtc>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("rtc", buildProps, children);
+        return b.Tag("rtc", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRtc>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("rtc", children);
+        return b.Tag("rtc", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML rtc tag </para>
+    /// Builds a "rtc" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlRtc(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("rtc", children);
+        return b.Tag("rtc", children);
+    }
+
+    /// <summary>
+    /// Builds a "rtc" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRtc>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("rtc", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "rtc" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlRtc(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("rtc", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "rtc" node
+    /// </summary>
+    public static Var<IVNode> HtmlRtc(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRtc>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("rtc", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "rtc" node
+    /// </summary>
+    public static Var<IVNode> HtmlRtc(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRtc>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("rtc", buildProps, children);
     }
 }
-
+public static partial class HtmlRtcExtensions
+{
+}

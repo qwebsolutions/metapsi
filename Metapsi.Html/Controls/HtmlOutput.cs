@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML output tag
+/// </summary>
 public partial class HtmlOutput
 {
-}
 
+}
 public static partial class HtmlOutputControl
 {
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlOutput(this HtmlBuilder b, Action<AttributesBuilder<HtmlOutput>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlOutput(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlOutput>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("output", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" HTML tag
     /// </summary>
     public static IHtmlNode HtmlOutput(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("output", new Dictionary<string, string>(), children);
+        return b.Tag("output", children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlOutput(this HtmlBuilder b, Action<AttributesBuilder<HtmlOutput>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlOutput(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlOutput>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("output", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlOutput(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlOutput(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("output", new Dictionary<string, string>(), children);
+        return b.Tag("output", children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlOutput(this LayoutBuilder b, Action<PropsBuilder<HtmlOutput>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlOutput(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlOutput>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("output", buildProps, children);
+        return b.Tag("output", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlOutput(this LayoutBuilder b, Action<PropsBuilder<HtmlOutput>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlOutput(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlOutput>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("output", buildProps, children);
+        return b.Tag("output", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlOutput(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlOutput(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlOutput>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("output", children);
+        return b.Tag("output", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML output tag </para>
+    /// Builds a "output" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlOutput(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlOutput(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("output", children);
+        return b.Tag("output", children);
+    }
+
+    /// <summary>
+    /// Builds a "output" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlOutput(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlOutput>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("output", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "output" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlOutput(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("output", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "output" node
+    /// </summary>
+    public static Var<IVNode> HtmlOutput(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlOutput>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("output", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "output" node
+    /// </summary>
+    public static Var<IVNode> HtmlOutput(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlOutput>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("output", buildProps, children);
     }
 }
-
+public static partial class HtmlOutputExtensions
+{
+}

@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML slot tag
+/// </summary>
 public partial class HtmlSlot
 {
-}
 
+}
 public static partial class HtmlSlotControl
 {
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSlot(this HtmlBuilder b, Action<AttributesBuilder<HtmlSlot>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlSlot(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSlot>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("slot", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" HTML tag
     /// </summary>
     public static IHtmlNode HtmlSlot(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("slot", new Dictionary<string, string>(), children);
+        return b.Tag("slot", children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSlot(this HtmlBuilder b, Action<AttributesBuilder<HtmlSlot>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlSlot(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSlot>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("slot", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSlot(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlSlot(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("slot", new Dictionary<string, string>(), children);
+        return b.Tag("slot", children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSlot(this LayoutBuilder b, Action<PropsBuilder<HtmlSlot>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlSlot(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSlot>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("slot", buildProps, children);
+        return b.Tag("slot", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSlot(this LayoutBuilder b, Action<PropsBuilder<HtmlSlot>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlSlot(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSlot>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("slot", buildProps, children);
+        return b.Tag("slot", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSlot(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlSlot(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSlot>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("slot", children);
+        return b.Tag("slot", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML slot tag </para>
+    /// Builds a "slot" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSlot(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlSlot(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("slot", children);
+        return b.Tag("slot", children);
+    }
+
+    /// <summary>
+    /// Builds a "slot" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlSlot(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSlot>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("slot", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "slot" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlSlot(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("slot", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "slot" node
+    /// </summary>
+    public static Var<IVNode> HtmlSlot(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSlot>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("slot", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "slot" node
+    /// </summary>
+    public static Var<IVNode> HtmlSlot(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSlot>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("slot", buildProps, children);
     }
 }
-
+public static partial class HtmlSlotExtensions
+{
+}

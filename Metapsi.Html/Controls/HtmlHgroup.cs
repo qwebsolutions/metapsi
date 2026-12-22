@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML hgroup tag
+/// </summary>
 public partial class HtmlHgroup
 {
-}
 
+}
 public static partial class HtmlHgroupControl
 {
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, Action<AttributesBuilder<HtmlHgroup>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("hgroup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" HTML tag
     /// </summary>
     public static IHtmlNode HtmlHgroup(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("hgroup", new Dictionary<string, string>(), children);
+        return b.Tag("hgroup", children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, Action<AttributesBuilder<HtmlHgroup>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("hgroup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlHgroup(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("hgroup", new Dictionary<string, string>(), children);
+        return b.Tag("hgroup", children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlHgroup(this LayoutBuilder b, Action<PropsBuilder<HtmlHgroup>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlHgroup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("hgroup", buildProps, children);
+        return b.Tag("hgroup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlHgroup(this LayoutBuilder b, Action<PropsBuilder<HtmlHgroup>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlHgroup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlHgroup>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("hgroup", buildProps, children);
+        return b.Tag("hgroup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlHgroup(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlHgroup>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("hgroup", children);
+        return b.Tag("hgroup", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML hgroup tag </para>
+    /// Builds a "hgroup" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlHgroup(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("hgroup", children);
+        return b.Tag("hgroup", children);
+    }
+
+    /// <summary>
+    /// Builds a "hgroup" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlHgroup>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("hgroup", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "hgroup" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlHgroup(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("hgroup", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "hgroup" node
+    /// </summary>
+    public static Var<IVNode> HtmlHgroup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlHgroup>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("hgroup", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "hgroup" node
+    /// </summary>
+    public static Var<IVNode> HtmlHgroup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlHgroup>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("hgroup", buildProps, children);
     }
 }
-
+public static partial class HtmlHgroupExtensions
+{
+}

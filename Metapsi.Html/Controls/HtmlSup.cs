@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML sup tag
+/// </summary>
 public partial class HtmlSup
 {
-}
 
+}
 public static partial class HtmlSupControl
 {
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSup(this HtmlBuilder b, Action<AttributesBuilder<HtmlSup>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("sup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" HTML tag
     /// </summary>
     public static IHtmlNode HtmlSup(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("sup", new Dictionary<string, string>(), children);
+        return b.Tag("sup", children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSup(this HtmlBuilder b, Action<AttributesBuilder<HtmlSup>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("sup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlSup(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlSup(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("sup", new Dictionary<string, string>(), children);
+        return b.Tag("sup", children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSup(this LayoutBuilder b, Action<PropsBuilder<HtmlSup>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlSup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("sup", buildProps, children);
+        return b.Tag("sup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlSup(this LayoutBuilder b, Action<PropsBuilder<HtmlSup>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlSup(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlSup>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("sup", buildProps, children);
+        return b.Tag("sup", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSup(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSup>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("sup", children);
+        return b.Tag("sup", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML sup tag </para>
+    /// Builds a "sup" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlSup(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("sup", children);
+        return b.Tag("sup", children);
+    }
+
+    /// <summary>
+    /// Builds a "sup" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlSup>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("sup", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "sup" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlSup(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("sup", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "sup" node
+    /// </summary>
+    public static Var<IVNode> HtmlSup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSup>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("sup", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "sup" node
+    /// </summary>
+    public static Var<IVNode> HtmlSup(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlSup>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("sup", buildProps, children);
     }
 }
-
+public static partial class HtmlSupExtensions
+{
+}

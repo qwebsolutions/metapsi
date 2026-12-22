@@ -81,7 +81,7 @@ public static class StyleCompatibility
     }
 
 
-    public static void SetStickyHeaderStyle(this IHtmlPropsBuilder b)
+    public static void SetStickyHeaderStyle(this IAttributesBuilder b)
     {
         b.AddStyle("position", "sticky");
         b.AddStyle("top", "0");
@@ -90,7 +90,7 @@ public static class StyleCompatibility
         b.SetAttribute("href", "#");
     }
 
-    private static Var<IVNode> ClientSideInlineStyle(LayoutBuilder b)
+    private static Var<IVNode> ClientSideInlineStyle(ClientLayoutBuilder b)
     {
         return b.HtmlDiv(
             b =>
@@ -115,30 +115,33 @@ public static class StyleCompatibility
             b.Text("Server side"));
     }
 
-    public static HtmlDocument CompatibilityScenario(IResourceResolver resolver)
-    {
-        return HtmlBuilder.FromDefault(
-            resolver,
-            b =>
-            {
-                b.HeadAppend(b.AddParticularStyleSheet());
-                b.BodyAppend(b.Text("WORKS!"));
-                b.BodyAppend(
-                    ServerSideInlineStyle(b));
-                b.HeadAppend(b.HtmlStyle(
-                    b => { },
-                    b =>
-                    {
-                        b.AddStyle("color", "red");
-                        b.AddStyle("font-weight", "700");
-                    }));
-                b.BodyAppend(
-                    b.Hyperapp(
-                        new object(),
-                        (b, model) =>
-                        {
-                            return ClientSideInlineStyle(b);
-                        }));
-            });
-    }
+    //public static HtmlDocument CompatibilityScenario(IResourcePathResolver resolver)
+    //{
+    //    return HtmlBuilder.FromDefault(
+    //        resolver,
+    //        Default.JsonSerializer,
+    //        Default.Hasher,
+    //        new DependencyResolver(ResourceRepository.Default),
+    //        b =>
+    //        {
+    //            b.HeadAppend(b.AddParticularStyleSheet());
+    //            b.BodyAppend(b.Text("WORKS!"));
+    //            b.BodyAppend(
+    //                ServerSideInlineStyle(b));
+    //            b.HeadAppend(b.HtmlStyle(
+    //                b => { },
+    //                b =>
+    //                {
+    //                    //b.AddStyle("color", "red");
+    //                    //b.AddStyle("font-weight", "700");
+    //                }));
+    //            b.BodyAppend(
+    //                b.Hyperapp(
+    //                    new object(),
+    //                    (b, model) =>
+    //                    {
+    //                        return ClientSideInlineStyle(b);
+    //                    }));
+    //        });
+    //}
 }

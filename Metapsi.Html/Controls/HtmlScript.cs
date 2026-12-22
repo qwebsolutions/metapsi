@@ -1,89 +1,83 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML script tag
+/// </summary>
 public partial class HtmlScript
 {
-}
 
+}
 public static partial class HtmlScriptControl
 {
     /// <summary>
-    /// <para> The HTML script tag </para>
+    /// Builds a "script" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlScript(this HtmlBuilder b, Action<AttributesBuilder<HtmlScript>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlScript>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("script", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML script tag </para>
+    /// Builds a "script" HTML tag
     /// </summary>
     public static IHtmlNode HtmlScript(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("script", new Dictionary<string, string>(), children);
+        return b.Tag("script", children);
     }
+
     /// <summary>
-    /// <para> The HTML script tag </para>
+    /// Builds a "script" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlScript(this HtmlBuilder b, Action<AttributesBuilder<HtmlScript>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlScript>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("script", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML script tag </para>
+    /// Builds a "script" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlScript(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlScript(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("script", new Dictionary<string, string>(), children);
+        return b.Tag("script", children);
     }
+
     /// <summary>
-    ///
+    /// The src attribute of the script tag
     /// </summary>
-    public static void SetSrc(this AttributesBuilder<HtmlScript> b, string src)
+    public static void SetSrc<T>(this IAttributesBuilder<T> b, Var<string> src) where T: HtmlScript
     {
         b.SetAttribute("src", src);
     }
 
     /// <summary>
-    ///
+    /// The src attribute of the script tag
     /// </summary>
-    public static void SetType(this AttributesBuilder<HtmlScript> b, string type)
+    public static void SetSrc<T>(this IAttributesBuilder<T> b, string src) where T: HtmlScript
+    {
+        b.SetAttribute("src", src);
+    }
+
+    /// <summary>
+    /// The type attribute of the script tag
+    /// </summary>
+    public static void SetType<T>(this IAttributesBuilder<T> b, Var<string> type) where T: HtmlScript
     {
         b.SetAttribute("type", type);
     }
 
     /// <summary>
-    /// <para> The HTML script tag </para>
+    /// The type attribute of the script tag
     /// </summary>
-    public static Var<IVNode> HtmlScript(this LayoutBuilder b, Action<PropsBuilder<HtmlScript>> buildProps, Var<List<IVNode>> children)
+    public static void SetType<T>(this IAttributesBuilder<T> b, string type) where T: HtmlScript
     {
-        return b.H("script", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML script tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlScript(this LayoutBuilder b, Action<PropsBuilder<HtmlScript>> buildProps, params Var<IVNode>[] children)
-    {
-        return b.H("script", buildProps, children);
-    }
-    /// <summary>
-    /// <para> The HTML script tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlScript(this LayoutBuilder b, Var<List<IVNode>> children)
-    {
-        return b.H("script", children);
-    }
-    /// <summary>
-    /// <para> The HTML script tag </para>
-    /// </summary>
-    public static Var<IVNode> HtmlScript(this LayoutBuilder b, params Var<IVNode>[] children)
-    {
-        return b.H("script", children);
+        b.SetAttribute("type", type);
     }
 }
-
+public static partial class HtmlScriptExtensions
+{
+}

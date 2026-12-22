@@ -12,7 +12,7 @@ public partial class HtmlTextarea
 public static partial class HtmlTextareaControl
 {
     public static void BindTo<TEntity>(
-        this PropsBuilder<HtmlTextarea> b,
+        this HtmlPropsBuilder<HtmlTextarea> b,
         Var<TEntity> entityRef,
         System.Linq.Expressions.Expression<System.Func<TEntity, string>> onProperty)
     {

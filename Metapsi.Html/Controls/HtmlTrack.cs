@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML track tag
+/// </summary>
 public partial class HtmlTrack
 {
-}
 
+}
 public static partial class HtmlTrackControl
 {
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTrack(this HtmlBuilder b, Action<AttributesBuilder<HtmlTrack>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlTrack(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTrack>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("track", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" HTML tag
     /// </summary>
     public static IHtmlNode HtmlTrack(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("track", new Dictionary<string, string>(), children);
+        return b.Tag("track", children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTrack(this HtmlBuilder b, Action<AttributesBuilder<HtmlTrack>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlTrack(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTrack>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("track", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTrack(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlTrack(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("track", new Dictionary<string, string>(), children);
+        return b.Tag("track", children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTrack(this LayoutBuilder b, Action<PropsBuilder<HtmlTrack>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlTrack(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTrack>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("track", buildProps, children);
+        return b.Tag("track", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTrack(this LayoutBuilder b, Action<PropsBuilder<HtmlTrack>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlTrack(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTrack>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("track", buildProps, children);
+        return b.Tag("track", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTrack(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlTrack(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTrack>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("track", children);
+        return b.Tag("track", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML track tag </para>
+    /// Builds a "track" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTrack(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlTrack(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("track", children);
+        return b.Tag("track", children);
+    }
+
+    /// <summary>
+    /// Builds a "track" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlTrack(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTrack>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("track", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "track" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlTrack(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("track", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "track" node
+    /// </summary>
+    public static Var<IVNode> HtmlTrack(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTrack>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("track", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "track" node
+    /// </summary>
+    public static Var<IVNode> HtmlTrack(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTrack>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("track", buildProps, children);
     }
 }
-
+public static partial class HtmlTrackExtensions
+{
+}

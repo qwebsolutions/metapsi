@@ -118,7 +118,7 @@ public class TestCustomElement : CustomElement<DataModel>
         return b.MakeStateWithEffects(b.NewObj<DataModel>());
     }
 
-    public override IRootControl OnRender(LayoutBuilder b, Var<DataModel> model)
+    public override IRootControl OnRender(ClientLayoutBuilder b, Var<DataModel> model)
     {
         b.Log("On render test custom");
         return Root(
@@ -133,7 +133,7 @@ public class TestCustomElement : CustomElement<DataModel>
 
 public static class Program
 {
-    public static string Style1(CssBuilder cssBuilder)
+    public static string Style1(StylesheetBuilder cssBuilder)
     {
         string className = "test-class";
         cssBuilder.AddRule(
@@ -145,19 +145,23 @@ public static class Program
         return className;
     }
 
-    public static void Style2(CssBuilder cssBuilder)
-    {
-        cssBuilder.AddRule(
-            ".test-class",
-            b =>
-            {
-                b.AddStyle("color", "blue");
-            });
-    }
+    //public static CssFragment Style2()
+    //{
+    //    return new CssFragment("test-class-color-blue",
+    //        b =>
+    //        {
+    //            b.AddRule(
+    //                ".test-class",
+    //                b =>
+    //                {
+    //                    b.AddStyle("color", "blue");
+    //                });
+    //        });
+    //}
 
     public static CssFile CssFile => new CssFile("playground", "test.css")
     {
-        Fragments = [new (Style1)]
+        //Fragments = [new (Style1)]
     };
 
     public class Nested
@@ -208,7 +212,7 @@ public static class Program
                 options.PayloadSerializerOptions.PropertyNamingPolicy = null;
             });
         builder.Services.AddTransient<ITestService>(b => new TestService());
-        builder.Services.AddSingleton<IResourceWriter>(new FileSystemResourceWriter(WebResourceProvider.Default, "resources"));
+        builder.Services.AddSingleton<IResourceWriter>(new DirectResourceWriter(ResourceRepository.Default));
 
         //var repo = new ResourceRepository();
         //new Metapsi.Shoelace.ResourcesLoader().Register(WebResourceProvider.Default.Repository);
@@ -216,7 +220,7 @@ public static class Program
 
 
         var qwebMediaLoader = new MediaLoader();
-        WebResourceProvider.Default.RegisterJsModuleFile(new JsModuleFile("playground", qwebMediaLoader.Tag, qwebMediaLoader.BuildModule));
+        //ResourceRepository.Default.Register(new JsModuleFile("playground", qwebMediaLoader.Tag).Add(new JsFragment("build-qweb-media-loader", qwebMediaLoader.BuildModule)));
         //WebResourceProvider.Default.AutoLoadCustomElementsFrom(typeof(Program).Assembly, new ToJavaScriptOptions()
         //{
         //    JsonSerializer = Serialize.Serializer
@@ -306,7 +310,7 @@ public static class Program
                 {
                     //b.HeadAppend(b.CssFileReference(CssFile));
                     b.Require(Style1);
-                    b.Require(Style2);
+                    //b.Require(Style2());
 
                     //var myClassName = b.Require(b =>
                     //{
@@ -335,21 +339,20 @@ public static class Program
                 });
         });
 
-        app.MapGet("/common",async (HttpContext httpContext) =>
-        {
-            await httpContext.WriteHtmlDocumentResponse(CommonLayout.CommonDocument(httpContext.GetResourceResolver()));
-        });
+        //app.MapGet("/common",async (HttpContext httpContext) =>
+        //{
+        //    await httpContext.WriteHtmlDocumentResponse(httpContext.BuildHtmlDocument(CommonLayout.CommonDocument));
+        //});
 
-        app.MapGet("style-compat", async (HttpContext httpContext) =>
-        {
-            await httpContext.WriteHtmlDocumentResponse(StyleCompatibility.CompatibilityScenario(httpContext.GetResourceResolver()));
-        });
+        //app.MapGet("style-compat", async (HttpContext httpContext) =>
+        //{
+        //    await httpContext.WriteHtmlDocumentResponse(StyleCompatibility.CompatibilityScenario(httpContext.GetResourceResolver()));
+        //});
 
         app.MapGet("/sl-textarea-binding", async (HttpContext httpContext) =>
         {
             await httpContext.WriteHtmlDocumentResponse(
-                HtmlBuilder.FromDefault(
-                    httpContext.GetResourceResolver(),
+                httpContext.BuildHtmlDocument(
                     b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -388,8 +391,7 @@ public static class Program
 
         app.MapGet("/leaks", async (HttpContext httpContext) =>
         {
-            var document = HtmlBuilder.FromDefault(
-                httpContext.GetResourceResolver(),
+            var document = httpContext.BuildHtmlDocument(
                 b =>
                 {
                     b.BodyAppend(
@@ -427,8 +429,7 @@ public static class Program
 
         app.MapGet("/textarea-binding", async (HttpContext httpContext) =>
         {
-            var document = HtmlBuilder.FromDefault(
-                httpContext.GetResourceResolver(),
+            var document =httpContext.BuildHtmlDocument(
                 b =>
                 {
                     //b.Resolver.OverridePath = (b, resource) =>
@@ -575,7 +576,7 @@ public static class Program
         //    await httpContext.WriteHtmlDocumentResponse(document);
         //});
 
-        app.MapGet("/custom-element-http-handler.js", Scenario.CustomElementHttpHandler).WithName("custom-element-http-handler");
+        //app.MapGet("/custom-element-http-handler.js", Scenario.CustomElementHttpHandler).WithName("custom-element-http-handler");
 
         //app.MapGet(
         //    "/metapsi-js-module/{module}/{version}/{customElementTag}.js",
@@ -642,8 +643,7 @@ public static class Program
 
         app.MapGet("ionic", async (HttpContext httpContext) =>
         {
-            await httpContext.WriteHtmlDocumentResponse(HtmlBuilder.FromDefault(
-                httpContext.GetResourceResolver(),
+            await httpContext.WriteHtmlDocumentResponse(httpContext.BuildHtmlDocument(
                 b =>
                 {
                     b.BodyAppend(
@@ -676,13 +676,12 @@ public static class Program
                         b.HtmlScriptModule(
                             b =>
                             {
-
-                            },
-                            b =>
-                            {
-                                var setTheme = b.ImportName<Action<string>>("https://cdn.jsdelivr.net/npm/@fluentui/web-components@beta/+esm", "setTheme");
-                                var webLightTheme = b.ImportName<string>("https://cdn.jsdelivr.net/npm/@fluentui/tokens/+esm", "webLightTheme");
-                                b.Call(setTheme, webLightTheme);
+                                b.Call(b =>
+                                {
+                                    var setTheme = b.ImportName<Action<string>>("https://cdn.jsdelivr.net/npm/@fluentui/web-components@beta/+esm", "setTheme");
+                                    var webLightTheme = b.ImportName<string>("https://cdn.jsdelivr.net/npm/@fluentui/tokens/+esm", "webLightTheme");
+                                    b.Call(setTheme, webLightTheme);
+                                });
                             }));
                     //b.UseWebComponentsFadeIn();
                     b.HeadAppend(b.HtmlTitle("Market data, absolutely real time for sure ..."));
@@ -709,12 +708,11 @@ public static class Program
         app.MapGet("/import", async (HttpContext httpContext) =>
         {
             await httpContext.WriteHtmlDocumentResponse(
-                HtmlBuilder.FromDefault(
-                    httpContext.GetResourceResolver(),
+                httpContext.BuildHtmlDocument(
                 b =>
                 {
                     var root = new RootCustomElement();
-                    b.Require(new ModuleDependency(root.Tag, root.BuildModule));
+                    //b.Require(new JsFragment(root.Tag, root.BuildModule));
                     b.BodyAppend(b.Tag(root.Tag));
                 }));
         });
@@ -921,7 +919,7 @@ public static class Program
         return marketData;
     }
 
-    public static Var<IVNode> RenderClientSideApp(LayoutBuilder b, Var<MarketData> model)
+    public static Var<IVNode> RenderClientSideApp(ClientLayoutBuilder b, Var<MarketData> model)
     {
         var sampleVar = b.Const("Sample log message");
         b.Log(sampleVar);
@@ -929,10 +927,10 @@ public static class Program
         b.Log(b.Const("Sample log message"));
 
 
-        b.Debounce(b.Const(1000), b.MakeAction((SyntaxBuilder b, Var<object> model) =>
-        {
-            return b.Clone(model);
-        }));
+        //b.Debounce(b.Const(1000), b.MakeAction((SyntaxBuilder b, Var<object> model) =>
+        //{
+        //    return b.Clone(model);
+        //}));
         return b.HtmlDiv(
             //b.TomSelect(
             //    b=>

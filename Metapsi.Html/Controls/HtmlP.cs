@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML p tag
+/// </summary>
 public partial class HtmlP
 {
-}
 
+}
 public static partial class HtmlPControl
 {
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlP(this HtmlBuilder b, Action<AttributesBuilder<HtmlP>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("p", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" HTML tag
     /// </summary>
     public static IHtmlNode HtmlP(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("p", new Dictionary<string, string>(), children);
+        return b.Tag("p", children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlP(this HtmlBuilder b, Action<AttributesBuilder<HtmlP>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("p", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlP(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlP(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("p", new Dictionary<string, string>(), children);
+        return b.Tag("p", children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlP(this LayoutBuilder b, Action<PropsBuilder<HtmlP>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlP(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("p", buildProps, children);
+        return b.Tag("p", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlP(this LayoutBuilder b, Action<PropsBuilder<HtmlP>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlP(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlP>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("p", buildProps, children);
+        return b.Tag("p", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlP(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlP>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("p", children);
+        return b.Tag("p", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML p tag </para>
+    /// Builds a "p" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlP(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("p", children);
+        return b.Tag("p", children);
+    }
+
+    /// <summary>
+    /// Builds a "p" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlP>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("p", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "p" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlP(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("p", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "p" node
+    /// </summary>
+    public static Var<IVNode> HtmlP(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlP>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("p", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "p" node
+    /// </summary>
+    public static Var<IVNode> HtmlP(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlP>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("p", buildProps, children);
     }
 }
-
+public static partial class HtmlPExtensions
+{
+}

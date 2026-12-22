@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Metapsi.Html;
 
-public static class HtmlScriptExtensions
+public static partial class HtmlScriptExtensions
 {
     public static void SetTypeModule(this AttributesBuilder<HtmlScript> b)
     {
@@ -14,33 +14,17 @@ public static class HtmlScriptExtensions
     public static IHtmlNode HtmlScriptModule(
         this HtmlBuilder b,
         Action<AttributesBuilder<HtmlScript>> setAttributes,
-        Action<SyntaxBuilder> buildScript)
+        Action<ModuleBuilder> buildScript)
     {
-        ModuleBuilder moduleBuilder = new ModuleBuilder(b.DependencyResolver, b.ResourceResolver);
-        moduleBuilder.AddFunction("main", buildScript);
-
-        var scriptTag = b.HtmlScript(
-            b =>
-            {
-                b.SetAttribute("type", "module");
-                setAttributes(b);
-            });
-
-        moduleBuilder.Module.Nodes.Add(
-            new SyntaxNode()
-            {
-                Call = new CallNode()
-                {
-                    Fn = new SyntaxNode()
-                    {
-                        Identifier = new IdentifierNode()
-                        {
-                            Name = "main"
-                        }
-                    }
-                }
-            });
-
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
+        if (buildScript != null)
+        {
+            buildScript(moduleBuilder);
+        }
+        foreach (var dependency in moduleBuilder.RequiredDependencies)
+        {
+            b.Require(dependency);
+        }
         return b.HtmlScript(
             b =>
             {
@@ -55,7 +39,7 @@ public static class HtmlScriptExtensions
 
     public static IHtmlNode HtmlScriptModule(
         this HtmlBuilder b,
-        Action<SyntaxBuilder> buildScript)
+        Action<ModuleBuilder> buildScript)
     {
         return b.HtmlScriptModule(b => { }, buildScript);
     }

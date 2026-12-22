@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML fieldset tag
+/// </summary>
 public partial class HtmlFieldset
 {
-}
 
+}
 public static partial class HtmlFieldsetControl
 {
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFieldset(this HtmlBuilder b, Action<AttributesBuilder<HtmlFieldset>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlFieldset(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlFieldset>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("fieldset", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" HTML tag
     /// </summary>
     public static IHtmlNode HtmlFieldset(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("fieldset", new Dictionary<string, string>(), children);
+        return b.Tag("fieldset", children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFieldset(this HtmlBuilder b, Action<AttributesBuilder<HtmlFieldset>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlFieldset(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlFieldset>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("fieldset", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFieldset(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlFieldset(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("fieldset", new Dictionary<string, string>(), children);
+        return b.Tag("fieldset", children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlFieldset(this LayoutBuilder b, Action<PropsBuilder<HtmlFieldset>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlFieldset(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlFieldset>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("fieldset", buildProps, children);
+        return b.Tag("fieldset", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlFieldset(this LayoutBuilder b, Action<PropsBuilder<HtmlFieldset>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlFieldset(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlFieldset>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("fieldset", buildProps, children);
+        return b.Tag("fieldset", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlFieldset(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlFieldset(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlFieldset>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("fieldset", children);
+        return b.Tag("fieldset", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML fieldset tag </para>
+    /// Builds a "fieldset" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlFieldset(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlFieldset(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("fieldset", children);
+        return b.Tag("fieldset", children);
+    }
+
+    /// <summary>
+    /// Builds a "fieldset" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlFieldset(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlFieldset>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("fieldset", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "fieldset" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlFieldset(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("fieldset", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "fieldset" node
+    /// </summary>
+    public static Var<IVNode> HtmlFieldset(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlFieldset>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("fieldset", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "fieldset" node
+    /// </summary>
+    public static Var<IVNode> HtmlFieldset(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlFieldset>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("fieldset", buildProps, children);
     }
 }
-
+public static partial class HtmlFieldsetExtensions
+{
+}

@@ -1,162 +1,15 @@
-﻿using System.Web;
-using System;
-using Metapsi.Hyperapp;
+﻿using Metapsi.Hyperapp;
 using Metapsi.Syntax;
-using System.Linq;
+using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using System.IO;
+using System.Linq;
+using System.Reflection.Emit;
+using System.Threading.Tasks;
 
 namespace Metapsi.Html;
 
-//ModuleBuilder vs ModuleDependency? Vs ModuleResource vs Module
-
-//public interface IModuleResource: IResource, IDependency, IDependencyDefaultImport
-//{
-//    public string ModulePath { get; }
-//    public Module GetModule(IResourcePathResolver resolver);
-//}
-
-public class JsModuleFile : IResource
-{
-    public JsModuleFile(string package, string moduleName, Action<ModuleBuilder> buildModule)
-    {
-        this.Package = package;
-        this.ModuleName = moduleName;
-        this.BuildModule = buildModule;
-        var lowercaseName = this.ModuleName.ToLowerInvariant();
-        if (!lowercaseName.EndsWith(".js"))
-        {
-            lowercaseName += ".js";
-        }
-        this.FileName = lowercaseName;
-    }
-
-    public string ModuleName { get; }
-    public Action<ModuleBuilder> BuildModule { get; }
-
-    public string FileName { get; }
-
-    public string ResourceId => FileName;
-
-    public List<string> ResolvesDependencyIds => new List<string>() { this.ModuleName };
-
-    public string Package { get; }
-
-    public string ToJs(IResourceResolver resourceResolver, Metapsi.IJsonSerializer jsonSerializer, ToJavaScriptOptions options)
-    {
-        var module = ModuleBuilder.New(new JsOnlyDependencyResolver(), resourceResolver, this.BuildModule);
-        var content = module.ToJs(jsonSerializer, options);
-        return content;
-    }
-}
-
-public class ModuleDependency : IDependency, IDependencyDefaultImport
-{
-    public ModuleDependency(string moduleName, Action<ModuleBuilder> buildModule)
-    {
-        ModuleName = moduleName;
-        BuildModule = buildModule;
-    }
-
-    public string DependencyId => this.ModuleName;
-
-    public string ModuleName { get; }
-    public Action<ModuleBuilder> BuildModule { get; }
-
-    public void Import(HtmlBuilder b)
-    {        
-        if (b.ResourceResolver.TryResolveDependencyResource(DependencyId, out var resource))
-        {
-            var path = b.ResourceResolver.ResolvePath(resource);
-
-            b.HeadAppend(
-                b.HtmlScript(
-                    b =>
-                    {
-                        b.SetSrc(path);
-                        b.SetTypeModule();
-                    }));
-        }
-        else
-        {
-            var module = ModuleBuilder.New(b.DependencyResolver, b.ResourceResolver, this.BuildModule);
-            b.HeadAppend(
-                b.HtmlScript(
-                    b =>
-                    {
-                        b.SetTypeModule();
-                    },
-                    new JsModuleNode()
-                    {
-                        Module = module,
-                    }));
-        }
-    }
-}
-
-//public static class CustomElementDependencyExtensions
-//{
-//    public static IDependency ModuleDependency(this ICustomElement customElement)
-//    {
-//        return new ModuleDependency(customElement.Tag, customElement.BuildModule);
-//    }
-//}
-
-//public class ModuleResource : IModuleResource
-//{
-//    protected ModuleResource()
-//    {
-//        this.ModulePath = this.GetType() + ".js";
-//    }
-
-//    public ModuleResource(Action<ModuleBuilder> buildModule)
-//    {
-//        this.BuildModule = buildModule;
-//        this.ModulePath = this.GetType() + ".js";
-//    }
-
-//    public bool IsScriptTypeModule { get; set; } = true;
-
-//    public string ModulePath { get; set; }
-//    protected internal Action<ModuleBuilder> BuildModule;
-
-//    public string ResourceId => this.ModulePath;
-
-//    public string DependencyId => this.ModulePath;
-
-//    public Module GetModule(IResourcePathResolver resolver)
-//    {
-//        var moduleBuilder = new ModuleBuilder(resolver);
-//        this.BuildModule(moduleBuilder);
-//        return moduleBuilder.Module;
-//    }
-
-//    public void Import(HtmlBuilder b)
-//    {
-//        var sw = System.Diagnostics.Stopwatch.StartNew();
-//        var path = b.ResolvePath(this);
-//        this.GetModule(b.Resolver);
-//        b.HeadAppend(
-//             b.HtmlScript(
-//                 b =>
-//                 {
-//                     if (IsScriptTypeModule)
-//                     {
-//                         b.SetTypeModule();
-//                     }
-//                     b.SetSrc(path);
-//                 }));
-//        Console.WriteLine($"Import {path} {sw.ElapsedMilliseconds} ms");
-//    }
-
-//    public string GetDefaultPath()
-//    {
-//        var module = this.GetModule(new JsOnlyResolver());
-//        return $"/metapsi-js-module/{this.ModulePath}?h={module.Hash()}";
-//    }
-//}
-
-public interface ICustomElement
+public interface ICustomElement : IDependency, IResourceContent
 {
     string Tag { get; }
     Action<ModuleBuilder> BuildModule { get; }
@@ -170,10 +23,39 @@ public class CustomElement : ICustomElement
     public string Tag { get; }
     public Action<ModuleBuilder> BuildModule { get; }
 
+    public string Package { get; }
+    public string FileName { get; }
+
+    public string DependencyId => $"custom-element-{this.Tag}";
+
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
+    {
+        var jsModuleFile = new JsModuleFile("custom-element", this.DependencyId);
+        jsModuleFile.Add(moduleBuilder =>
+        {
+            this.BuildModule(moduleBuilder);
+            var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+            return jsFragment;
+        });
+
+        return jsModuleFile.GetContent(resourcePathResolver, serializer, hasher, options);
+    }
+
+    public DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
+        this.BuildModule(moduleBuilder);
+        var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+        return jsFragment.GetImport(b, dependencyResolver);
+    }
+
     public CustomElement(string tag, Action<ModuleBuilder> buildModule)
     {
         this.Tag = tag;
-        BuildModule = buildModule;
+        this.BuildModule = buildModule;
+        var jsFile = new JsModuleFile("custom-element", this.DependencyId);
+        this.Package = jsFile.Package;
+        this.FileName = jsFile.FileName;
     }
 }
 
@@ -199,23 +81,32 @@ public abstract class CustomElement<TModel> : ICustomElement
     public string Tag { get; protected set; }
     public Action<ModuleBuilder> BuildModule { get; }
 
-    //public string ModulePath => this.Tag + ".js";
+    public string Package { get; }
+    public string FileName { get; }
 
     public CustomElement()
     {
         this.BuildModule = this.BuildCustomElement;
         this.Tag = CustomElementExtensions.GetCustomElementTagName(this.GetType());
+        this.DependencyId = $"custom-element-{this.Tag}";
+        var jsModule = new JsModuleFile(
+            ModuleBuilder.SanitizeName(this.GetType().Assembly.GetName().Name),
+            this.Tag);
+        this.Package = jsModule.Package;
+        this.FileName = jsModule.FileName;
     }
 
-    internal LayoutBuilder rootLayoutBuilder { get; set; }
+    internal ClientLayoutBuilder rootLayoutBuilder { get; set; }
     /// <summary>
     /// could be different in case we use shadowDom
     /// </summary>
     internal Var<string> layoutRootTag { get; set; }
 
+    public string DependencyId { get; }
+
     public abstract Var<HyperType.StateWithEffects> OnInit(SyntaxBuilder b, Var<Element> element);
 
-    public abstract IRootControl OnRender(LayoutBuilder b, Var<TModel> model);
+    public abstract IRootControl OnRender(ClientLayoutBuilder b, Var<TModel> model);
 
     public virtual Var<Node> OnAttach(SyntaxBuilder b, Var<Element> element)
     {
@@ -234,7 +125,7 @@ public abstract class CustomElement<TModel> : ICustomElement
     // style cannot be set on shadow root, so hide this one until I figure out how to do it better
     private IRootControl Root(Action<PropsBuilder<object>> setProps, params Var<IVNode>[] children)
     {
-        return new RootControl() { RootVirtualNode = rootLayoutBuilder.H(this.layoutRootTag, setProps, children) };
+        return new RootControl() { RootVirtualNode = rootLayoutBuilder.Tag(this.layoutRootTag, setProps, children) };
     }
 
     public IRootControl Root(params Var<IVNode>[] children)
@@ -252,7 +143,7 @@ public abstract class CustomElement<TModel> : ICustomElement
                     {
                         b.Set(x => x.Tag, b.Const(this.Tag));
                         b.Set(x => x.Init, b.Def<SyntaxBuilder, Element, HyperType.StateWithEffects>(this.OnInit).As<Func<Element, HyperType.Init>>());
-                        b.Set(x => x.View, b.Def((LayoutBuilder b, Var<string> tagName, Var<TModel> model) =>
+                        b.Set(x => x.View, b.Def((ClientLayoutBuilder b, Var<string> tagName, Var<TModel> model) =>
                         {
                             this.rootLayoutBuilder = b;
                             this.layoutRootTag = tagName;
@@ -269,6 +160,28 @@ public abstract class CustomElement<TModel> : ICustomElement
                     }));
         });
     }
+
+
+    public ResourceContent GetContent(IResourcePathResolver resourcePathResolver, IJsonSerializer serializer, IHasher hasher, ResourceBuilderOptions options)
+    {
+        var jsModuleFile = new JsModuleFile(this.Package, this.FileName);
+        jsModuleFile.Add(moduleBuilder =>
+        {
+            this.BuildModule(moduleBuilder);
+            var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+            return jsFragment;
+        });
+
+        return jsModuleFile.GetContent(resourcePathResolver, serializer, hasher, options);
+    }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        ModuleBuilder moduleBuilder = new ModuleBuilder(b.ResourcePathResolver, b.Hasher);
+        this.BuildModule(moduleBuilder);
+        var jsFragment = new JsFragment(this.DependencyId, moduleBuilder.Module, moduleBuilder.RequiredDependencies);
+        return jsFragment.GetImport(b, dependencyResolver);
+    }
 }
 
 public abstract class CustomElement<TModel, TProps> : CustomElement<TModel>, IHasInitProps<TProps>
@@ -282,7 +195,6 @@ public abstract class CustomElement<TModel, TProps> : CustomElement<TModel>, IHa
     public abstract Var<HyperType.StateWithEffects> OnInitProps(SyntaxBuilder b, Var<TProps> props);
 }
 
-
 public class ArcCustomElementDefinition
 {
     public string Tag { get; set; }
@@ -293,7 +205,7 @@ public class ArcCustomElementDefinition
 
 public static partial class CustomElementExtensions
 {
-    public static readonly EmbeddedResource MetapsiCustomElementsJs = EmbeddedResource.Hashed(typeof(CustomElementExtensions).Assembly, "metapsi-custom-elements.js");
+    public static readonly ResourceIdentifier MetapsiCustomElementsJs = EmbeddedResource.Identifier(typeof(CustomElementExtensions).Assembly, ResourceIdentifier.DynamicVersion, "metapsi-custom-elements.js");
 
     /// <summary>
     /// Define a render/attach/cleanup custom element
@@ -357,10 +269,9 @@ public static partial class CustomElementExtensions
         Action<SyntaxBuilder, Var<Element>> attach = null,
         Action<SyntaxBuilder, Var<Element>> cleanup = null)
     {
-        return b.HtmlScriptModule(b =>
-        {
-            b.DefineCustomElement(tagName, render, attach, cleanup);
-        });
+        return b.HtmlScriptModule(
+            b => b.Call(
+                b => b.DefineCustomElement(tagName, render, attach, cleanup)));
     }
 
     public static void AddCustomElement(
@@ -385,18 +296,6 @@ public static partial class CustomElementExtensions
             });
     }
 
-    //public static void SetInitProps<TBuilder, TInitProps>(this TBuilder b, Action<PropsBuilder<TInitProps>> setInitProps)
-    //    where TBuilder : IHtmlPropsBuilder, ISyntaxBuilder // PropsBuilder<IHasInitProps<TInitProps>>
-    //    where TInitProps : new()
-    //{
-    //    b.SetProps<IHasInitProps<TInitProps>>(
-    //        b.NewObj(),
-    //        b =>
-    //        {
-    //            b.Set(x => x.props, b.NewObj<TInitProps>(setInitProps));
-    //        });
-    //}
-
     /// <summary>
     /// Retrieves the 'props' property of element as T
     /// </summary>
@@ -414,7 +313,9 @@ public static partial class CustomElementExtensions
         where T : ICustomElement, new()
     {
         var customElement = new T();
-        b.Require(new ModuleDependency(customElement.Tag, customElement.BuildModule));
+        b.TrackWebComponent(customElement.Tag);
+        b.Require(customElement);
+        //b.Require(new JsFragment(customElement.DependencyId, customElement.BuildModule));
         return customElement;
     }
 }

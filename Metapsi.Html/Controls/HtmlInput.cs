@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML input tag
+/// </summary>
 public partial class HtmlInput
 {
-}
 
+}
 public static partial class HtmlInputControl
 {
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlInput(this HtmlBuilder b, Action<AttributesBuilder<HtmlInput>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlInput(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlInput>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("input", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" HTML tag
     /// </summary>
     public static IHtmlNode HtmlInput(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("input", new Dictionary<string, string>(), children);
+        return b.Tag("input", children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlInput(this HtmlBuilder b, Action<AttributesBuilder<HtmlInput>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlInput(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlInput>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("input", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlInput(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlInput(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("input", new Dictionary<string, string>(), children);
+        return b.Tag("input", children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlInput(this LayoutBuilder b, Action<PropsBuilder<HtmlInput>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlInput(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlInput>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("input", buildProps, children);
+        return b.Tag("input", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlInput(this LayoutBuilder b, Action<PropsBuilder<HtmlInput>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlInput(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlInput>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("input", buildProps, children);
+        return b.Tag("input", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlInput(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlInput(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlInput>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("input", children);
+        return b.Tag("input", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML input tag </para>
+    /// Builds a "input" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlInput(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlInput(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("input", children);
+        return b.Tag("input", children);
+    }
+
+    /// <summary>
+    /// Builds a "input" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlInput(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlInput>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("input", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "input" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlInput(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("input", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "input" node
+    /// </summary>
+    public static Var<IVNode> HtmlInput(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlInput>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("input", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "input" node
+    /// </summary>
+    public static Var<IVNode> HtmlInput(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlInput>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("input", buildProps, children);
     }
 }
-
+public static partial class HtmlInputExtensions
+{
+}

@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML th tag
+/// </summary>
 public partial class HtmlTh
 {
-}
 
+}
 public static partial class HtmlThControl
 {
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, Action<AttributesBuilder<HtmlTh>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlTh(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTh>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
     public static IHtmlNode HtmlTh(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("th", new Dictionary<string, string>(), children);
+        return b.Tag("th", children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, Action<AttributesBuilder<HtmlTh>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlTh(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTh>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTh(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlTh(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("th", new Dictionary<string, string>(), children);
+        return b.Tag("th", children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, Action<PropsBuilder<HtmlTh>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlTh(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTh>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("th", buildProps, children);
+        return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, Action<PropsBuilder<HtmlTh>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlTh(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTh>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("th", buildProps, children);
+        return b.Tag("th", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlTh(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTh>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("th", children);
+        return b.Tag("th", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML th tag </para>
+    /// Builds a "th" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTh(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlTh(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("th", children);
+        return b.Tag("th", children);
+    }
+
+    /// <summary>
+    /// Builds a "th" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlTh(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTh>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("th", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "th" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlTh(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("th", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "th" node
+    /// </summary>
+    public static Var<IVNode> HtmlTh(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTh>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("th", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "th" node
+    /// </summary>
+    public static Var<IVNode> HtmlTh(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTh>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("th", buildProps, children);
     }
 }
-
+public static partial class HtmlThExtensions
+{
+}

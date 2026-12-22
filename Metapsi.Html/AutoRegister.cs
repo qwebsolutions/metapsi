@@ -1,17 +1,24 @@
-﻿namespace Metapsi.Html;
+﻿using Metapsi.Syntax;
 
-internal class AutoRegister : IAutoRegisterModule
+namespace Metapsi;
+
+public class AutoRegister : IAutoRegisterPackage
 {
-    public void Register(WebResourceProvider webResourceProvider)
+    public void Register(ResourceRepository webResourceProvider)
+    {
+        All(webResourceProvider);
+    }
+
+    public static void All(ResourceRepository webResourceProvider)
     {
         var assembly = typeof(AutoRegister).Assembly;
         foreach (var rn in assembly.GetManifestResourceNames())
         {
-            webResourceProvider.RegisterEmbeddedResource(EmbeddedResource.Hashed(assembly, rn));
+            webResourceProvider.Register(EmbeddedResource.Hashed(assembly, rn, webResourceProvider.Hasher));
         }
 
-        webResourceProvider.RegisterEmbeddedResource(Metapsi.Syntax.Core.MetapsiCoreJs);
-        webResourceProvider.RegisterEmbeddedResource(Metapsi.Syntax.Core.LinqJsResource);
-        webResourceProvider.RegisterEmbeddedResource(Metapsi.Syntax.Core.UuidJs);
+        webResourceProvider.Register(EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.MetapsiCoreJs.FileName, webResourceProvider.Hasher));
+        webResourceProvider.Register(EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.LinqJsResource.FileName, webResourceProvider.Hasher));
+        webResourceProvider.Register(EmbeddedResource.Hashed(typeof(Core).Assembly, Metapsi.Syntax.Core.UuidJs.FileName, webResourceProvider.Hasher));
     }
 }

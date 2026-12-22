@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML textarea tag
+/// </summary>
 public partial class HtmlTextarea
 {
-}
 
+}
 public static partial class HtmlTextareaControl
 {
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTextarea(this HtmlBuilder b, Action<AttributesBuilder<HtmlTextarea>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlTextarea(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTextarea>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("textarea", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" HTML tag
     /// </summary>
     public static IHtmlNode HtmlTextarea(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("textarea", new Dictionary<string, string>(), children);
+        return b.Tag("textarea", children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTextarea(this HtmlBuilder b, Action<AttributesBuilder<HtmlTextarea>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlTextarea(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlTextarea>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("textarea", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlTextarea(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlTextarea(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("textarea", new Dictionary<string, string>(), children);
+        return b.Tag("textarea", children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTextarea(this LayoutBuilder b, Action<PropsBuilder<HtmlTextarea>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlTextarea(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTextarea>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("textarea", buildProps, children);
+        return b.Tag("textarea", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlTextarea(this LayoutBuilder b, Action<PropsBuilder<HtmlTextarea>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlTextarea(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlTextarea>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("textarea", buildProps, children);
+        return b.Tag("textarea", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTextarea(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlTextarea(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTextarea>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("textarea", children);
+        return b.Tag("textarea", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML textarea tag </para>
+    /// Builds a "textarea" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlTextarea(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlTextarea(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("textarea", children);
+        return b.Tag("textarea", children);
+    }
+
+    /// <summary>
+    /// Builds a "textarea" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlTextarea(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlTextarea>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("textarea", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "textarea" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlTextarea(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("textarea", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "textarea" node
+    /// </summary>
+    public static Var<IVNode> HtmlTextarea(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTextarea>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("textarea", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "textarea" node
+    /// </summary>
+    public static Var<IVNode> HtmlTextarea(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlTextarea>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("textarea", buildProps, children);
     }
 }
-
+public static partial class HtmlTextareaExtensions
+{
+}

@@ -27,7 +27,7 @@ public static partial class SignalRClient
     public static void Connect(SyntaxBuilder b, string hubPath, Var<System.Action<SignalRConnection>> register, Var<System.Action> onConnect)
     {
         var signalRNoJQueryPath = b.ResolvePath(
-            EmbeddedResource.Versioned(
+            EmbeddedResource.Identifier(
                 typeof(SignalRClient).Assembly,
                 "0.2.1",
                 "signalr-no-jquery@0.2.1.js"));

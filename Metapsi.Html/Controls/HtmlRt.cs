@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML rt tag
+/// </summary>
 public partial class HtmlRt
 {
-}
 
+}
 public static partial class HtmlRtControl
 {
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRt(this HtmlBuilder b, Action<AttributesBuilder<HtmlRt>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlRt(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRt>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("rt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" HTML tag
     /// </summary>
     public static IHtmlNode HtmlRt(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("rt", new Dictionary<string, string>(), children);
+        return b.Tag("rt", children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRt(this HtmlBuilder b, Action<AttributesBuilder<HtmlRt>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlRt(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlRt>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("rt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlRt(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlRt(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("rt", new Dictionary<string, string>(), children);
+        return b.Tag("rt", children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlRt(this LayoutBuilder b, Action<PropsBuilder<HtmlRt>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlRt(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRt>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("rt", buildProps, children);
+        return b.Tag("rt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlRt(this LayoutBuilder b, Action<PropsBuilder<HtmlRt>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlRt(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlRt>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("rt", buildProps, children);
+        return b.Tag("rt", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlRt(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlRt(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRt>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("rt", children);
+        return b.Tag("rt", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML rt tag </para>
+    /// Builds a "rt" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlRt(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlRt(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("rt", children);
+        return b.Tag("rt", children);
+    }
+
+    /// <summary>
+    /// Builds a "rt" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlRt(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlRt>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("rt", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "rt" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlRt(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("rt", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "rt" node
+    /// </summary>
+    public static Var<IVNode> HtmlRt(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRt>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("rt", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "rt" node
+    /// </summary>
+    public static Var<IVNode> HtmlRt(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlRt>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("rt", buildProps, children);
     }
 }
-
+public static partial class HtmlRtExtensions
+{
+}

@@ -18,21 +18,27 @@ public partial class HtmlTextarea : IHasDisabledAttribute { }
 
 public static class HtmlDisabledAttributeExtensions
 {
-    public static void SetDisabled<TControl>(this PropsBuilder<TControl> b)
+    public static void SetDisabled<TControl>(this IAttributesBuilder<TControl> b)
         where TControl : IHasDisabledAttribute, new()
     {
         b.SetAttribute("disabled");
     }
 
-    public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, Var<bool> value)
+    //public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, Var<bool> value)
+    //    where TControl : IHasDisabledAttribute, new()
+    //{
+    //    b.SetAttribute("disabled", value);
+    //}
+
+    public static void SetDisabled<TControl>(this IAttributesBuilder<TControl> b, Var<bool> value)
         where TControl : IHasDisabledAttribute, new()
     {
-        b.SetAttribute("disabled", value);
+        b.SetAttribute(b.Const("disabled"), value);
     }
 
-    public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, bool value)
-        where TControl : IHasDisabledAttribute, new()
-    {
-        b.SetDisabled(b.Const(value));
-    }
+    //public static void SetDisabled<TControl>(this PropsBuilder<TControl> b, bool value)
+    //    where TControl : IHasDisabledAttribute, new()
+    //{
+    //    b.SetDisabled(b.Const(value));
+    //}
 }

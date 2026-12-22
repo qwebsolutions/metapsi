@@ -5,7 +5,7 @@ namespace Metapsi.Hyperapp
 {
     public static class Effect
     {
-        public static readonly EmbeddedResource DebounceJs = EmbeddedResource.Hashed(typeof(HyperType.Effect).Assembly, "Debounce.js");
+        public static readonly ResourceIdentifier DebounceJs = EmbeddedResource.Identifier(typeof(HyperType.Effect).Assembly, ResourceIdentifier.DynamicVersion, "Debounce.js");
 
         public static Var<HyperType.Effect> Debounce<TState>(
             this SyntaxBuilder b,

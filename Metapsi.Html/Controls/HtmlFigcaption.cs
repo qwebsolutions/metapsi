@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML figcaption tag
+/// </summary>
 public partial class HtmlFigcaption
 {
-}
 
+}
 public static partial class HtmlFigcaptionControl
 {
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, Action<AttributesBuilder<HtmlFigcaption>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlFigcaption>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("figcaption", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" HTML tag
     /// </summary>
     public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("figcaption", new Dictionary<string, string>(), children);
+        return b.Tag("figcaption", children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, Action<AttributesBuilder<HtmlFigcaption>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlFigcaption>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("figcaption", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlFigcaption(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("figcaption", new Dictionary<string, string>(), children);
+        return b.Tag("figcaption", children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlFigcaption(this LayoutBuilder b, Action<PropsBuilder<HtmlFigcaption>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlFigcaption(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlFigcaption>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("figcaption", buildProps, children);
+        return b.Tag("figcaption", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlFigcaption(this LayoutBuilder b, Action<PropsBuilder<HtmlFigcaption>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlFigcaption(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlFigcaption>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("figcaption", buildProps, children);
+        return b.Tag("figcaption", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlFigcaption(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlFigcaption(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlFigcaption>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("figcaption", children);
+        return b.Tag("figcaption", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML figcaption tag </para>
+    /// Builds a "figcaption" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlFigcaption(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlFigcaption(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("figcaption", children);
+        return b.Tag("figcaption", children);
+    }
+
+    /// <summary>
+    /// Builds a "figcaption" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlFigcaption(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlFigcaption>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("figcaption", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "figcaption" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlFigcaption(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("figcaption", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "figcaption" node
+    /// </summary>
+    public static Var<IVNode> HtmlFigcaption(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlFigcaption>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("figcaption", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "figcaption" node
+    /// </summary>
+    public static Var<IVNode> HtmlFigcaption(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlFigcaption>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("figcaption", buildProps, children);
     }
 }
-
+public static partial class HtmlFigcaptionExtensions
+{
+}

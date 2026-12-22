@@ -12,12 +12,10 @@ public class WebComponentTrackerNode : IHtmlNode
 
     public bool IsEquivalentTo(IHtmlNode other)
     {
-        if (other == null) return false;
-        WebComponentTracker webComponentTracker = other as WebComponentTracker;
-        if (webComponentTracker == null) return false;
-
         // It should be just one tracker per document
-        return true;
+
+        if (other == null) return false;
+        return other is WebComponentTrackerNode;
     }
 
     public string ToHtml(ToHtmlOptions options)
@@ -26,16 +24,21 @@ public class WebComponentTrackerNode : IHtmlNode
     }
 }
 
-public class WebComponentTracker: IDependency, IDependencyDefaultImport
+public class WebComponentTracker : IDependency
 {
     public WebComponentTracker(string tag)
     {
         this.Tag = tag;
-        this.DependencyId = $"web-component-tracker-{tag}";
+        this.DependencyId = $"web-component-tracker-{this.Tag}";
     }
 
-    public string DependencyId { get; set; }
     public string Tag { get; set; }
+
+    public string DependencyId { get; }
+
+    public IReadOnlyList<IDependency> RequiredDependencies => new List<IDependency>();
+
+    public IReadOnlyList<IDependency> ProvidedDependencies => new List<IDependency>();
 
     public void Import(HtmlBuilder b)
     {
@@ -45,7 +48,7 @@ public class WebComponentTracker: IDependency, IDependencyDefaultImport
 
     public static WebComponentTrackerNode GetWebComponentTrackerNode(HtmlBuilder b)
     {
-        var trackerNode = b.Document.Head.Children.SingleOrDefault(x => x is WebComponentTrackerNode);
+        var trackerNode = b.Head.Children.SingleOrDefault(x => x is WebComponentTrackerNode);
         if (trackerNode == null)
         {
             trackerNode = new WebComponentTrackerNode();
@@ -53,6 +56,13 @@ public class WebComponentTracker: IDependency, IDependencyDefaultImport
         }
 
         return trackerNode as WebComponentTrackerNode;
+    }
+
+    public Metapsi.DependencyImport GetImport(HtmlBuilder b, IDependencyResolver dependencyResolver)
+    {
+        var trackerNode = GetWebComponentTrackerNode(b);
+        trackerNode.Tags.Add(this.Tag);
+        return new Metapsi.DependencyImport(null, new List<IDependency>(), new List<IDependency>());
     }
 }
 
@@ -87,7 +97,7 @@ public static class WebComponentExtensions
         var tracker = WebComponentTracker.GetWebComponentTrackerNode(b);
         var webComponentTags = tracker.Tags;
         if (!webComponentTags.Any())
-            return new HtmlText();
+            return new HtmlText(string.Empty);
 
         b.HeadAppend(
             b.HtmlStyle(
@@ -96,7 +106,8 @@ public static class WebComponentExtensions
         return b.HtmlScriptModule(
             b =>
             {
-                b.PromiseThen(
+                b.Call(
+                    b => b.PromiseThen(
                     b.WhenDefined(webComponentTags.ToArray()),
                     (SyntaxBuilder b, Var<object> _) =>
                     {
@@ -104,7 +115,7 @@ public static class WebComponentExtensions
                             b.Get(b.Document(), x => x.body.classList),
                             "add",
                             b.Const("ready"));
-                    });
+                    }));
             });
     }
 }

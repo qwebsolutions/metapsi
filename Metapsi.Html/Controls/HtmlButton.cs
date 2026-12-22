@@ -1,73 +1,115 @@
-using Metapsi.Hyperapp;
+using Metapsi;
 using Metapsi.Syntax;
-using System;
-using System.Collections.Generic;
 using Metapsi.Html;
+using Metapsi.Hyperapp;
 
 namespace Metapsi.Html;
 
-
+/// <summary>
+/// The HTML button tag
+/// </summary>
 public partial class HtmlButton
 {
-}
 
+}
 public static partial class HtmlButtonControl
 {
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlButton(this HtmlBuilder b, Action<AttributesBuilder<HtmlButton>> buildAttributes, params IHtmlNode[] children)
+    public static IHtmlNode HtmlButton(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlButton>> buildAttributes, params IHtmlNode[] children)
     {
         return b.Tag("button", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" HTML tag
     /// </summary>
     public static IHtmlNode HtmlButton(this HtmlBuilder b, params IHtmlNode[] children)
     {
-        return b.Tag("button", new Dictionary<string, string>(), children);
+        return b.Tag("button", children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlButton(this HtmlBuilder b, Action<AttributesBuilder<HtmlButton>> buildAttributes, List<IHtmlNode> children)
+    public static IHtmlNode HtmlButton(this HtmlBuilder b, System.Action<AttributesBuilder<HtmlButton>> buildAttributes, System.Collections.Generic.List<IHtmlNode> children)
     {
         return b.Tag("button", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" HTML tag
     /// </summary>
-    public static IHtmlNode HtmlButton(this HtmlBuilder b, List<IHtmlNode> children)
+    public static IHtmlNode HtmlButton(this HtmlBuilder b, System.Collections.Generic.List<IHtmlNode> children)
     {
-        return b.Tag("button", new Dictionary<string, string>(), children);
+        return b.Tag("button", children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlButton(this LayoutBuilder b, Action<PropsBuilder<HtmlButton>> buildProps, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlButton(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlButton>> buildAttributes, params Var<IVNode>[] children)
     {
-        return b.H("button", buildProps, children);
+        return b.Tag("button", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" HTML tag in a server-side layout
     /// </summary>
-    public static Var<IVNode> HtmlButton(this LayoutBuilder b, Action<PropsBuilder<HtmlButton>> buildProps, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlButton(this ServerLayoutBuilder b, System.Action<AttributesBuilder<HtmlButton>> buildAttributes, Var<System.Collections.Generic.List<IVNode>> children)
     {
-        return b.H("button", buildProps, children);
+        return b.Tag("button", buildAttributes, children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlButton(this LayoutBuilder b, Var<List<IVNode>> children)
+    public static Var<IVNode> HtmlButton(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlButton>> setProps, params Var<IVNode>[] children)
     {
-        return b.H("button", children);
+        return b.Tag("button", setProps, children);
     }
+
     /// <summary>
-    /// <para> The HTML button tag </para>
+    /// Builds a "button" node in a shared (server or client) layout
     /// </summary>
-    public static Var<IVNode> HtmlButton(this LayoutBuilder b, params Var<IVNode>[] children)
+    public static Var<IVNode> HtmlButton(this ILayoutBuilder b, params Var<IVNode>[] children)
     {
-        return b.H("button", children);
+        return b.Tag("button", children);
+    }
+
+    /// <summary>
+    /// Builds a "button" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlButton(this ILayoutBuilder b, System.Action<IAttributesBuilder<HtmlButton>> setProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("button", setProps, children);
+    }
+
+    /// <summary>
+    /// Builds a "button" node in a shared (server or client) layout
+    /// </summary>
+    public static Var<IVNode> HtmlButton(this ILayoutBuilder b, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("button", children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "button" node
+    /// </summary>
+    public static Var<IVNode> HtmlButton(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlButton>> buildProps, params Var<IVNode>[] children)
+    {
+        return b.Tag("button", buildProps, children);
+    }
+
+    /// <summary>
+    /// Builds a virtual "button" node
+    /// </summary>
+    public static Var<IVNode> HtmlButton(this ClientLayoutBuilder b, System.Action<HtmlPropsBuilder<HtmlButton>> buildProps, Var<System.Collections.Generic.List<IVNode>> children)
+    {
+        return b.Tag("button", buildProps, children);
     }
 }
-
+public static partial class HtmlButtonExtensions
+{
+}

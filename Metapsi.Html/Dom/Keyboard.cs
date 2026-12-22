@@ -11,12 +11,12 @@ public static partial class EventExtensions
     //    b.OnEventAction("input", onInput, b.Def((SyntaxBuilder b, Var<DomEvent> input) => b.NavigateProperties<DomEvent, string>(input, "target", "value")));
     //}
 
-    public static void OnKeyDown<TState, TControl>(this PropsBuilder<TControl> b, Var<HyperType.Action<TState, KeyboardEvent>> onKeyDown)
+    public static void OnKeyDown<TState, TControl>(this HtmlPropsBuilder<TControl> b, Var<HyperType.Action<TState, KeyboardEvent>> onKeyDown)
     {
         b.OnEventAction("keydown", onKeyDown);
     }
 
-    public static void OnKeyDown<TState, TControl>(this PropsBuilder<TControl> b, Var<HyperType.Action<TState, string>> onKeyDown)
+    public static void OnKeyDown<TState, TControl>(this HtmlPropsBuilder<TControl> b, Var<HyperType.Action<TState, string>> onKeyDown)
     {
         b.OnKeyDown(b.MakeAction((SyntaxBuilder b, Var<TState> state, Var<KeyboardEvent> @event) =>
         {
@@ -24,7 +24,7 @@ public static partial class EventExtensions
         }));
     }
 
-    public static void OnKeyDown<TState, TControl>(this PropsBuilder<TControl> b, Var<string> key, Var<HyperType.Action<TState>> onKeyDown)
+    public static void OnKeyDown<TState, TControl>(this HtmlPropsBuilder<TControl> b, Var<string> key, Var<HyperType.Action<TState>> onKeyDown)
     {
         b.OnKeyDown(b.MakeAction((SyntaxBuilder b, Var<TState> state, Var<KeyboardEvent> @event) =>
         {
@@ -35,17 +35,17 @@ public static partial class EventExtensions
         }));
     }
 
-    public static void OnKeyDown<TState, TControl>(this PropsBuilder<TControl> b, string key, Var<HyperType.Action<TState>> onKeyDown)
+    public static void OnKeyDown<TState, TControl>(this HtmlPropsBuilder<TControl> b, string key, Var<HyperType.Action<TState>> onKeyDown)
     {
         b.OnKeyDown(b.Const(key), onKeyDown);
     }
 
-    public static void OnEnterKey<TState, TControl>(this PropsBuilder<TControl> b, Var<HyperType.Action<TState>> onKeyDown)
+    public static void OnEnterKey<TState, TControl>(this HtmlPropsBuilder<TControl> b, Var<HyperType.Action<TState>> onKeyDown)
     {
         b.OnKeyDown("Enter", onKeyDown);
     }
 
-    public static void OnEscapeKey<TState, TControl>(this PropsBuilder<TControl> b, Var<HyperType.Action<TState>> onKeyDown)
+    public static void OnEscapeKey<TState, TControl>(this HtmlPropsBuilder<TControl> b, Var<HyperType.Action<TState>> onKeyDown)
     {
         b.SetAttribute("tabindex", 1);// Otherwise keywboard events are not triggered
         b.OnKeyDown("Escape", onKeyDown);

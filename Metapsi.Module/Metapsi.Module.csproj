@@ -7,15 +7,6 @@
 		<Description>The base package for building client-side web pages in C# with Metapsi. Allows defining abstract logic that gets converted to JavaScript.</Description>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<EmbeddedResource Include="embedded\uuid.js" LogicalName="uuid.js" />
-		<EmbeddedResource Include="embedded\linq.js" LogicalName="linq.js" />
-		<EmbeddedResource Include="embedded\metapsi.core.js" LogicalName="metapsi.core.js" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<PackageReference Include="System.IO.Hashing" Version="8.0.0" />
-	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
 		<Compile Remove="netframework\**\*.cs" />
@@ -32,7 +23,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Metapsi.JsonSerializer\Metapsi.JsonSerializer.csproj" />
+	  <ProjectReference Include="..\Metapsi.Core\Metapsi.Core.csproj" />
 	</ItemGroup>
 
 </Project>
